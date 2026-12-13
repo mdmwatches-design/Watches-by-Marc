@@ -1,0 +1,67 @@
+/* Ivory Noir: public-page composition. Palette lives only in heritage-tokens.css.
+   Product folios, galleries, administration and stored copy are deliberately unchanged. */
+.journal.journal-cabinet,.mdm-about-intro,.inquiry-heading {--color-heading-accent:var(--color-accent-text)}
+.editorial-accent {color:var(--color-heading-accent);font:inherit;letter-spacing:inherit;text-decoration:none}
+.cinematic-hero,.catalog-page,.new-arrivals,.journal-feature {--color-heading-accent:var(--color-heading-accent-on-dark)}
+:is(.hero,.mdm-about,.journal,.inquiry-page,.about) :is(h1,h2,h3) {text-wrap:balance;overflow-wrap:break-word}
+:is(.mdm-about,.journal,.inquiry-page,.about) p {text-align:start;text-wrap:pretty}
+body>footer {background:var(--color-brand);color:var(--color-page);border-top:1px solid var(--color-track-on-dark);gap:24px;padding-block:40px}
+body>footer .logo {color:var(--color-heading-accent-on-dark)}
+body>footer .logo:hover {color:var(--color-page)}
+body>footer p,body>footer .admin-link {color:var(--color-on-dark-muted)}
+body>footer :is(a,button):focus-visible {outline:2px solid var(--color-page);outline-offset:5px}
+body>footer .admin-link {display:inline-flex;align-items:center;min-height:44px}
+/* Light reading chapters. Numbers do not carry content or compete with the headings. */
+.mdm-about-intro {padding-block:var(--space-editorial-section);background:var(--color-stone)}
+.mdm-about-intro h1 {max-width:20ch;font-size:clamp(2.5rem,5.5vw,6rem);line-height:1.08}
+.mdm-about-body .mdm-about-number {display:none}
+.mdm-about-body>section:not(.mdm-faq) {display:block;padding-block:var(--space-editorial-section)}
+.mdm-about-body>section:not(.mdm-faq)>div:last-child {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:clamp(32px,6vw,120px);align-items:start}
+.mdm-about-body>section:not(.mdm-faq) h2 {grid-column:1;grid-row:1 / span 20;max-width:22ch;margin:0;font-size:clamp(2rem,3.8vw,4rem)}
+.mdm-about-body>section:not(.mdm-faq) p {grid-column:2;max-width:var(--text-reading-measure);font:1.125rem/1.85 'DM Sans',Arial,sans-serif;margin:0 0 1.5em;color:var(--color-muted)}
+.mdm-about-body>section:not(.mdm-faq) p:last-child {margin-bottom:0}
+.mdm-about-lead {max-width:48ch}
+/* The archive keeps a light reading surface. Only the newest article is featured. */
+.journal.journal-page>h1 {font-size:clamp(2.75rem,5.5vw,6rem);max-width:20ch;line-height:1.08}
+.journal.journal-page :is(.journal-intro,.journal-copy p) {font-size:1rem;line-height:1.8;max-width:var(--text-reading-measure)}
+.journal.journal-page .journal-grid {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:center}
+.journal.journal-page .journal-copy h3 {font-size:clamp(2rem,3.2vw,3.75rem);line-height:1.12;max-width:24ch}
+.journal.journal-page .journal-img {width:100%;min-width:0;height:auto;aspect-ratio:4/3;object-fit:cover}
+.journal.journal-page .journal-feature {background:var(--color-brand);color:var(--color-page);padding:clamp(20px,3vw,56px);border:0}
+.journal.journal-page .journal-feature :is(.eyebrow,.article-meta,.journal-copy p) {color:var(--color-on-dark-muted)}
+.journal.journal-page .journal-feature .eyebrow:before {background:var(--color-heading-accent-on-dark)}
+.journal.journal-page .journal-feature .action-primary {background:var(--color-page);color:var(--color-brand);border-color:var(--color-page)}
+.journal.journal-page .journal-feature .action-primary:hover {background:var(--color-stone)}
+.journal.journal-page .journal-feature :is(a,button):focus-visible {outline-color:var(--color-page)}
+.journal.journal-page .journal-grid:not(.journal-feature) .action-primary {background:var(--color-brand);color:var(--color-page);border-color:var(--color-brand)}
+.journal.journal-page .journal-grid:not(.journal-feature) .action-primary:hover {background:var(--color-hover)}
+.journal-search label,.journal-result-count {font-size:.875rem}
+.journal-search button {min-height:44px}
+/* Quiet functional surfaces; native form and FAQ behavior stays intact. */
+.inquiry-heading {padding-block:var(--space-editorial-section);background:var(--color-stone)}
+.inquiry-heading h1 {font-size:clamp(2.5rem,5vw,5.5rem);line-height:1.08}
+.inquiry-heading>p,.inquiry-aside>p {font-size:1rem;line-height:1.8;max-width:var(--text-reading-measure)}
+.mdm-faq {background:var(--color-page)}
+.mdm-faq-plus {color:var(--color-accent)}
+@media(min-width:1920px){
+ .mdm-about-body>section:not(.mdm-faq)>div:last-child {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .journal.journal-page .journal-copy {max-width:var(--text-reading-measure)}
+}
+@media(max-width:900px){
+ .mdm-about-body>section:not(.mdm-faq)>div:last-child {display:block}
+ .mdm-about-body>section:not(.mdm-faq) h2 {margin-bottom:24px}
+ .journal.journal-page .journal-grid {grid-template-columns:minmax(0,1fr);gap:28px}
+ .journal.journal-page .journal-copy {max-width:var(--text-reading-measure)}
+}
+@media(max-width:600px){
+ body>footer {display:flex;flex-direction:column;align-items:flex-start}
+ body>footer p {max-width:var(--text-reading-measure)}
+ .mdm-about-body>section:not(.mdm-faq) p {font-size:1rem}
+ .journal.journal-page .journal-feature {padding:20px}
+ .journal-search-field {flex-wrap:wrap}
+ .journal-search input {flex-basis:100%}
+ .journal.journal-page>h1 {letter-spacing:-.025em}
+ .inquiry-heading {display:block}
+ .inquiry-heading h1 {margin-block:20px}
+}
+@media(prefers-reduced-motion:reduce){.editorial-accent{animation:none;transition:none}}

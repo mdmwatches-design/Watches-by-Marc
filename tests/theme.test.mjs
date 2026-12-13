@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+const css=readFileSync(new URL('../public/heritage-tokens.css',import.meta.url),'utf8');
+const tokens=Object.fromEntries([...css.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(m=>[m[1],m[2].trim()]));
+function color(name){const v=tokens[name];assert(v,`Missing token ${name}`);return v.startsWith('var(')?color(v.slice(4,-1)):v}
+function luminance(hex){const rgb=hex.slice(1).match(/../g).map(n=>parseInt(n,16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722}
+function contrast(a,b){const values=[luminance(color(a)),luminance(color(b))].sort((a,b)=>b-a);return (values[0]+.05)/(values[1]+.05)}
+test('Midnight Ink semantic text pairs satisfy normal-text AA contrast',()=>{
+ for(const fg of ['--color-brand','--color-muted','--color-accent-text'])for(const bg of ['--color-page','--color-card','--color-stone'])assert(contrast(fg,bg)>=4.5,`${fg} on ${bg}`);
+ for(const bg of ['--color-brand','--color-hover'])for(const fg of ['--color-page','--color-on-dark-muted'])assert(contrast(fg,bg)>=4.5,`${fg} on ${bg}`);
+ for(const status of ['error','success','warning'])assert(contrast(`--color-${status}`,`--color-${status}-surface`)>=4.5,status);
+});
+test('Control boundaries and light/dark focus meet 3:1 surface contrast',()=>{
+ for(const bg of ['--color-card','--color-page','--color-stone'])assert(contrast('--color-control-border',bg)>=3);
+ assert(contrast('--color-border-on-dark','--color-brand')>=3);
+});
+test('Public styles no longer reference the old palette or undefined color roles',()=>{
+ const files=readdirSync(new URL('../public/',import.meta.url),{recursive:true}).filter(p=>p.endsWith('.css'));
+ const sheets=files.map(p=>readFileSync(new URL('../public/'+p,import.meta.url),'utf8')).join('\n');
+ assert(!/--(?:palette-(?:oxblood|ivory|bordeaux|brass)|color-(?:ivory|burgundy|champagne))\b/.test(sheets));
+ const defined=new Set([...sheets.matchAll(/(--(?:color|palette)-[\w-]+)\s*:/g)].map(m=>m[1]));
+ for(const [,name] of sheets.matchAll(/var\((--(?:color|palette)-[\w-]+)\)/g))assert(defined.has(name),name);
+});

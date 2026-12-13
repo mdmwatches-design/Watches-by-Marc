@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validatePhotoPayload,photoSelectionError,PHOTO_LIMITS} from '../public/inquiry-photos.mjs';
+const photo={name:'front.png',type:'image/png',content:'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZlSAAAAAASUVORK5CYII='};
+test('optional photos and genuine attachment payload',()=>{assert.deepEqual(validatePhotoPayload([],'sell'),[]);assert.deepEqual(validatePhotoPayload([photo],'sell'),[{filename:'1-front.png',content:photo.content}]);assert.equal(validatePhotoPayload([{...photo,name:'../../front<script>.png'}],'sell')[0].filename,'1-front-script.png')});
+test('reject unexpected types, file spoofing, bad base64 and purchase attachments',()=>{for(const invalid of [{...photo,type:'image/svg+xml'},{...photo,type:'image/jpeg'},{...photo,content:'not base64!'},{...photo,content:btoa('<script>evil</script>')},{...photo,content:''}])assert.throws(()=>validatePhotoPayload([invalid],'sell'));assert.throws(()=>validatePhotoPayload([photo],'buy'));assert.throws(()=>validatePhotoPayload(Array(7).fill(photo),'sell'))});
+test('client limits and server limits agree',()=>{const file={type:'image/jpeg',size:PHOTO_LIMITS.fileBytes};assert.equal(photoSelectionError([file]),'');assert.ok(photoSelectionError([{...file,size:file.size+1}]));assert.ok(photoSelectionError([file,file,file]));assert.ok(photoSelectionError([{...file,type:'image/heic'}]));assert.throws(()=>validatePhotoPayload([{...photo,content:'A'.repeat(Math.ceil(PHOTO_LIMITS.fileBytes/3)*4+4)}],'sell'))});

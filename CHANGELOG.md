@@ -1,0 +1,24 @@
+# Entwicklung von Watches by Marc
+
+## 13. Dezember 2026 · Übergabepaket
+
+Anwendungsstand V104 unverändert gesichert. Neu sind Übergabedokumentation, Git-Regeln, leere Variablenvorlage, lokale Wiederherstellung, Prüfsummen, CMS-Snapshot und zusätzliche Ressourcenkopien. Keine neue Website-Version veröffentlicht. Die [Versionsliste](docs/versionen.tsv) enthält sämtliche 104 gespeicherten Versionsnummern und Commit-IDs. Die folgenden Meilensteine fassen Dateiverlauf und mitgelieferte Projektberichte zusammen. Ein gespeicherter Stand bedeutet nicht automatisch eine Veröffentlichung.
+
+| Versionen | Datum 2026 | Nachvollziehbare Entwicklung |
+| --- | --- | --- |
+| 104 | 11.12. | Letzte bestätigte Veröffentlichung. Kompakter zweizeiliger mobiler Header mit Wortmarke, Sprachen und vier Links. Separate Studie zu mobilen Karten. |
+| 98–103 | 10.12. | Katalog auf der Startseite, Weiterleitung der Boutique, graue Tapisserie in Header und About, lokale Farb- und Kontrastregeln. |
+| 95–97 | 09.–10.12. | Quadratische Produktbilder, kontextabhängige Ausschnitte im CMS, randfüllende Galerie und angepasste Bildpositionierung. |
+| 89–94 | 08.12. | About-Texte und Relief, Hero-Editor und mobiler Fokus, Journal-Mosaik. |
+| 75–88 | 06.–08.12. | Galerie, Zoom, unterschiedliche Darstellungsvarianten, administrative Bildauswahl, kompaktere Produktkarten und Hero. Mehrere Zwischenstände wurden überarbeitet. |
+| 70–74 | 01.–04.12. | FAQ, Ausrichtung, Wechsel zur Marke Watches by Marc, Kupferakzente und Ivory-Noir-Stile. |
+| 64–69 | 09.–16.11. | Editorial Folio, Geschichten, Admin-Suche, flüssige Seitenbreiten und Hero-Karussell. |
+| 50–63 | 08.–09.11. | Adaptiver Katalog, Produktdetail, produktbezogene Anfragen, Midnight Ink, Bildrahmen, Galerie und Lightbox. |
+| 42–49 | 02.–07.11. | Wortmarke, Journal, About, Anfragen, Anhänge, responsive Seitenhülle und Sprachauswahl DE/EN. |
+| 31–41 | 29.–31.10. | Markenkarussell, Bestandsfilter, Artikelbezug, Kabinett, editierbare Seitentexte und Farbentwicklung. |
+| 12–30 | 27.–28.10. | Katalog und Journal, Artikelseiten, redaktionelle Kennzeichnungen, Filter und Eingabehilfen. |
+| 1–11 | 25.–26.10. | Erste statische Fassung, Umstieg auf Worker und CMS, Datenschema, Sammlung und Boutique. |
+
+## Inhaltsstand
+
+Revision 50 wurde am 10. Dezember 2026 um 15:34 Uhr MEZ gespeichert und veröffentlicht. Die Quellcodeversion und die CMS-Revision werden separat gezählt. Der Export enthält den am 13. Dezember ausgelieferten Inhalt. Ein vollständiger Verlauf der redaktionellen Bearbeitungen liegt nicht vor.

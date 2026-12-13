@@ -1,0 +1,521 @@
+{
+  "settings": {
+    "faqItems": [
+      {
+        "id": "about-maison",
+        "question": "Was für Uhren werden angeboten? ",
+        "answer": "Watches by Marc bietet primär Uhren aus Vorbesitz an. Die Auswahl der Uhren wird persönlich von mir getroffen und muss allen internen Qualitätsanforderungen gerecht werden. \nDazu gehören: Originalität, Funktionalität, sowie ein altersgerechter Zustand\n\n\n",
+        "published": true
+      },
+      {
+        "id": "about-journal",
+        "question": "Welche Garantie habe ich?",
+        "answer": "Die Echtheit der Uhr und des Werks wird vor Verkauf auf Originalität geprüft. Sollten Änderungen, zB durch einen Service, wie das Austauschen des Ziffernblattes o.Ä. bekannt sein wird dies im Angebot erklärt. \nAuf die Funktionalität der Uhr besteht eine einjährige Gewährleistung. Aufgrund des Alters einiger Angebote kann die Wasserdichtigkeit nicht garantiert werden. ",
+        "published": true
+      },
+      {
+        "id": "5e3f447c-5613-45e0-bf4b-645e0ebc5c91",
+        "question": "Wie nehme ich Kontakt auf? ",
+        "answer": "Bei Interesse an einer Uhr, kontaktieren Sie mich bitte persönlich, da es zum jetzigen Zeitpunkt keine Online-Bezahlfunktion gibt. \nIch bin per WhatsApp, E-Mail oder über das Anfragen-Formular erreichbar. Ich versuche innerhalb von 24h Ihnen eine Rückmeldung zu Ihrem Anliegen zu geben. ",
+        "published": true
+      },
+      {
+        "id": "0a49f7d1-0393-4e86-bb06-383dee9f10d7",
+        "question": "Kann ich die Uhr vor Kauf persönlich sehen? ",
+        "answer": "Zu dem jetzigen Zeitpunkt gibt es keine öffentliche Boutique. \nDie Uhren befinden sich in einem Banktresor und werden ausschließlich zum Versand ausgelagert und verpackt. \nDennoch möchte ich die bestmögliche Betreuung ermöglichen. Wenn es spezielle Anliegen gibt, können  bei Bedarf zusätzliche Fotos und Videos der Uhr nachgereicht werden. ",
+        "published": true
+      }
+    ],
+    "pageCopy": {
+      "navCabinet": "Referencepoint",
+      "cabinetKicker": "WATCHES BY MARC · EINE PERSÖNLICHE SELEKTION",
+      "cabinetTitle": "Referencepoint ",
+      "cabinetIntro": "Die Anzahl der Uhrenmanufakturen und -hersteller sind über viele Jahre zu einem nahezu unüberschaubaren Markt gewachsen. Und da haben wir uns noch nicht einmal über die immer länger werdende Historie und Modellvielfalt unterhalten. In der Referenzpoint-Ecke sollen historisch relevante Zeitmesser aber auch die mittlerweile gar nicht mehr so nischenhaften \"Independent Watchmakers\" der moderne beleuchtet werden, um in die Tiefe der Sammelleidenschaft vorzudringen. ",
+      "heroFoot": "AUS LEIDENSCHAFT ZUSAMMENGESTELLT\nMIT FREUDE WEITERGEGEBEN.",
+      "arrivalsKicker": "Entdecke die Neuzugänge",
+      "arrivalsTitle": "Neu eingetroffen",
+      "stripTwo": "Versicherter Versand ",
+      "stripThree": "Frankfurt am Main und Umgebung",
+      "journalIntro": "Referenzen, Geschichten und persönliche Perspektiven.",
+      "journalKicker": "Von Hype bis Klassiker",
+      "journalMotto": "Lesestoff für ruhige Minuten",
+      "aboutMotivationText": "Ich bin bereits früh mit der Sammelleidenschaft für allerlei Dinge infiziert worden. Darunter fallen auch und vor allem mechanische Uhren. Das Interesse an Uhren ist seitdem über 16 Jahre lang ein stetiger Begleiter gewesen. Immer wieder in den Hintergrund gerückt, aber nie ganz verloren gegangen, hat es nun seit einigen Jahren so viel Zeit in Anspruch genommen, dass ich mich dazu entschlossen habe, meiner eigentlichen Leidenschaft nachzugehen und mich dieser auch nebenberuflich zu widmen. Daraus ist dann Watches by Marc entstanden. Herzlich willkommen, würde ich mal sagen …\n\nMeine Motivation ist es, hier meinem Interesse an besonderen Uhren nachzugehen und hoffentlich eines Tages auch solche anbieten zu können, die mit absoluter Sicherheit als handwerkliche Kunstwerke bezeichnet werden können.\n\nOftmals sind es aber die Details und Geschichten, die diese Uhren erzählen, die sie besonders machen. Das will ich versuchen, hier einzufangen und mit euch zu teilen. In einer Zeit, in der unser Alltag immer digitaler geworden ist und viele Produkte zunehmend auf möglichst viele Funktionen und technische Neuerungen ausgelegt sind, nehmen mechanische Uhren für mich eine besondere Stellung ein, da sie einfach puristischer und langlebiger sind als ihre heutigen Gegenstücke. Zudem werden sie mit einem Qualitätsanspruch gebaut, den man, wie ich finde, heute nur noch selten antrifft.\n\nIch hoffe, dass ich mit besonderen Uhren, von denen es doch viele gibt, einigen Leuten einen Begleiter fürs Leben anbieten kann, der eines Tages als Erinnerungsstück oder Wegbegleiter weitergereicht werden kann. Daher sollen hier nicht nur moderne Uhren oder etwa solche, die den aktuellsten Trends folgen, zum Verkauf stehen, sondern jene Uhren, die etwas Besonderes in sich verkörpern und dem eigenen Charakter und Stil ihres Trägers gerecht werden.",
+      "faqIntro": "Mein Anliegen. Eure Zufriedenheit ",
+      "heroSlide1Title": "Omega Seamaster 300M ",
+      "heroSlide1Text": "Ref. 2531.80",
+      "heroSlide2Title": "Omega extra-flat Constellation",
+      "heroSlide2Text": "1968 · Kaliber 712 ",
+      "boutiqueKicker": "DIE AKTUELLE AUSWAHL",
+      "headerNote": "TIME FLIES "
+    },
+    "brand": "Watches by Marc ",
+    "tagline": "Site Hustle aus Leidenschaft",
+    "heroTitle": "Eine Frage des Charakters.",
+    "heroText": "Ob Begeisterung für handwerkliche Meisterstücke, zeitlose Klassiker oder historische Relevanz, die angebotenen Uhren erzählen alle eine eigene Geschichte über sich aber auch Ihren Besitzer. ",
+    "heroImage": {
+      "url": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1400&q=85",
+      "alt": "Symbolbild einer Armbanduhr mit Lederarmband"
+    },
+    "heroImages": [
+      {
+        "position": "center",
+        "url": "/media/baa6ba41-147f-4ef3-a24a-895ad9541bca",
+        "alt": "Omega Seamaster 300M"
+      },
+      {
+        "position": "center",
+        "url": "/media/b6dcad65-845f-4784-ba8d-9f850553f7d4",
+        "alt": "Omega Constellation"
+      }
+    ],
+    "heroMobileFocus": [
+      null,
+      100
+    ],
+    "aboutTitle": "Geschichten die nur die Zeit schreiben kann.",
+    "aboutText": "Es gibt einfach manche Dinge die über Generationen hinweg nicht an Relevanz verlieren. So ist es auch mit Uhren. \n\nOft als Erinnerung an einen besonderen Moment oder als Zeichen eines persönlichen Meilensteins erworben, begleiten sie ihre Besitzer über Jahrzehnte. Sie werden weitergegeben, bewahren Erinnerungen und erzählen Geschichten, die weit über ihre ursprüngliche Bestimmung hinausreichen.\n\nUnd selbst wer die Faszination für mechanische Präzision und uhrmacherisches Handwerk nicht teilt, entdeckt vielleicht eines Tages die besondere Bedeutung einer Uhr, wenn sie übertragen wird und man selber die Geschichte weiterschreibt. ",
+    "contactEmail": "",
+    "footerNote": "©WatchesbyMarc",
+    "watchNote": "Einzelangebote. Bei Interesse einfach per E-Mail, Telefon oder Anfrageseite ein unverbindliches Angebot einholen.",
+    "collectionNote": "Beispielsammlung als Platzhalter für deine eigenen Objekte und Geschichten."
+  },
+  "watches": [
+    {
+      "id": "watch-classic",
+      "createdAt": "2026-10-25T16:56:49.111Z",
+      "createdAtEstimated": true,
+      "title": "Der leise Klassiker",
+      "subtitle": "Handaufzug · Leder · Beispielmodell",
+      "text": "Eine zurückhaltende Uhr, die nicht um Aufmerksamkeit bittet. Im echten Angebot erzählen wir hier, was dieses Exemplar besonders macht – vom Zifferblatt bis zu den Spuren seines bisherigen Lebens.",
+      "category": "Mark XX",
+      "price": "1.999,93 €",
+      "condition": "pre",
+      "status": "available",
+      "reference": "",
+      "year": "2005",
+      "movement": "",
+      "size": "40mm",
+      "scope": "",
+      "service": "",
+      "facts": "",
+      "brand": "IWC",
+      "model": "Pilot’s Watch",
+      "slug": "watch-classic",
+      "publishedAt": null,
+      "publicationDateMissing": true,
+      "caseMaterial": "Stahl",
+      "strapMaterial": "Leder",
+      "images": [
+        {
+          "fit": "contain",
+          "position": "center",
+          "url": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Symbolbild einer Armbanduhr mit Lederarmband"
+        }
+      ],
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "watch-daily",
+      "createdAt": "2026-10-25T16:56:49.112Z",
+      "createdAtEstimated": true,
+      "title": "Der tägliche Begleiter",
+      "subtitle": "Automatik · Stahl · Beispielmodell",
+      "text": "Für den Alltag, für unterwegs und für die kleinen Augenblicke dazwischen. Diese Detailseite bietet Platz für Referenz, Werk, Wartungshistorie und eine ehrliche Beschreibung des Zustands.",
+      "category": "",
+      "price": "3.200 €",
+      "condition": "pre",
+      "status": "available",
+      "reference": "",
+      "year": "",
+      "movement": "",
+      "size": "",
+      "scope": "",
+      "service": "",
+      "facts": "",
+      "brand": "Rolex ",
+      "model": "Datejust ",
+      "slug": "watch-daily",
+      "publishedAt": null,
+      "publicationDateMissing": true,
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Symbolbild einer Uhr mit Stahlarmband"
+        }
+      ],
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "watch-nos",
+      "createdAt": "2026-10-25T16:56:49.113Z",
+      "createdAtEstimated": true,
+      "title": "Ein ungetragenes Kapitel",
+      "subtitle": "Quarz · Archivfund · Beispielmodell",
+      "text": "Alt im Kalender, ungetragen am Arm. Bei einem echten NOS-Angebot dokumentieren wir Lagerung, Lieferumfang und technische Prüfung separat vom äußeren Zustand.",
+      "category": "",
+      "price": "950 €",
+      "condition": "pre",
+      "status": "available",
+      "reference": "",
+      "year": "",
+      "movement": "",
+      "size": "",
+      "scope": "",
+      "service": "",
+      "facts": "",
+      "slug": "watch-nos",
+      "publishedAt": null,
+      "publicationDateMissing": true,
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Symbolbild einer minimalistischen Armbanduhr"
+        }
+      ],
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "ad060a7c-1947-4e49-9751-5ca3e235e0fa",
+      "createdAt": "2026-10-25T16:56:49.114Z",
+      "createdAtEstimated": true,
+      "title": "Von der Leinwand ans Handgelenk ",
+      "subtitle": "Ein vielseitiger Klassiker – im Büro, auf dem Boot oder auf der Hochzeit unterm Smoking. ",
+      "text": "",
+      "category": "Taucheruhr",
+      "price": "3000",
+      "condition": "pre",
+      "status": "available",
+      "reference": "",
+      "year": "2000",
+      "movement": "",
+      "size": "41mm",
+      "scope": "",
+      "service": "",
+      "facts": "",
+      "brand": "Omega",
+      "model": "Seamaster 300M",
+      "slug": "ad060a7c-1947-4e49-9751-5ca3e235e0fa",
+      "publishedAt": null,
+      "publicationDateMissing": true,
+      "caseMaterial": "Stahl",
+      "strapMaterial": "Stahl",
+      "editorialBadges": [
+        {
+          "type": "editors_pick",
+          "priority": 1
+        }
+      ],
+      "images": [
+        {
+          "url": "/media/b96847f8-2fdc-4b4c-a0dd-30f927e4caf3",
+          "alt": "IMG_0059"
+        },
+        {
+          "id": "d9e0507c-0de9-41e3-9d94-6b4cd7dc565e",
+          "url": "/media/9dda8ea9-41c6-4722-ad0e-db091745019b",
+          "alt": "IMG_7134"
+        },
+        {
+          "id": "be707417-45bb-4203-82cc-23451a7a4bcb",
+          "url": "/media/2c267f8b-06b5-4b42-9a8a-6491bfbd093f",
+          "alt": "IMG_7133"
+        },
+        {
+          "id": "81ea352d-92f3-4580-a5c9-f15df695609f",
+          "url": "/media/b1298125-dcc8-4a0b-a3bc-269965e90a59",
+          "alt": "IMG_7132"
+        },
+        {
+          "id": "7a561e1f-51d4-405d-82b5-89a48155d08d",
+          "url": "/media/dde8e702-97bc-4e01-8860-0edbd4ccb5ad",
+          "alt": "IMG_7131"
+        },
+        {
+          "id": "11db63c2-9227-4fe4-856a-e5ababb9f355",
+          "url": "/media/faf91a26-7983-497e-b4bf-e437dfc8de7b",
+          "alt": "IMG_7130"
+        },
+        {
+          "id": "78bf5889-4fd9-4286-bc08-a011a708a403",
+          "url": "/media/52e89723-5823-454a-a950-a7af739875a9",
+          "alt": "IMG_7122"
+        }
+      ],
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "74fddf02-c078-4878-937c-d73ee9f20bc3",
+      "createdAt": "2026-12-06T12:16:52.394Z",
+      "createdAtEstimated": false,
+      "title": "",
+      "subtitle": "",
+      "text": "",
+      "category": "Taucheruhr",
+      "price": "",
+      "condition": "pre",
+      "status": "available",
+      "reference": "A1739102/BA78",
+      "year": "",
+      "movement": "",
+      "size": "44 mm",
+      "scope": "Originalbox und Papiere",
+      "service": "",
+      "facts": "",
+      "brand": "Breitling",
+      "model": "Superocean 44",
+      "slug": "74fddf02-c078-4878-937c-d73ee9f20bc3",
+      "publishedAt": "2026-12-06T12:17:20.564Z",
+      "publicationDateMissing": false,
+      "images": [
+        {
+          "id": "ab287ae6-2e70-444d-92e2-d41071f282f2",
+          "url": "/media/8adcb9ac-d29e-461e-8a1e-59b727025dc9",
+          "alt": "DSC00022"
+        },
+        {
+          "id": "d8e768f9-a06e-4804-9072-aa691d98f489",
+          "url": "/media/fc4bea5a-46dd-4a20-8a8b-0628714e5fe8",
+          "alt": "DSC00088"
+        },
+        {
+          "id": "13862192-7d3b-4b85-b3f5-dbc54b514978",
+          "url": "/media/a0b3b994-226e-4baa-a10f-c0450903bfa4",
+          "alt": "DSC00093"
+        },
+        {
+          "id": "b2f92d15-1dad-4ec6-80d8-c0cb333c2810",
+          "url": "/media/2fb08850-30c6-41a7-afa4-f37320c9c0bd",
+          "alt": "DSC00094"
+        }
+      ],
+      "published": true,
+      "demo": false
+    }
+  ],
+  "articles": [
+    {
+      "id": "essay-best",
+      "createdAt": "2026-10-25T16:56:49.115Z",
+      "createdAtEstimated": true,
+      "title": "Die beste Uhr ist nicht immer die vernünftigste.",
+      "subtitle": "Über kleine Eigenheiten, große Gefühle und die Frage, warum uns manche Uhren einfach nicht mehr loslassen.",
+      "text": "Eigentlich lässt sich eine Uhr ziemlich nüchtern beschreiben. Durchmesser, Material, Werk. Eine Handvoll Zahlen und Begriffe, mit denen man viel vergleichen kann. Nur die eine Frage beantworten sie selten: Warum möchte ich ausgerechnet diese Uhr morgen wieder tragen?\n\nVielleicht liegt es an einem Zifferblatt, dessen Farbe sich mit dem Licht verändert. Vielleicht an einem Gehäuse, das sich am Handgelenk selbstverständlich anfühlt. Vielleicht auch an einer kleinen Unvollkommenheit, die aus einem Serienprodukt ein ganz bestimmtes Exemplar macht.\n\nSammeln beginnt als Idee dort, wo reines Vergleichen aufhört. Wenn ein Gegenstand nicht jede Anforderung gewinnt und trotzdem etwas mit uns macht. Eine schöne Uhr muss deshalb nicht die seltenste, die teuerste oder die technisch aufwendigste sein.\n\nGerade bei gebrauchten Uhren gehören Zustand, mögliche Ersatzteile, Service und Herkunft klar beschrieben. Begeisterung und Sorgfalt ergänzen sich. Erst wenn die Fakten stimmen, bekommt die persönliche Geschichte ihren richtigen Platz.\n\nVielleicht ist das die angenehmste Frage vor dem nächsten Kauf: Würde ich diese Uhr auch dann gern tragen, wenn niemand ihren Namen erkennt? Die Antwort nimmt viel Lärm aus der Entscheidung. Und lässt Raum für die eigene Perspektive.",
+      "category": "Gedanken zum Sammeln",
+      "price": "",
+      "condition": "pre",
+      "status": "available",
+      "reference": "",
+      "year": "",
+      "movement": "",
+      "size": "",
+      "scope": "",
+      "service": "",
+      "facts": "",
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Notizbuch und Stift auf einem Schreibtisch"
+        }
+      ],
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "8a1689b7-66f5-4cb9-aeae-f6b0ebc149b4",
+      "createdAt": "2026-10-25T16:56:49.116Z",
+      "createdAtEstimated": true,
+      "title": "Ein Einsteiger-Guide in die Uhrenwelt und was sie bewegt",
+      "subtitle": "Ein Überblick über die Geschichte, Funktionalität und den Appeal von Uhren",
+      "text": "- Uhrenmarken\n- Aspekte: Design, Komplexität, in house werke und materialforschung, Horology \n- ",
+      "category": "Wissenswertes",
+      "price": "",
+      "condition": "pre",
+      "status": "available",
+      "reference": "",
+      "year": "",
+      "movement": "",
+      "size": "",
+      "scope": "",
+      "service": "",
+      "facts": "",
+      "images": [
+        {
+          "url": "/media/643dc744-20ca-4e58-a047-84ae71f696eb",
+          "alt": "IMG_7113"
+        }
+      ],
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "53b06d43-55e7-44af-8892-fb028e223b8a",
+      "createdAt": "2026-10-25T16:56:49.117Z",
+      "createdAtEstimated": true,
+      "title": "Komplikationen ",
+      "subtitle": "vom Tool zum modischen Acessoir ",
+      "text": "Komplikationen und wie sie präsentiert werden mit Markenspezifischen Ausprägungen. \n\n",
+      "category": "Wissenswertes ",
+      "price": "",
+      "condition": "pre",
+      "status": "available",
+      "reference": "",
+      "year": "",
+      "movement": "",
+      "size": "",
+      "scope": "",
+      "service": "",
+      "facts": "",
+      "images": [
+        {
+          "url": "/media/b28c2bd3-365c-4524-9c32-88d05b31b7c4",
+          "alt": "IMG_7114"
+        }
+      ],
+      "published": true,
+      "demo": true
+    }
+  ],
+  "objects": [
+    {
+      "id": "object-camera",
+      "createdAt": "2026-10-25T16:56:49.118Z",
+      "createdAtEstimated": true,
+      "title": "Die Kamera",
+      "subtitle": "Den Moment behalten.",
+      "text": "Eine Kamera verändert die Art, wie man hinsieht. Plötzlich zählen Licht, Oberflächen und jene kleinen Szenen, an denen man sonst vorbeigeht.",
+      "category": "Fotografie",
+      "price": "",
+      "condition": "pre",
+      "status": "available",
+      "reference": "",
+      "year": "",
+      "movement": "",
+      "size": "",
+      "scope": "",
+      "service": "",
+      "facts": "Faszination: Mechanik & Perspektive\nLieblingsdetail: Das Auslösegeräusch",
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Symbolbild einer Kamera"
+        }
+      ],
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "object-car",
+      "createdAt": "2026-10-25T16:56:49.119Z",
+      "createdAtEstimated": true,
+      "title": "Der Sportwagen",
+      "subtitle": "Der Weg ist das Fundstück.",
+      "text": "Es gibt Formen, die man sofort wiedererkennt. Und Fahrten, bei denen das Ziel zweitrangig wird. Hier ist Platz für die Geschichte hinter einem besonderen Fahrzeug.",
+      "category": "Unterwegs",
+      "price": "",
+      "condition": "pre",
+      "status": "available",
+      "reference": "",
+      "year": "",
+      "movement": "",
+      "size": "",
+      "scope": "",
+      "service": "",
+      "facts": "Faszination: Form & Bewegung\nLieblingsdetail: Die Silhouette",
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Symbolbild eines Sportwagens"
+        }
+      ],
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "object-vinyl",
+      "createdAt": "2026-10-25T16:56:49.120Z",
+      "createdAtEstimated": true,
+      "title": "Die Schallplatte",
+      "subtitle": "Eine Seite. Ganz bewusst.",
+      "text": "Eine Platte verlangt eine kleine Entscheidung: auflegen, zuhören, umdrehen. Vielleicht ist gerade diese bewusste Langsamkeit ihr größter Reiz.",
+      "category": "Musik",
+      "price": "",
+      "condition": "pre",
+      "status": "available",
+      "reference": "",
+      "year": "",
+      "movement": "",
+      "size": "",
+      "scope": "",
+      "service": "",
+      "facts": "Faszination: Klang & Cover\nLieblingsdetail: Die Rille",
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Symbolbild von Schallplatten"
+        }
+      ],
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "object-watch",
+      "createdAt": "2026-10-25T16:56:49.121Z",
+      "createdAtEstimated": true,
+      "title": "Die Armbanduhr",
+      "subtitle": "Ein kleines Stück Beständigkeit.",
+      "text": "Manche Uhren werden zu Begleitern. Nicht wegen einer Rangliste, sondern weil sich mit ihnen Erinnerungen verbinden. Diese Karte ist für ein Stück, das bleiben darf.",
+      "category": "Zeitmesser",
+      "price": "",
+      "condition": "pre",
+      "status": "available",
+      "reference": "",
+      "year": "",
+      "movement": "",
+      "size": "",
+      "scope": "",
+      "service": "",
+      "facts": "Faszination: Proportion & Patina\nLieblingsdetail: Das Zifferblatt",
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1400&q=85",
+          "alt": "Symbolbild einer Armbanduhr mit Lederarmband"
+        }
+      ],
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "75ffc8eb-127c-42e2-b548-6e89ffce142b",
+      "createdAt": "2026-10-26T12:53:15.206Z",
+      "createdAtEstimated": false,
+      "title": "Figuren und Skulpturen ",
+      "subtitle": "",
+      "text": "",
+      "category": "Skulpturen",
+      "price": "",
+      "condition": "pre",
+      "status": "available",
+      "reference": "",
+      "year": "",
+      "movement": "",
+      "size": "",
+      "scope": "",
+      "service": "",
+      "facts": "",
+      "images": [
+        {
+          "id": "3ca06d54-3847-4e99-9bdc-4dd36ac643d3",
+          "url": "/media/b96847f8-2fdc-4b4c-a0dd-30f927e4caf3",
+          "alt": "IMG_0059"
+        }
+      ],
+      "published": true,
+      "demo": false
+    }
+  ]
+}

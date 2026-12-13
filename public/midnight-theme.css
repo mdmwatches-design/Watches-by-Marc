@@ -1,0 +1,121 @@
+/* Surface composition, loaded after component geometry. No changes to photos or layout. */
+:root {color-scheme:light}
+.catalog-page {
+ --ink:var(--color-page);--muted:var(--color-on-dark-muted);--line:var(--color-track-on-dark);
+ --color-focus:var(--color-page);--color-disabled:var(--color-on-dark-muted);
+ background:var(--color-surface-boutique);color:var(--color-page);
+}
+.catalog-page>.kicker,.catalog-page>.demo {color:var(--color-on-dark-muted)}
+.catalog-page .watch-card,.new-arrivals .watch-card {
+ --paper:var(--color-card);--photo-surface:var(--color-card);
+}
+.catalog-page .watch-front,.new-arrivals .watch-front,
+.catalog-page .watch-back,.new-arrivals .watch-back {background:var(--color-card);border-color:var(--color-border);box-shadow:none}
+.catalog-page .watch-image-area,.watch-card .watch-slides,.watch-card .watch-image-area>.watch-hover-preview {background:var(--color-card)}
+.watch-detail .watch-image-area,.watch-detail .watch-slides {background:var(--color-card)}
+.catalog-page .catalog-discovery,.catalog-filter-dialog {background:var(--color-surface-discovery)}
+.catalog-page .catalog-discovery :is(select,input[type=number]),.catalog-filter-dialog :is(select,input[type=number]) {background:var(--color-card)}
+.new-arrivals {--muted:var(--color-on-dark-muted);--ink:var(--color-page);--line:var(--color-track-on-dark);--color-focus:var(--color-page);background:var(--color-surface-arrivals);color:var(--color-page)}
+.watch-back .eyebrow,.watch-back .magazine-rubric {color:var(--color-accent-text)}
+.watch-back .eyebrow {border-bottom-color:var(--color-border)}
+.watch-back .eyebrow:before {background:var(--color-accent)}
+.editorial-badge,.catalog-page .editorial-badge {background:var(--color-card);color:var(--color-accent-text)}
+.editorial-popover {background:var(--color-card);border-color:var(--color-border)}
+.product-journal-card {background:var(--color-card)}
+/* The archive is a calm exhibition; the home editorial band provides the dark beat. */
+#quartett.cabinet {
+ --color-focus:var(--color-brand);background:var(--color-surface-cabinet);color:var(--color-brand);
+}
+#quartett.cabinet :is(.kicker,.tiny,.cabinet-intro,.cabinet-motto,.cabinet-count),
+#quartett.cabinet .cabinet-filters button {color:var(--color-muted);opacity:1}
+#quartett.cabinet .cabinet-filters button[aria-pressed=true] {color:var(--color-brand);border-color:var(--color-brand)}
+#quartett.cabinet .cabinet-arrows button {color:var(--color-brand);border-color:var(--color-control-border)}
+#quartett.cabinet .cabinet-arrows button:hover:not(:disabled) {background:var(--color-card)}
+#quartett.cabinet :is(a,button,[tabindex]):focus-visible {outline-color:var(--color-brand)}
+#quartett.cabinet .cabinet-progress {background:var(--color-border)}
+#quartett.cabinet .cabinet-progress span {background:var(--color-brand)}
+.cabinet-card,.journal-cabinet .cabinet-card {background:var(--color-card);box-shadow:none}
+.journal.journal-cabinet {background:var(--color-editorial);color:var(--color-page)}
+.journal.journal-page {
+ --ink:var(--color-brand);--muted:var(--color-muted);--line:var(--color-border);--color-focus:var(--color-brand);
+ background:var(--color-background-journal);color:var(--color-brand);
+}
+.journal.journal-page :is(.journal-copy p,.empty-message,.journal-intro,.journal-result-count,.eyebrow,.tiny,.kicker,.article-meta) {color:var(--color-muted)}
+.journal.journal-page .journal-search input {color:var(--color-brand);color-scheme:light;caret-color:var(--color-brand)}
+.journal.journal-page .journal-search input::placeholder {color:var(--color-muted)}
+.journal.journal-page .journal-search-field {border-color:var(--color-control-border)}
+.journal.journal-page .textlink {color:var(--color-brand);border-color:var(--color-control-border)}
+.journal.journal-page .textlink:hover {color:var(--color-accent-text);border-color:currentColor}
+.journal.journal-page :is(a,button,input):focus-visible {outline-color:var(--color-brand)}
+.article-quote {border-left-color:var(--color-accent)}
+.article-progress>span {background:var(--color-accent-text)}
+/* Personal and contact introductions remain light; the global header is the anchor. */
+.mdm-about-intro,.inquiry-heading {background:var(--color-stone);color:var(--color-brand)}
+.mdm-about-intro .kicker,.inquiry-heading :is(.kicker,.eyebrow) {color:var(--color-muted)}
+.inquiry-heading>p {opacity:1;color:var(--color-muted)}
+.inquiry-choice label,.inquiry-field :is(input,textarea,select) {background:var(--color-card)}
+.inquiry-choice label:has(:checked) {background:var(--color-surface-selected)}
+.inquiry-form :is(input,textarea,select):disabled {background:var(--color-surface-disabled);color:var(--color-disabled)}
+/* Retained brand components inherit the palette without reintroducing their removed section. */
+.brand-world .brand-card {background:var(--color-card);border-color:var(--color-border);box-shadow:0 2px 8px var(--color-shadow)}
+.brand-world .brand-card:hover {background:var(--color-card);box-shadow:0 4px 12px var(--color-shadow)}
+body>header {border-bottom-color:var(--color-track-on-dark)}
+/* Dark-surface focus stays neutral and bright; copper is primarily a fine-line accent. */
+.journal-cabinet :is(a,button,[tabindex]):focus-visible {outline-color:var(--color-page)}
+.about :is(.tiny,.demo) {color:var(--color-muted)}
+.watch-card .product-reference,.watch-card .product-technical {color:var(--color-muted)}
+
+/* Development preparation for Folio 2.1: dark exhibition, light editorial rhythm.
+   Folio geometry lives in editorial-folio.css; no runtime content changes. */
+.catalog-page .catalog-discovery,.catalog-filter-dialog {
+ --ink:var(--color-page);--muted:var(--color-on-dark-muted);--line:var(--color-border-on-dark);
+ --color-focus:var(--color-page);--color-disabled:var(--color-on-dark-muted);
+ background:var(--color-surface-discovery);color:var(--color-page);color-scheme:dark;
+}
+.catalog-page .catalog-discovery :is(input,select),.catalog-filter-dialog :is(input,select) {
+ color:var(--color-page);color-scheme:dark;accent-color:var(--color-page);caret-color:var(--color-page);
+}
+.catalog-page .catalog-discovery :is(select,input[type=number]),.catalog-filter-dialog :is(select,input[type=number]),
+.catalog-page .catalog-discovery .mobile-filter-open {background:var(--color-dark-control);border-color:var(--color-border-on-dark);color:var(--color-page)}
+.catalog-page .catalog-sort select option,.catalog-filter-dialog select option {background:var(--color-dark-control);color:var(--color-page)}
+.catalog-page .catalog-discovery input::placeholder,.catalog-filter-dialog input::placeholder {color:var(--color-on-dark-muted);opacity:1}
+.catalog-page .catalog-search-field button,.catalog-filter-dialog .action-primary {
+ background:var(--color-page);color:var(--color-brand);border-color:var(--color-page);
+}
+.catalog-page .catalog-search-field button:hover {background:var(--color-stone)}
+.catalog-page .catalog-discovery .filter-chip,.catalog-discovery .discovery-active {
+ background:var(--color-dark-control);color:var(--color-page);border-color:var(--color-border-on-dark);
+}
+.catalog-page .catalog-discovery .filter-chip:hover,.catalog-page .catalog-discovery-toggle:hover {background:var(--color-dark-control-hover)}
+.catalog-page .catalog-discovery .catalog-categories button[aria-pressed=true] {color:var(--color-page);border-color:var(--color-page)}
+.catalog-page .catalog-discovery :is(button,input,select,summary):focus-visible,
+.catalog-filter-dialog :is(button,input,select,summary):focus-visible {outline-color:var(--color-page)}
+.new-arrivals :is(.arrivals-intro,.arrival-date-note,.demo,.tiny),.catalog-page>.empty-message {color:var(--color-on-dark-muted)}
+.new-arrivals .arrivals-arrows button {color:var(--color-page);border-color:var(--color-border-on-dark);background:transparent}
+.new-arrivals .arrivals-arrows button:hover:not(:disabled) {background:var(--color-dark-control)}
+.new-arrivals .arrivals-progress {background:var(--color-track-on-dark)}
+.new-arrivals .arrivals-progress>span {background:var(--color-on-dark-muted)}
+.new-arrivals .arrivals-footer .action,.catalog-page .catalog-pagination .catalog-more {
+ background:var(--color-page);color:var(--color-brand);border-color:var(--color-page);
+}
+.new-arrivals .arrivals-footer .action:hover,.catalog-page .catalog-pagination .catalog-more:hover {background:var(--color-stone)}
+/* Bright editorial sections provide the return to daylight after the boutique. */
+.journal.journal-cabinet {
+ --ink:var(--color-brand);--muted:var(--color-muted);--line:var(--color-border);--color-focus:var(--color-brand);
+ background:var(--color-stone);color:var(--color-brand);
+}
+.journal.journal-cabinet :is(.kicker,.tiny,.eyebrow,.journal-intro,.journal-copy p,.cabinet-intro,.cabinet-motto,.cabinet-count) {color:var(--color-muted)}
+.journal.journal-cabinet :is(.cabinet-filters button,.cabinet-arrows button,.textlink) {color:var(--color-brand);border-color:var(--color-control-border)}
+.journal.journal-cabinet .cabinet-filters button[aria-pressed=true] {border-color:var(--color-brand)}
+.journal.journal-cabinet .cabinet-progress {background:var(--color-border)}
+.journal.journal-cabinet .cabinet-progress span {background:var(--color-brand)}
+.journal.journal-cabinet .action.action-primary {background:var(--color-brand);color:var(--color-page);border-color:var(--color-brand)}
+.journal.journal-cabinet .action.action-primary:hover {background:var(--color-hover)}
+.journal.journal-cabinet :is(a,button,[tabindex]):focus-visible {outline-color:var(--color-brand)}
+
+.catalog-filter-dialog .cta {background:var(--color-page);color:var(--color-brand);border-color:var(--color-page)}
+.catalog-filter-dialog .catalog-filter-form {color:var(--color-page)}
+
+.journal.journal-cabinet .journal-selection {color:var(--color-muted)}
+.journal.journal-cabinet .action.action-secondary {color:var(--color-brand);border-color:var(--color-control-border);background:transparent}
+.journal.journal-cabinet .action.action-secondary:hover {background:var(--color-card);border-color:var(--color-brand)}

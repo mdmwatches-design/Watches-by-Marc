@@ -1,0 +1,359 @@
+/* Surface roles override former dark boutique/journal scopes, never geometry or interactions. */
+:root,.catalog-page,.editorial-article,.catalog-page .watch-back,.catalog-page .watch-image-area {
+  --paper:var(--color-page);--ink:var(--color-brand);--muted:var(--color-muted);--line:var(--color-border);--orange:var(--color-accent-text);
+}
+body,body>header,body>footer,.hero,.new-arrivals,.about {background:var(--color-page);color:var(--color-brand)}
+.hero-copy>p,.journal-copy p,.modal-inner p {color:var(--color-muted)}
+.brand-world,.notice {background:var(--color-stone)}
+.brand-card {background:var(--color-page);border-color:var(--color-border)}
+.brand-card:hover {background:var(--color-card);border-color:var(--color-control-border)}
+nav a:hover,.textlink:hover,.catalog-page .textlink:hover {color:var(--color-brand)}
+nav a:hover {text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.textlink {border-color:var(--color-control-border);color:var(--color-brand)}
+.action,.catalog-page .watch-actions .action {
+  --action-fill:var(--color-brand);--action-label:var(--color-page);--action-border:var(--color-control-border);
+}
+.action.action-primary,.cta {background:var(--color-brand);color:var(--color-page);border-color:var(--color-brand)}
+.action.action-primary:hover,.catalog-page .watch-actions .action-primary:hover,.cta:hover {background:var(--color-hover);border-color:var(--color-hover);color:var(--color-page)}
+.action.action-secondary,.catalog-page .watch-actions .action-secondary {background:transparent;color:var(--color-brand);border-color:var(--color-control-border)}
+.action.action-secondary:hover,.catalog-page .watch-actions .action-secondary:hover {background:var(--color-stone);border-color:var(--color-brand);color:var(--color-brand)}
+:is(button,input,select,a,[tabindex]):focus-visible,.catalog-page :is(button,input,select,a):focus-visible,.catalog-page .watch-image-area :is(button,a):focus-visible,.catalog-page .watch-back :is(button,a):focus-visible,.journal-page :is(button,a,input):focus-visible,.editorial-article :is(a,button,select):focus-visible {outline:2px solid var(--color-focus);outline-offset:4px}
+:is(button,input,select):disabled {color:var(--color-disabled);cursor:not-allowed}
+.catalog-page>.kicker,.catalog-page>.demo,.catalog-page .product-brand,.catalog-page .product-availability,.catalog-page .catalog-categories button,.catalog-page .watch-actions .flip-open {color:var(--color-muted)}
+.catalog-page .catalog-categories button[aria-pressed=true] {color:var(--color-brand);border-color:var(--color-brand)}
+.catalog-filter-form {background:var(--color-stone)}
+.catalog-page .catalog-sort select option {background:var(--color-page);color:var(--color-brand)}
+.catalog-page .catalog-filter-form input::placeholder {color:var(--color-muted)}
+.filter-chip {background:var(--color-stone);border-color:var(--color-control-border)}
+:is(.catalog-sort select,.price-inputs input,.article-reading-settings select,.mobile-filter-open) {border-color:var(--color-control-border)}
+/* Uncropped 4:5 galleries blend into their host surface instead of white letterboxing. */
+.watch-card {--photo-surface:var(--color-page)}
+.catalog-page .watch-card {--photo-surface:var(--color-brand)}
+.watch-card .watch-slides,.watch-card .watch-image-area,.catalog-page .watch-image-area,.watch-card .watch-image-area>.watch-hover-preview {background:var(--photo-surface);--paper:var(--photo-surface)}
+.catalog-page .watch-image-area>.badge,.editorial-badge,.catalog-page .editorial-badge {background:var(--color-page);color:var(--color-brand);border-color:var(--color-border)}
+.gallery-arrow,.catalog-page .watch-image-area:hover .gallery-arrow {color:var(--color-brand);background:var(--color-page);border-color:var(--color-control-border)}
+.watch-dots button span,.catalog-page .watch-dots button span {background:var(--color-control-border)}
+.watch-dots button[aria-pressed=true] span,.catalog-page .watch-dots button[aria-pressed=true] span {background:var(--color-brand);box-shadow:0 0 0 2px var(--color-page),0 0 0 3px var(--color-brand)}
+.catalog-page .watch-actions {border-color:var(--color-border)}
+.watch-back,.catalog-page .watch-back {background:var(--color-page);color:var(--color-brand);border-color:var(--color-border);box-shadow:none}
+.watch-back .eyebrow {border-bottom-color:var(--color-editorial);color:var(--color-editorial)}
+.watch-back .magazine-rubric {color:var(--color-editorial)}
+.watch-back .eyebrow:before {background:var(--color-editorial)}
+.editorial-popover {box-shadow:0 6px 22px color-mix(in srgb,var(--color-brand) 12%,transparent)}
+.editorial-note>svg {color:var(--color-accent-text)}
+/* Editorial contrast is scoped independently from the light boutique. */
+.journal,.journal.journal-page {
+  --ink:var(--color-page);--muted:var(--color-on-dark-muted);
+  --line:color-mix(in srgb,var(--color-page) 24%,transparent);
+  --color-focus:var(--color-page);
+  background:var(--color-editorial);color:var(--color-page);border-color:var(--line);
+}
+.journal :is(.journal-copy p,.empty-message,.journal-intro,.journal-result-count,.eyebrow,.tiny,.kicker,.article-meta) {color:var(--color-on-dark-muted)}
+.journal .eyebrow:before {background:var(--color-accent)}
+.journal .journal-stories .journal-grid+.journal-grid {border-color:var(--line)}
+.journal .journal-search input {color:var(--color-page);color-scheme:dark;caret-color:var(--color-page)}
+.journal .journal-search input::placeholder {color:var(--color-on-dark-muted);opacity:1}
+.journal .journal-search-field {border-color:var(--color-accent)}
+.journal .textlink,.journal .journal-search .textlink {color:var(--color-page);border-color:var(--color-accent)}
+.journal .textlink:hover,.journal .journal-search .textlink:hover {color:var(--color-page);border-color:var(--color-page)}
+.journal .action.action-primary {background:var(--color-page);color:var(--color-editorial);border-color:var(--color-page)}
+.journal .action.action-primary:hover {background:var(--color-stone);color:var(--color-editorial);border-color:var(--color-stone)}
+.journal .action.action-secondary {background:transparent;color:var(--color-page);border-color:var(--color-on-dark-muted)}
+.journal .action.action-secondary:hover {background:color-mix(in srgb,var(--color-page) 8%,transparent);color:var(--color-page);border-color:var(--color-page)}
+.journal :is(a,button,input):focus-visible {outline-color:var(--color-page)}
+.editorial-article {--article-hero-surface:var(--color-editorial);--article-paper-surface:var(--color-page)}
+.article-hero {--color-focus:var(--color-page)}
+.article-hero a:focus-visible {outline-color:var(--color-page)}
+.article-progress {background:var(--color-page)}
+.article-progress>span {background:var(--color-editorial)}
+.article-related,.article-products {background:var(--color-stone)}
+#quartett {background:var(--color-brand);color:var(--color-page);--color-focus:var(--color-page)}
+#quartett .collect {background:var(--color-page);color:var(--color-brand)}
+#quartett :is(.kicker,.tiny,.quartett-head,.demo,.collection-count,.collectible-empty),#quartett .collectible-filters button {color:var(--color-on-dark-muted)}
+#quartett .collectible-filters button[aria-pressed=true] {color:var(--color-page);border-color:var(--color-page)}
+#quartett .collection-progress {background:color-mix(in srgb,var(--color-brand) 70%,black)}
+#quartett .collection-progress>span {background:var(--color-on-dark-muted)}
+.arrivals-progress>span {background:var(--color-brand)}
+.watch-lightbox {--color-focus:var(--color-page)}
+.watch-lightbox .gallery-arrow {--color-focus:var(--color-brand)}
+
+/* Shared product cards on the showroom and boutique, including both flip faces. */
+.new-arrivals .watch-card,.catalog-page .watch-card {
+  --ink:var(--color-brand);--muted:var(--color-muted);--line:var(--color-border);
+  --paper:var(--color-page);--photo-surface:var(--color-page);--color-focus:var(--color-brand);
+  color:var(--color-brand);
+}
+.new-arrivals .watch-front,.catalog-page .watch-front {
+  padding:14px;background:var(--color-page);color:var(--color-brand);
+  border:1px solid var(--color-border);border-radius:10px;
+  box-shadow:0 3px 12px color-mix(in srgb,var(--color-brand) 5%,transparent);
+}
+.new-arrivals .watch-back,.catalog-page .watch-back {border-radius:10px}
+.new-arrivals .watch-image-area,.catalog-page .watch-image-area,.watch-card .watch-slides {border-radius:5px}
+.new-arrivals .watch-card .card-meta,.catalog-page .watch-card .card-meta {padding:0 4px;margin-top:18px}
+.new-arrivals .watch-card .watch-actions,.catalog-page .watch-card .watch-actions {margin:18px 4px 4px}
+.catalog-page .watch-card .product-brand,.catalog-page .watch-card .product-availability {color:var(--color-muted)}
+.catalog-page .watch-card .watch-actions .action-primary {background:var(--color-brand);color:var(--color-page);border-color:var(--color-brand)}
+.catalog-page .watch-card .watch-actions .action-primary:hover {background:var(--color-hover);color:var(--color-page);border-color:var(--color-hover)}
+.catalog-page .watch-card .watch-actions .action-secondary {background:transparent;color:var(--color-brand);border-color:var(--color-control-border)}
+.catalog-page .watch-card .watch-actions .action-secondary:hover {background:var(--color-stone);color:var(--color-brand);border-color:var(--color-brand)}
+.catalog-page .watch-card .watch-dots button span {background:var(--color-control-border)}
+.catalog-page .watch-card .watch-dots button[aria-pressed=true] span {background:var(--color-brand);box-shadow:0 0 0 2px var(--color-page),0 0 0 3px var(--color-brand)}
+
+/* Section background for arrivals. */
+.new-arrivals {background:var(--color-surface-arrivals);color:var(--color-brand);--muted:var(--color-brand)}
+.new-arrivals .arrivals-arrows button {border-color:var(--color-brand)}
+
+/* Product-first three-zone card: edge-to-edge photograph, facts, then actions. */
+.new-arrivals .watch-front,.catalog-page .watch-front {padding:0;background:var(--color-page);border-color:color-mix(in srgb,var(--color-brand) 13%,var(--color-page));border-radius:6px;box-shadow:none}
+.new-arrivals .watch-back,.catalog-page .watch-back {border-radius:6px}
+.watch-card .card-gallery-slot {border-radius:5px 5px 0 0;overflow:hidden}
+.new-arrivals .watch-image-area,.catalog-page .watch-image-area,.watch-card .watch-slides {border-radius:0}
+.new-arrivals .watch-card .card-meta,.catalog-page .watch-card .card-meta {min-height:0;margin:0;padding:20px 20px 0}
+.watch-card .product-brand {font-size:11px;line-height:1.5;letter-spacing:1.1px;margin-bottom:7px}
+.new-arrivals .watch-card .product-identity h3,.catalog-page .watch-card .product-identity h3 {font-size:28px;line-height:1.15;margin:0;letter-spacing:-.3px}
+.watch-card .product-reference {font-size:12px;line-height:1.5;margin-top:8px}
+.new-arrivals .watch-card .product-technical,.catalog-page .watch-card .product-technical {font-size:12px;line-height:1.65;min-height:0;margin-top:9px}
+.watch-card .product-offer {margin-top:0;padding-top:18px;align-items:baseline}
+.watch-card .product-offer .price {font-size:17px;font-weight:500;line-height:1.4}
+.watch-card .product-availability {font-size:11px}
+.new-arrivals .watch-card .watch-actions,.catalog-page .watch-card .watch-actions {display:flex;flex-direction:column;align-items:stretch;gap:3px;margin:18px 20px 12px;padding:0}
+.watch-card .watch-actions .action {min-height:44px;border-radius:4px}
+.watch-card .watch-actions .editorial-action {display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 0;border:0;background:transparent;color:var(--color-brand);font:400 12px/1.5 'DM Sans',Arial,sans-serif;cursor:pointer}
+.watch-card .editorial-action span {text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;text-decoration-thickness:1px}
+.watch-card .editorial-action:hover span {text-decoration-color:currentColor}
+.watch-card .editorial-action svg {width:17px;height:17px;flex-shrink:0}
+.watch-card .gallery-arrow {width:44px;height:44px}
+.watch-card .watch-dots button {min-width:44px;min-height:44px}
+.watch-card .watch-gallery-nav {margin:0;padding:0 12px}
+.catalog-page .catalog-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1101px) and (max-width:1499px){.arrivals-track>.watch-card{flex-basis:calc((100% - 48px)/3);width:calc((100% - 48px)/3)}}
+@media(max-width:1100px){.catalog-page .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.catalog-page .catalog-grid{grid-template-columns:1fr}.new-arrivals .watch-card .card-meta,.catalog-page .watch-card .card-meta{padding:18px 18px 0}.new-arrivals .watch-card .watch-actions,.catalog-page .watch-card .watch-actions{margin:16px 18px 10px}}
+
+/* Stone discovery panel keeps brass reserved for editorial details. */
+.catalog-page .catalog-discovery {
+ --ink:var(--color-brand);--muted:var(--color-muted);--line:color-mix(in srgb,var(--color-brand) 24.0%,transparent);
+ background:var(--color-surface-discovery);color:var(--ink);border-radius:6px;
+ padding:30px 32px 8px;margin:38px 0 36px;
+}
+.catalog-search>label {display:block;font:normal 27px/1.2 'Libre Caslon Display',Georgia,serif;margin-bottom:16px}
+.catalog-search-field {display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.catalog-search-field input {flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:14px 'DM Sans',Arial;padding:12px 0;outline-offset:3px;min-height:44px;border-radius:0;color-scheme:light}
+.catalog-search-field input::placeholder {color:var(--color-muted);opacity:1}
+.catalog-search-field button {min-height:44px;padding:10px 23px;border:1px solid var(--color-brand);border-radius:4px;background:var(--color-brand);color:var(--color-page);font:12px 'DM Sans',Arial;cursor:pointer}
+.catalog-discovery .catalog-categories {margin:18px 0 20px;gap:26px}
+.catalog-page .catalog-discovery .catalog-categories button {color:var(--ink)}
+.catalog-page .catalog-discovery .catalog-categories button[aria-pressed=true] {border-color:var(--ink)}
+.catalog-discovery .catalog-toolbar {margin-bottom:18px}
+.catalog-page .catalog-discovery .catalog-sort {color:var(--ink)}
+.catalog-page .catalog-discovery .catalog-sort select {color:var(--ink);color-scheme:light;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:10px 34px 10px 12px;background:color-mix(in srgb,var(--color-card) 16%,transparent)}
+.catalog-page .catalog-discovery .catalog-filter-form {background:transparent;border-color:var(--line);gap:12px;padding:14px 0}
+.catalog-discovery :is(.facet,.more-facets)>summary {list-style:none;display:flex;align-items:center;gap:8px;padding:12px; border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+.catalog-discovery summary::-webkit-details-marker {display:none}
+.catalog-discovery :is(.facet,.more-facets)>summary::after {content:'';width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-left:auto;margin-right:3px}
+.catalog-discovery :is(.facet,.more-facets)[open]>summary::after {transform:rotate(225deg)}
+.catalog-discovery .facet fieldset {padding:10px 12px}
+.catalog-page .catalog-discovery :is(.facet small,.facet p,.facet-total,.catalog-count) {color:var(--muted)}
+.catalog-page .catalog-discovery .price-inputs input {color:var(--ink);border-color:var(--line);color-scheme:light;background:color-mix(in srgb,var(--color-card) 16%,transparent);border-radius:4px;min-height:44px}
+.catalog-page .catalog-discovery .filter-chip {color:var(--ink);background:color-mix(in srgb,var(--color-card) 22%,transparent);border-color:var(--line);border-radius:30px;padding:10px 15px}
+.catalog-discovery .catalog-chips:empty {display:none}
+.catalog-discovery .catalog-result-line {margin:8px 0 0;min-height:54px}
+.catalog-page .catalog-discovery .catalog-reset {color:var(--ink);border-color:transparent}
+.catalog-page .catalog-discovery .catalog-reset:hover {border-color:var(--ink)}
+.catalog-discovery :is(button,input,select,summary):focus-visible {outline:2px solid var(--color-brand);outline-offset:4px}
+.catalog-filter-dialog {background:var(--color-surface-discovery);color:var(--color-brand);--ink:var(--color-brand);--muted:var(--color-muted);--line:color-mix(in srgb,var(--color-brand) 24.0%,transparent);border:0;border-radius:8px}
+.catalog-filter-dialog .catalog-filter-form {background:transparent}
+.catalog-filter-dialog input {color-scheme:light}
+@media(max-width:640px){
+ .catalog-page .catalog-discovery {padding:23px 18px 8px;margin:28px 0}
+ .catalog-search>label {font-size:25px}
+ .catalog-search-field {gap:10px;flex-wrap:wrap}
+ .catalog-search-field input {font-size:16px;width:calc(100% - 30px)}
+ .catalog-search-field button {width:100%}
+ .catalog-discovery .catalog-categories {gap:16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .catalog-discovery .catalog-categories button {white-space:nowrap;flex-shrink:0}
+ .catalog-discovery .catalog-categories::-webkit-scrollbar {display:none}
+ .catalog-page .catalog-discovery .mobile-filter-open {color:var(--ink);border-color:var(--line);border-radius:4px;background:color-mix(in srgb,var(--color-card) 16%,transparent)}
+ .catalog-discovery .catalog-toolbar {align-items:end}
+ .catalog-discovery .catalog-sort {flex:1}
+}
+
+/* Compact native disclosure keeps the collection in the foreground. */
+.catalog-page details.catalog-discovery {padding:0}
+.catalog-discovery-toggle {display:flex;align-items:center;gap:20px;min-height:76px;padding:18px 28px;cursor:pointer;list-style:none;border-radius:6px}
+.catalog-discovery-toggle::-webkit-details-marker {display:none}
+.catalog-discovery-toggle .discovery-title {font:normal 25px/1.2 'Libre Caslon Display',Georgia,serif}
+.discovery-status {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 16px;margin-left:auto}
+.discovery-active {font-size:11px;background:color-mix(in srgb,var(--color-card) 25%,transparent);border-radius:20px;padding:6px 11px}
+.discovery-active:empty {display:none}
+.discovery-chevron {width:8px;height:8px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin:0 3px 4px 2px;flex-shrink:0}
+.catalog-discovery[open]>.catalog-discovery-toggle .discovery-chevron {transform:rotate(225deg);margin-bottom:0}
+.catalog-discovery[open]>.catalog-discovery-toggle {border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}
+.catalog-discovery-body {padding:25px 32px 8px}
+.catalog-discovery-body .catalog-result-line {justify-content:flex-end}
+.catalog-discovery-toggle:hover {background:color-mix(in srgb,var(--color-card) 9%,transparent)}
+@media(max-width:640px){
+ .catalog-page details.catalog-discovery {padding:0}
+ .catalog-discovery-toggle {min-height:70px;padding:17px 18px;gap:12px}
+ .catalog-discovery-toggle .discovery-title {font-size:23px;flex-shrink:0}
+ .discovery-status {gap:6px;font-size:11px}
+ .catalog-discovery-body {padding:22px 18px 8px}
+}
+
+/* Brand world: one clear link per card, balanced logos and restrained depth. */
+.brand-world {min-width:0;overflow:hidden}
+.brand-world .brand-grid {display:flex;flex-wrap:nowrap;gap:24px;position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:auto;max-width:100%;padding:10px 5px 24px}
+.brand-world .brand-grid.is-edge-scrolling {scroll-snap-type:none}
+.brand-world .brand-card {
+ flex:0 0 calc((100% - 48px)/2.7);min-width:0;min-height:244px;
+ scroll-snap-align:start;scroll-margin-inline:5px;padding:0;gap:0;
+ border:1px solid color-mix(in srgb,var(--color-brand) 13%,var(--color-page));border-radius:10px;
+ background:var(--color-card);color:var(--color-brand);
+ box-shadow:0 1px 2px color-mix(in srgb,var(--color-brand) 3.5000000000000004%,transparent),0 10px 20px -14px color-mix(in srgb,var(--color-brand) 25.0%,transparent);
+ justify-content:space-between;text-decoration:none;
+ transition:transform 200ms ease,box-shadow 200ms ease,border-color 200ms ease;
+}
+.brand-world .brand-mark {display:grid;place-items:center;min-width:0;width:100%;height:174px;padding:30px 34px}
+.brand-world .brand-name {font:normal clamp(29px,3vw,40px)/1.15 'Libre Caslon Display',Georgia,serif;overflow-wrap:anywhere;text-align:center}
+.brand-world .has-brand-logo .brand-name {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.brand-world .brand-logo {display:block;width:100%;max-width:200px;height:86px;object-fit:contain;transform:none;filter:none}
+.brand-world .brand-logo[src$="iwc.svg"] {max-width:192px}
+.brand-world .brand-logo[src$="rolex.svg"] {max-width:194px}
+.brand-world .brand-logo[hidden] {display:none}
+.brand-card-footer {display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 48px);min-height:68px;border-top:1px solid color-mix(in srgb,var(--color-brand) 13%,transparent);margin:0 24px;padding:16px 0}
+.brand-card-count {color:var(--color-muted);font-size:12px;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
+.brand-card-cta {display:inline-flex;align-items:center;justify-content:flex-end;gap:10px;font-size:12px;line-height:1.5;font-weight:500;text-align:right;min-width:0}
+.brand-card-cta svg {flex-shrink:0;transition:transform 200ms ease}
+.brand-world .brand-card:focus-visible,.brand-world .brand-grid:focus-visible,.brand-arrows button:focus-visible {outline:2px solid var(--color-brand);outline-offset:3px}
+.brand-world .brand-card:focus-visible .brand-card-cta>span {text-decoration:underline;text-underline-offset:4px}
+.brand-carousel-footer {display:flex;align-items:center;gap:22px;margin-top:8px;min-width:0}
+.brand-carousel-footer[hidden] {display:none}
+.brand-progress {height:2px;flex:1;min-width:0;background:var(--color-border);overflow:hidden}
+.brand-progress span {display:block;height:100%;background:var(--color-accent)}
+.brand-count {font-size:12px;color:var(--color-muted);white-space:nowrap}
+.brand-arrows {display:flex;gap:8px}
+.brand-arrows button {width:44px;height:44px;border:1px solid var(--color-control-border);border-radius:50%;background:transparent;color:var(--color-brand);font-size:18px;cursor:pointer}
+.brand-arrows button:disabled {opacity:.3;cursor:default}
+@media(hover:hover) and (pointer:fine){
+ .brand-world .brand-card:hover {background:var(--color-card);border-color:var(--color-accent);transform:translateY(-3px);box-shadow:0 2px 4px color-mix(in srgb,var(--color-brand) 4.5%,transparent),0 16px 28px -16px color-mix(in srgb,var(--color-brand) 30.0%,transparent)}
+ .brand-card:hover .brand-card-cta>span {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+ .brand-card:hover .brand-card-cta svg {transform:translateX(2px)}
+ .brand-arrows button:hover:not(:disabled) {background:var(--color-page);border-color:var(--color-brand)}
+}
+.brand-world .brand-card:active {transform:translateY(0)}
+@media(max-width:1100px){.brand-world .brand-card{flex-basis:calc((100% - 24px)/2.2);min-height:230px}.brand-world .brand-mark{height:162px;padding:25px 28px}.brand-card-footer{width:calc(100% - 40px);margin-inline:20px;gap:10px}}
+@media(max-width:640px){.brand-world .brand-grid{gap:16px}.brand-world .brand-card{flex-basis:82%;min-height:220px}.brand-world .brand-mark{height:152px}.brand-world .brand-name{font-size:32px}.brand-card-cta{gap:6px;font-size:11px}.brand-card-count{font-size:12px}.brand-carousel-footer{gap:14px;margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.brand-world .brand-card,.brand-world .brand-card:hover,.brand-card-cta svg,.brand-card:hover .brand-card-cta svg{transform:none;transition:none}}
+
+/* Empty inventory choices must stay hidden despite component display rules. */
+.catalog-categories [hidden],.catalog-filter-form [hidden],.brand-world[hidden]{display:none!important}
+
+/* Editorial reading cards on product pages. */
+.product-journal{border-top:1px solid var(--color-border);padding-top:48px;margin-top:48px;min-width:0}
+.product-journal-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:28px}
+.product-journal-heading h2{font:normal clamp(32px,4vw,44px)/1.15 'Libre Caslon Display',Georgia,serif;margin:12px 0}
+.product-journal-heading p{font-size:14px;line-height:1.6;margin:0;color:var(--color-muted)}
+.product-journal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.product-journal-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--color-border);border-radius:8px;background:var(--color-page);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.product-journal-image{aspect-ratio:8/5;overflow:hidden;background:var(--color-stone)}
+.product-journal-image img{width:100%;height:100%;object-fit:cover;display:block}
+.product-journal-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:24px;gap:14px}
+.product-journal-rubric{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--color-accent-text)}
+.product-journal-copy h3{font:normal clamp(26px,2.5vw,34px)/1.15 'Libre Caslon Display',Georgia,serif;margin:0;overflow-wrap:anywhere}
+.product-journal-copy p{font-size:14px;line-height:1.7;margin:0;color:var(--color-brand)}
+.product-journal-read{margin-top:auto;padding-top:8px;font-size:12px;text-decoration:underline;text-underline-offset:5px}
+.product-journal-more{margin-top:24px}
+.product-journal-more summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:16px;min-height:48px;width:fit-content;max-width:100%;margin:0 auto;padding:12px 22px;border:1px solid var(--color-control-border);border-radius:4px;cursor:pointer;font-size:13px}
+.product-journal-more summary::-webkit-details-marker{display:none}
+.product-journal-more>.product-journal-grid{margin-top:28px}
+.journal-toggle-icon{width:8px;height:8px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);flex-shrink:0}
+.journal-collapse-label,.product-journal-more[open] .journal-expand-label{display:none}
+.product-journal-more[open] .journal-collapse-label{display:inline}
+.product-journal-more[open] .journal-toggle-icon{transform:rotate(225deg)}
+.product-journal-card:focus-visible,.product-journal-more summary:focus-visible{outline:2px solid var(--color-brand);outline-offset:4px}
+@media(hover:hover){.product-journal-card:hover{border-color:var(--color-accent);box-shadow:0 8px 22px -16px color-mix(in srgb,var(--color-brand) 35.0%,transparent)}.product-journal-more summary:hover{background:var(--color-stone)}}
+@media(max-width:640px){.product-journal-grid{grid-template-columns:1fr;gap:20px}.product-journal-heading{align-items:flex-start;flex-direction:column}.product-journal-copy{padding:20px}.product-journal{padding-top:32px;margin-top:32px}}
+@media(prefers-reduced-motion:reduce){.product-journal-card{transition:none}}
+
+/* MdM shared theme: functional surface boundaries, without changing layout. */
+.catalog-page {background:var(--color-surface-boutique)}
+#quartett.cabinet {background:var(--color-surface-cabinet)}
+.new-arrivals {background:var(--color-surface-arrivals)}
+.catalog-page .catalog-discovery,.catalog-filter-dialog {
+ --ink:var(--color-text-primary);--muted:var(--color-muted);
+ --line:var(--color-control-border);--color-focus:var(--color-brand);
+ background:var(--color-surface-discovery);color:var(--color-text-primary);
+}
+.catalog-page .catalog-discovery input::placeholder {color:var(--color-muted);opacity:1}
+.catalog-page .catalog-discovery .facet input[type=checkbox],.catalog-filter-dialog input[type=checkbox] {accent-color:var(--color-brand)}
+.catalog-discovery-toggle:hover {background:color-mix(in srgb,var(--color-brand) 5%,transparent)}
+.catalog-page .catalog-discovery .filter-chip,.discovery-active {background:var(--color-page)}
+.catalog-page .catalog-discovery :is(select,input[type=number]),.catalog-filter-dialog :is(select,input[type=number]) {background:var(--color-page);border-color:var(--color-control-border);color:var(--color-brand)}
+.catalog-page .catalog-discovery button:disabled {color:var(--color-muted)}
+.watch-lightbox,.watch-lightbox .watch-slides {background:var(--color-photo-dark)}
+dialog::backdrop {background:var(--color-overlay)}
+/* Two-tone focus stays distinct over both photography and colored surfaces. */
+.watch-image-area :is(a,button):focus-visible,.gallery-thumbnails button:focus-visible {
+ outline:2px solid var(--color-brand);outline-offset:2px;box-shadow:0 0 0 5px var(--color-page);
+}
+.cabinet .cabinet-card:focus-visible {outline-color:var(--color-page)}
+.cabinet .cabinet-filters button:focus-visible,.cabinet .cabinet-arrows button:focus-visible {outline-color:var(--color-page)}
+.cabinet .cabinet-arrows button {border-color:var(--color-border-on-dark)}
+.cabinet .cabinet-arrows button:hover:not(:disabled) {background:var(--color-editorial)}
+
+/* Maison wordmark: reference lettering, without the Instagram crop circle. */
+body>header {
+ --color-focus:var(--color-header-text);
+ background:var(--color-header-background);color:var(--color-header-text);
+ min-height:124px;height:auto;padding:20px 5%;gap:36px;
+ border-bottom:1px solid color-mix(in srgb,var(--color-accent) 38%,var(--color-header-background));
+}
+body>header .maison-wordmark {
+ flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+ min-width:132px;min-height:82px;color:var(--color-header-text);
+ text-decoration:none;font-family:'DM Sans',Arial,sans-serif;letter-spacing:normal;
+}
+body>header .maison-wordmark-lines {display:flex;flex-direction:column;align-items:center;gap:8px;font-style:normal;max-width:230px;text-align:center}
+body>header .maison-wordmark-name {font:400 18px/1.15 'DM Sans',Arial,sans-serif;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;font-style:normal;overflow-wrap:anywhere}
+body>header .maison-wordmark-rule {display:block;width:38px;height:1px;background:var(--color-accent);margin:2px 0 0}
+body>header .maison-wordmark-descriptor {font:500 8px/1.5 'DM Sans',Arial,sans-serif;letter-spacing:.3em;padding-left:.3em;font-style:normal;text-transform:uppercase}
+body>header nav {display:flex;align-items:center;justify-content:center;gap:clamp(22px,3vw,42px);min-width:0;flex-wrap:wrap}
+body>header nav a {display:inline-flex;align-items:center;min-height:44px;padding:10px 0;border-bottom:1px solid transparent;color:var(--color-header-text);font-size:12px;line-height:1.5;text-decoration:none;transition:border-color .18s ease}
+body>header nav a:hover,body>header nav a[aria-current=page] {color:var(--color-header-text);border-bottom-color:var(--color-accent);text-decoration:none;padding-bottom:10px}
+body>header .header-note {color:var(--color-on-dark-muted);font-size:9px;letter-spacing:.12em;line-height:1.6;text-align:right;max-width:210px}
+body>header a:focus-visible {outline:2px solid var(--color-header-text);outline-offset:5px;border-radius:1px}
+@media(max-width:1000px){body>header{gap:24px}body>header .header-note{display:none}body>header nav{margin-left:auto}}
+@media(max-width:640px){
+ body>header{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:18px 5% 6px;gap:10px;min-height:0}
+ body>header .maison-wordmark{min-height:74px;min-width:120px}
+ body>header .maison-wordmark-name{font-size:16px}
+ body>header .maison-wordmark-lines{gap:6px}
+ body>header nav{display:flex;width:100%;margin:0;gap:5px 22px;flex-wrap:wrap}
+ body>header nav a{font-size:11px;min-height:44px;justify-content:center;text-align:center;max-width:100%;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){body>header nav a{transition:none}}
+/* About MdM: personal editorial page, shared Maison colors and typography. */
+.mdm-about{background:var(--color-page);color:var(--color-brand)}
+.mdm-about-intro{height:auto;display:block;padding:64px max(5%,calc((100vw - 1120px)/2)) 58px;background:var(--color-brand);color:var(--color-page);border:0}
+.mdm-about-intro .kicker{color:var(--color-on-dark-muted)}
+.mdm-about-intro h1{font:normal clamp(48px,7vw,88px)/1.05 'Libre Caslon Display',Georgia,serif;margin:22px 0 26px;letter-spacing:-1px;overflow-wrap:anywhere}
+.mdm-about-lead{font:normal clamp(23px,3vw,34px)/1.4 'Libre Caslon Display',Georgia,serif;white-space:pre-line;max-width:720px}
+.mdm-about-body{max-width:1120px;margin:auto;padding:20px 5% 72px}
+.mdm-about-body>section{display:grid;grid-template-columns:70px minmax(0,1fr);gap:28px;padding:46px 0;border-bottom:1px solid var(--color-border)}
+.mdm-about-number{font-size:11px;letter-spacing:.12em;color:var(--color-accent-text);padding-top:12px}
+.mdm-about-body h2{font:normal clamp(32px,4vw,46px)/1.15 'Libre Caslon Display',Georgia,serif;margin:0 0 26px}
+.mdm-about-body p{font:18px/1.85 Georgia,serif;max-width:720px;margin:0 0 22px;overflow-wrap:anywhere}
+.mdm-about-body p:last-child{margin-bottom:0}
+.mdm-about-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.about .mdm-about-home-link{margin-left:24px}
+@media(max-width:640px){.mdm-about-intro{padding:42px 5%}.mdm-about-body{padding-bottom:44px}.mdm-about-body>section{grid-template-columns:1fr;gap:14px;padding:30px 0}.mdm-about-number{padding:0}.mdm-about-body p{font-size:17px}.about .mdm-about-home-link{margin-left:0;margin-right:24px;display:table}}
+/* About FAQ: native disclosures work with keyboard, touch and without JavaScript. */
+.mdm-about-body>section.mdm-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px);padding-block:48px}
+.mdm-faq-heading p{max-width:34ch;font:1rem/1.7 'DM Sans',Arial,sans-serif}
+.mdm-faq-list{min-width:0}.mdm-faq-item{border-top:1px solid var(--color-border)}.mdm-faq-item:last-child{border-bottom:1px solid var(--color-border)}
+.mdm-faq-item>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;min-height:64px;color:var(--color-brand);font:500 1rem/1.6 'DM Sans',Arial,sans-serif;overflow-wrap:anywhere}
+.mdm-faq-item>summary::-webkit-details-marker{display:none}.mdm-faq-item>summary:hover{color:var(--color-accent-text)}.mdm-faq-item>summary:focus-visible{outline:2px solid var(--color-brand);outline-offset:4px}
+.mdm-faq-plus{position:relative;width:20px;height:20px;flex:none}.mdm-faq-plus::before,.mdm-faq-plus::after{content:'';position:absolute;inset:9px 2px;height:1px;background:currentColor}.mdm-faq-plus::after{transform:rotate(90deg)}.mdm-faq-item[open] .mdm-faq-plus::after{transform:none}
+.mdm-faq-answer{padding:0 40px 24px 0;max-width:70ch;overflow-wrap:anywhere}.mdm-about-body .mdm-faq-answer p{font:1rem/1.8 'DM Sans',Arial,sans-serif;margin:0 0 16px}.mdm-about-body .mdm-faq-answer p:last-child{margin:0}
+@media(max-width:800px){.mdm-about-body>section.mdm-faq{grid-template-columns:minmax(0,1fr);gap:24px}.mdm-faq-answer{padding-right:0}.mdm-faq-heading h2{margin-bottom:16px}}
