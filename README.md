@@ -1,6 +1,6 @@
 # Watches by Marc
 
-**Version 105 · veröffentlicht am 13. Dezember 2026 · Mineralgraue Boutique**
+**Version 107 · veröffentlicht am 13. Dezember 2026 · About in Midnight Ink**
 
 Die Gestaltungsänderung ist in [DESIGN.md](DESIGN.md) dokumentiert. Die CMS-Sicherung und die historischen Prüfsummen gehören weiterhin zum [ursprünglichen Export V104](https://github.com/mdmwatches-design/Watches-by-Marc/tree/fba190f50f59eece32789bab586d99c7e98fb2a8).
 
@@ -38,7 +38,7 @@ Für die Entwicklung den laufenden Server zuerst stoppen und `pnpm dev` verwende
 | migration/ | Getrennte lokale Import- und Prüfhilfen. Keine automatische Veröffentlichung |
 | docs/original/ | Unveränderte frühere README und Git-Ignore-Regeln sowie SHA-256 aller 273 Quelldateien |
 | docs/versionen.tsv | Zuordnung der 104 gespeicherten Versionen zu Commits und geänderten Dateien |
-| design-reviews/, weitere ältere Markdown-Dateien | Historische Entwürfe und Prüfberichte. Maßgeblich sind Version 105 und DESIGN.md |
+| design-reviews/, weitere ältere Markdown-Dateien | Historische Entwürfe und Prüfberichte. Maßgeblich sind Version 107 und DESIGN.md |
 
 Die Laufzeit verwendet React 19.2.6, Vinext 1.0.0-beta.5, Next 16.3.4 als Abhängigkeit, Vite 8.0.13, TypeScript, Drizzle und Wrangler 4.92.0. Alle aufgelösten Paketversionen stehen in pnpm-lock.yaml. Die npm-Bezeichnung des ursprünglichen Starters bleibt erhalten.
 

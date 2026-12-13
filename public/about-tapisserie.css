@@ -5,7 +5,7 @@
  --motif-opacity: .86;
  --tile: 42px;
  --motif-stone: var(--color-stone);
- --motif-porcelain: var(--color-stone);
+ --motif-tile: url('/ornaments/micro-stone.svg');
  --motif-fade: radial-gradient(ellipse 78% 110% at 86% 44%, #000 0%, rgba(0,0,0,.92) 28%, rgba(0,0,0,.36) 60%, transparent 88%);
  position:relative;
  isolation:isolate;
@@ -17,7 +17,7 @@
  content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
 }
 :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::before {
- background-image:url('/ornaments/micro-stone.svg');
+ background-image:var(--motif-tile);
  filter:grayscale(1);
  background-repeat:repeat;
  background-size:var(--tile) var(--tile);
@@ -28,7 +28,7 @@
 }
 /* Soft illumination joins the text refuge to the radial field; no panel edge. */
 :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::after {
- background:radial-gradient(ellipse 72% 150% at 6% 46%, var(--motif-porcelain) 0%, color-mix(in srgb,var(--color-stone) 94%,transparent) 32%, color-mix(in srgb,var(--color-stone) 64%,transparent) 56%, transparent 86%);
+ background:radial-gradient(ellipse 72% 150% at 6% 46%, var(--motif-stone) 0%, color-mix(in srgb,var(--motif-stone) 94%,transparent) 32%, color-mix(in srgb,var(--motif-stone) 64%,transparent) 56%, transparent 86%);
 }
 /* Protection follows the REAL text blocks, including enlarged/wrapped text.
    Negative stacking stays inside each isolated text block, above the ornament. */
@@ -37,7 +37,7 @@
 }
 :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) > :is(h1,h2,p)::before {
  content:'';position:absolute;inset:-.6em -.8em;z-index:-1;pointer-events:none;
- background:var(--motif-porcelain);filter:blur(.4em);opacity:.98;
+ background:var(--motif-stone);filter:blur(.4em);opacity:.98;
 }
 @media (min-width:761px) and (max-width:1100px) {
  :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) {
@@ -50,7 +50,7 @@
  }
  :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::before {opacity:calc(var(--motif-opacity) * .48);background-position:right bottom}
  :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::after {
-  background:radial-gradient(ellipse 110% 100% at 0% 20%, var(--motif-porcelain) 0%, color-mix(in srgb,var(--color-stone) 90%,transparent) 42%, transparent 95%);
+  background:radial-gradient(ellipse 110% 100% at 0% 20%, var(--motif-stone) 0%, color-mix(in srgb,var(--motif-stone) 90%,transparent) 42%, transparent 95%);
  }
 }
 @media (forced-colors:active) {
@@ -63,7 +63,6 @@
 /* Header colors are local: other dark site surfaces retain their palette. */
 body > header.tapisserie-header {
  --motif-stone:var(--color-stone);
- --motif-porcelain:var(--color-stone);
  --color-header-text:#252320;
  --color-focus:#252320;
  --color-border-on-dark:#8B8276;
@@ -96,4 +95,26 @@ body > header.tapisserie-header a:focus-visible {outline-color:#252320}
  body > header.tapisserie-header .language-switch a[aria-current=true] {background:Highlight;color:HighlightText}
 }
 
-.mdm-about > .mdm-about-intro h1 .editorial-accent {color:var(--color-accent-text)}
+/* Midnight Ink is limited to the About masthead. The soft masks behind
+   the title and lead use the same ink as the surrounding background. */
+.mdm-about > .mdm-about-intro {
+ --motif-stone:var(--color-brand);
+ --motif-tile:url('/ornaments/micro-ink.svg');
+ --motif-opacity:.94;
+ --color-heading-accent:var(--color-heading-accent-on-dark);
+ color:var(--color-page);
+}
+.mdm-about > .mdm-about-intro::before {filter:none}
+.mdm-about > .mdm-about-intro h1,
+.mdm-about > .mdm-about-intro .mdm-about-lead {color:var(--color-page)}
+/* The heading's blurred backdrop extends beyond its top margin. */
+.mdm-about > .mdm-about-intro .kicker {z-index:1;color:var(--color-on-dark-muted);opacity:1}
+.mdm-about > .mdm-about-intro h1 .editorial-accent {color:var(--color-heading-accent)}
+@media (max-width:760px) {
+ .mdm-about > .mdm-about-intro::before {opacity:.84}
+ .mdm-about > .mdm-about-intro > :is(h1,p)::before {inset:-.35em -.55em;opacity:.86}
+}
+@media (forced-colors:active) {
+ .mdm-about > .mdm-about-intro {--color-heading-accent:CanvasText;color:CanvasText}
+ .mdm-about > .mdm-about-intro :is(h1,.kicker,.mdm-about-lead) {color:CanvasText}
+}

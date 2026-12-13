@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 105
+# Watches by Marc · Gestaltung der Version 107
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -23,7 +23,9 @@ In CSS gilt der Punkt als Dezimalzeichen. Die genauen Einzelregeln, darunter abw
 | --- | --- |
 | Tinte, primäre Aktion und dunkle Flächen | #192A33 |
 | Galerie und Seitenhintergrund | #FAFAF8 |
-| Mineralgrau, Kopfbereich und About-Intro | #E7E9E8 |
+| Mineralgrau im Seitenkopf | #E7E9E8 |
+| About-Einstieg in Midnight Ink | #192A33 |
+| About-Überschrift und Unterzeile, Kupferakzente, kleine Einleitung | #FAFAF8, #D8AD94, #D2DADD |
 | Helle Karte | #FFFFFF |
 | Katalog und Neuheiten | #E9ECEB Mineralgrau |
 | Uhrenkarte, Galerieleiste, Geschichte, Such- und Filterfläche | #FCFCFA Porzellanweiß |
@@ -36,7 +38,7 @@ In CSS gilt der Punkt als Dezimalzeichen. Die genauen Einzelregeln, darunter abw
 
 Kupfer #926249 markiert den aktiven Bildpunkt und die geöffnete Karte. Der mobile Filterdialog verwendet dieselben hellen Farbrollen wie die Suche. Schaltflächen auf den Fotos bleiben dunkel mit heller Schrift und zweifarbigem Tastaturfokus.
 
-Die vollständigen Rollen einschließlich Fokus, Hover, Auswahl, deaktivierter Elemente und Statusflächen stehen in `public/heritage-tokens.css`. Der Header überschreibt Farben lokal. Header und About verwenden das Relief `public/ornaments/micro-stone.svg` in 42-px-Kacheln mit maskierten Pseudoelementen. Grunddeckkraft 0,86, mobil im Header Faktor 0,65, im Intro 0,48. Im Modus erzwungener Farben entfällt die Dekoration. Der dunkle Footer verwendet die helle Kupferakzentfarbe.
+Die vollständigen Rollen einschließlich Fokus, Hover, Auswahl, deaktivierter Elemente und Statusflächen stehen in `public/heritage-tokens.css`. Der Header überschreibt Farben lokal. Der Seitenkopf behält `public/ornaments/micro-stone.svg` mit Deckkraft 0,86 und mobilem Faktor 0,65. Nur der Einstieg von /about verwendet `public/ornaments/micro-ink.svg`. Beide Muster verwenden dieselben vier Reliefzellen pro 42 px Kantenlänge. Die dunkle Variante hat blaugraue Lichtkanten und tiefere Schatten. Ihre Deckkraft beträgt vor dem Verlauf 0,94 und bis einschließlich 760 px Breite 0,84. Das Relief läuft zur Schrift hin aus und ist rechts, mobil rechts unten, am deutlichsten sichtbar. „Watches“ und „Marc“ erscheinen in hellem Kupfer. Die kleine Einleitung liegt über der weichen Hintergrundfläche der Hauptüberschrift. Im Modus erzwungener Farben entfällt die Dekoration. Der dunkle Footer verwendet die helle Kupferakzentfarbe.
 
 ## Aufbau und Interaktionen
 
