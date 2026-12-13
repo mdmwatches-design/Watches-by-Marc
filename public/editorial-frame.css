@@ -1,0 +1,99 @@
+/* Shared Editorial Frame Card for boutique and arrivals; component geometry only. */
+.watch-card.editorial-frame {align-self:stretch;--frame-space:var(--card-frame-space)}
+.editorial-frame .watch-flipper {height:100%}
+.new-arrivals .editorial-frame .watch-front,.catalog-page .editorial-frame .watch-front {
+ display:flex;flex-direction:column;height:100%;padding:var(--frame-space);
+ border:1px solid var(--color-border);border-radius:var(--card-frame-radius);
+ background:var(--color-card);box-shadow:none;
+}
+.editorial-frame .watch-card-header {
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ min-height:44px;margin-bottom:var(--card-frame-gap);min-width:0;
+}
+.editorial-frame .watch-card-header .badge {
+ position:static;display:inline-block;max-width:100%;white-space:normal;
+ background:var(--color-page);color:var(--color-muted);border:1px solid var(--color-border);
+ padding:6px 8px;font:500 10px/1.5 'DM Sans',Arial,sans-serif;letter-spacing:.06em;
+ border-radius:2px;overflow-wrap:anywhere;
+}
+.catalog-page .editorial-frame .watch-card-header .editorial-badge,
+.new-arrivals .editorial-frame .watch-card-header .editorial-badge {
+ position:static;flex:0 0 44px;width:44px;height:44px;transform:none;
+ background:var(--color-card);color:var(--color-accent-text);border-color:var(--color-border);
+}
+.editorial-frame .card-gallery-slot {border-radius:2px;flex:none;min-width:0;overflow:visible}
+.catalog-grid .editorial-frame .watch-slides,.editorial-frame .watch-slides,
+.catalog-grid .editorial-frame .watch-slide,.editorial-frame .watch-slide {
+ height:auto;aspect-ratio:var(--card-media-ratio);min-height:0;
+}
+.editorial-frame .watch-image-area {border-radius:2px;overflow:hidden}
+.editorial-frame .watch-gallery-nav {min-height:44px;margin:0;padding:0;gap:4px}
+.editorial-frame .watch-image-caption[hidden] {display:none}
+.new-arrivals .editorial-frame .card-meta,.catalog-page .editorial-frame .card-meta {
+ display:flex;flex-direction:column;flex:1;gap:0;margin:0;padding:var(--card-frame-gap) 0 0;min-height:0;
+}
+.editorial-frame .product-identity {flex:1;min-width:0}
+.new-arrivals .editorial-frame .product-identity h3,.catalog-page .editorial-frame .product-identity h3 {
+ font-size:28px;line-height:1.15;min-height:2.3em;overflow-wrap:anywhere;
+}
+.editorial-frame .product-technical {min-height:0}
+.new-arrivals .editorial-frame .product-offer,.catalog-page .editorial-frame .product-offer {
+ margin-top:auto;padding-top:18px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;
+}
+.new-arrivals .editorial-frame .watch-actions,.catalog-page .editorial-frame .watch-actions {
+ flex:none;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-auto-rows:max-content;align-items:start;gap:4px;min-width:0;
+ margin:16px 0 0;padding:0;border:0;
+}
+.watch-card.editorial-frame .watch-actions > :is(.action-primary,.editorial-action) {
+ position:static;width:100%;max-width:100%;min-width:0;height:auto;min-height:44px;
+ box-sizing:border-box;margin:0;white-space:normal;overflow-wrap:anywhere;
+}
+.watch-card.editorial-frame .watch-actions > .action-primary {padding:10px 8px}
+.watch-card.editorial-frame .watch-actions > .editorial-action {padding:10px 4px}
+.watch-card.editorial-frame .editorial-action span {min-width:0}
+.editorial-frame .watch-card-header :is(button,a):focus-visible {outline:2px solid var(--color-brand);outline-offset:3px}
+@container boutique (max-width:619px) {
+ .catalog-grid .editorial-frame {--frame-space:var(--card-frame-space-compact)}
+ .catalog-grid .editorial-frame .watch-card-header {gap:4px}
+ .catalog-grid .editorial-frame .watch-card-header .badge {font-size:9px;padding:5px;letter-spacing:.02em}
+ .catalog-grid .editorial-frame .product-identity h3 {font-size:23px}
+ .catalog-grid .editorial-frame .product-offer {padding-top:12px}
+ .catalog-grid .editorial-frame .watch-actions .flip-open {display:none}
+ .catalog-grid .editorial-frame .gallery-arrow.previous {left:2px}
+ .catalog-grid .editorial-frame .gallery-arrow.next {right:2px}
+}
+@media(max-width:640px) {
+ .new-arrivals .editorial-frame {--frame-space:12px}
+}
+/* Cropping is a presentation of the original, never a generated replacement photo. */
+.editorial-frame .watch-slide img,
+.editorial-frame:hover .watch-slide img,
+.editorial-frame:focus-visible .watch-slide img {
+ transform:scale(var(--photo-crop-scale,1));
+ transform-origin:var(--photo-crop-origin,center);
+}
+
+/* Independent slide clipping prevents a scaled photo bleeding into its neighbour. */
+.watch-gallery .watch-slides {gap:0;padding:0;border:0;scroll-padding:0}
+.watch-gallery .watch-slide {flex:0 0 100%;width:100%;min-width:100%;max-width:100%;margin:0;box-sizing:border-box;overflow:hidden;isolation:isolate;scroll-snap-align:start}
+/* Fine chevrons on a small quiet disc, with a generous transparent touch target. */
+.watch-gallery .watch-image-area .gallery-arrow,
+.catalog-page .watch-gallery .watch-image-area:hover .gallery-arrow {
+ display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;
+ border-radius:50%;background:transparent;color:var(--color-brand);opacity:1;box-shadow:none;
+}
+.watch-gallery .gallery-arrow::before {
+ content:'';position:absolute;inset:7px;border-radius:50%;
+ background:color-mix(in srgb,var(--color-page) 90%,transparent);
+ box-shadow:0 1px 5px rgb(0 0 0 / .07);transition:background .18s ease;
+}
+.watch-gallery .gallery-arrow svg {position:relative;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.watch-gallery .gallery-arrow:hover::before,
+.watch-gallery .gallery-arrow:focus-visible::before {background:var(--color-page)}
+.watch-gallery .gallery-arrow:focus-visible {outline:2px solid var(--color-brand);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.watch-gallery .gallery-arrow::before {transition:none}}
+
+/* Clip at the viewport without shrinking or cropping the photograph. Native scrolling
+   stays on the inner track; inactive slides cannot paint a subpixel seam at rest. */
+.watch-gallery .watch-image-area {overflow:hidden;isolation:isolate}
+.watch-gallery.gallery-settled .watch-slide:not(.is-current) {visibility:hidden}

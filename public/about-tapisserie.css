@@ -1,0 +1,99 @@
+/* Keep shared selector specificity at header level so local palette overrides win. */
+/* Shared decorative relief for the About intro and site header.
+   CSS decoration creates no accessible content or interactive hit targets. */
+:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) {
+ --motif-opacity: .86;
+ --tile: 42px;
+ --motif-stone: var(--color-stone);
+ --motif-porcelain: var(--color-stone);
+ --motif-fade: radial-gradient(ellipse 78% 110% at 86% 44%, #000 0%, rgba(0,0,0,.92) 28%, rgba(0,0,0,.36) 60%, transparent 88%);
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ background:var(--motif-stone);
+}
+:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::before,
+:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::after {
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+}
+:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::before {
+ background-image:url('/ornaments/micro-stone.svg');
+ filter:grayscale(1);
+ background-repeat:repeat;
+ background-size:var(--tile) var(--tile);
+ background-position:right top;
+ opacity:var(--motif-opacity);
+ -webkit-mask-image:var(--motif-fade);
+ mask-image:var(--motif-fade);
+}
+/* Soft illumination joins the text refuge to the radial field; no panel edge. */
+:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::after {
+ background:radial-gradient(ellipse 72% 150% at 6% 46%, var(--motif-porcelain) 0%, color-mix(in srgb,var(--color-stone) 94%,transparent) 32%, color-mix(in srgb,var(--color-stone) 64%,transparent) 56%, transparent 86%);
+}
+/* Protection follows the REAL text blocks, including enlarged/wrapped text.
+   Negative stacking stays inside each isolated text block, above the ornament. */
+:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) > :is(h1,h2,p) {
+ position:relative;isolation:isolate;width:fit-content;
+}
+:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) > :is(h1,h2,p)::before {
+ content:'';position:absolute;inset:-.6em -.8em;z-index:-1;pointer-events:none;
+ background:var(--motif-porcelain);filter:blur(.4em);opacity:.98;
+}
+@media (min-width:761px) and (max-width:1100px) {
+ :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) {
+  --motif-fade:radial-gradient(ellipse 90% 100% at 100% 70%, #000 0%, rgba(0,0,0,.65) 38%, transparent 90%);
+ }
+}
+@media (max-width:760px) {
+ :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) {
+  --motif-fade:radial-gradient(ellipse 105% 90% at 100% 95%, #000 0%, rgba(0,0,0,.65) 40%, transparent 92%);
+ }
+ :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::before {opacity:calc(var(--motif-opacity) * .48);background-position:right bottom}
+ :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::after {
+  background:radial-gradient(ellipse 110% 100% at 0% 20%, var(--motif-porcelain) 0%, color-mix(in srgb,var(--color-stone) 90%,transparent) 42%, transparent 95%);
+ }
+}
+@media (forced-colors:active) {
+ :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::before,:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::after,
+ :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) > :is(h1,h2,p)::before {display:none}
+ :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) {background:Canvas}
+}
+
+
+/* Header colors are local: other dark site surfaces retain their palette. */
+body > header.tapisserie-header {
+ --motif-stone:var(--color-stone);
+ --motif-porcelain:var(--color-stone);
+ --color-header-text:#252320;
+ --color-focus:#252320;
+ --color-border-on-dark:#8B8276;
+ --motif-fade:radial-gradient(ellipse 90% 180% at 90% 50%, #000 12%, rgba(0,0,0,.75) 60%, transparent 100%);
+ border-bottom:1px solid var(--color-border);
+ overflow:visible;
+ color:#252320;
+}
+body > header.tapisserie-header::before {filter:grayscale(1)}
+body > header.tapisserie-header::after {
+ background:linear-gradient(90deg,color-mix(in srgb,var(--color-stone) 88%,transparent),color-mix(in srgb,var(--color-stone) 35%,transparent) 48%,color-mix(in srgb,var(--color-stone) 12%,transparent));
+}
+body > header.tapisserie-header .header-note {color:#514B44}
+body > header.tapisserie-header .language-switch {background:var(--color-stone);border-color:#738087}
+body > header.tapisserie-header .language-switch a {color:#252320}
+body > header.tapisserie-header .language-switch a[aria-current=true] {background:#252320;color:#FFFEFB}
+body > header.tapisserie-header nav a:hover,
+body > header.tapisserie-header nav a[aria-current=page] {color:#252320;border-bottom-color:#76533D}
+body > header.tapisserie-header a:focus-visible {outline-color:#252320}
+#uhren.home-catalog {padding-top:clamp(24px,4vw,56px)}
+@media(max-width:760px){
+ body > header.tapisserie-header::before {opacity:calc(var(--motif-opacity) * .65)}
+ body > header.tapisserie-header::after {background:color-mix(in srgb,var(--color-stone) 48%,transparent)}
+}
+@media(forced-colors:active){
+ body > header.tapisserie-header {color:CanvasText;border-color:CanvasText;--color-header-text:CanvasText}
+ body > header.tapisserie-header .header-note {color:CanvasText}
+ body > header.tapisserie-header .language-switch {background:Canvas;border-color:ButtonText}
+ body > header.tapisserie-header .language-switch a {color:LinkText}
+ body > header.tapisserie-header .language-switch a[aria-current=true] {background:Highlight;color:HighlightText}
+}
+
+.mdm-about > .mdm-about-intro h1 .editorial-accent {color:var(--color-accent-text)}

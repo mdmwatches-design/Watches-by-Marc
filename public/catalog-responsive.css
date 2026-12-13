@@ -1,0 +1,50 @@
+/* Boutique-only adaptive grid: container space, not device detection, determines density. */
+.catalog-page {container: boutique / inline-size}
+.catalog-page .catalog-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:28px 12px;align-items:stretch}
+@container boutique (min-width:620px) {.catalog-page .catalog-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container boutique (min-width:620px) {.catalog-page .catalog-grid {gap:36px 24px}}
+@container boutique (min-width:900px) {.catalog-page .catalog-grid {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container boutique (min-width:1320px) {.catalog-page .catalog-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px}}
+.catalog-grid>.watch-card {align-self:stretch;width:auto;min-width:0}
+.catalog-grid .watch-flipper {height:100%}
+.catalog-grid .watch-front {height:100%;display:flex;flex-direction:column}
+.catalog-grid .watch-card .card-meta {flex:1;min-width:0}
+.catalog-grid .watch-card .watch-actions {margin-top:16px}
+.catalog-grid .watch-card .watch-slides {height:auto;aspect-ratio:4/5}
+.catalog-grid .watch-card .watch-slide {height:100%;aspect-ratio:4/5}
+.catalog-grid .watch-card .watch-slide img {min-height:0}
+.catalog-grid .product-offer {flex-wrap:wrap}
+.catalog-grid .price {overflow-wrap:anywhere;max-width:100%}
+.catalog-grid .watch-card .gallery-arrow {width:44px;height:44px}
+.catalog-grid .watch-dots button {min-width:32px;min-height:44px}
+.catalog-grid .watch-gallery-nav {margin-top:0}
+.catalog-grid .watch-card .action-primary {background:var(--color-brand);color:var(--color-page);border-color:var(--color-brand)}
+.catalog-grid .watch-card .action-primary:hover {background:var(--color-hover);color:var(--color-page);border-color:var(--color-hover)}
+@container boutique (max-width:619px) {
+ .catalog-grid .watch-card .card-meta {margin:0;padding:14px 12px 0}
+ .catalog-grid .watch-card .product-brand {font-size:10px;letter-spacing:.07em;line-height:1.5;margin-bottom:6px}
+ .catalog-grid .watch-card .product-identity h3 {font-size:23px;line-height:1.15;letter-spacing:0;min-height:0}
+ .catalog-grid .watch-card .product-reference {font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+ .catalog-grid .watch-card .product-technical {font-size:12px;line-height:1.5;min-height:0;margin:8px 0 0}
+ .catalog-grid .watch-card .product-offer {gap:4px;padding-top:12px;align-items:flex-start;flex-direction:column}
+ .catalog-grid .watch-card .price {font-size:16px;line-height:1.5}
+ .catalog-grid .watch-card .product-availability {font-size:11px;line-height:1.5}
+ .catalog-grid .watch-card .watch-actions {grid-template-columns:minmax(0,1fr);margin:14px 0 0;padding:0 12px 14px;gap:0}
+ .catalog-grid .watch-card .watch-actions .action-primary {min-height:44px;padding:10px 5px;font-size:12px;line-height:1.4;white-space:normal}
+ /* Editorial is available on the separate product page. */
+ .catalog-grid .watch-card .watch-actions .flip-open {display:none}
+ .catalog-grid .watch-card .watch-image-area>.badge {top:8px;left:6px;max-width:calc(100% - 62px);font-size:8px;letter-spacing:.03em;line-height:1.5;padding:5px 6px;white-space:normal}
+ .catalog-grid .watch-card .editorial-badge {top:6px;right:6px}
+ .catalog-grid .watch-card .gallery-arrow.previous {left:4px}
+ .catalog-grid .watch-card .gallery-arrow.next {right:4px}
+ .catalog-grid .watch-gallery-nav {gap:0;padding:0 5px}
+ .catalog-grid .watch-counter {font-size:10px;padding-right:2px;flex-shrink:0}
+}
+@media(max-width:640px) {
+ .catalog-page {padding-inline:16px}
+ .catalog-page .catalog-discovery {margin-bottom:24px}
+ .catalog-page .catalog-discovery-body {padding-inline:16px}
+ .catalog-page .catalog-toolbar {align-items:center;flex-wrap:wrap}
+ .catalog-page .catalog-sort {flex:1;min-width:140px}
+ .catalog-page .catalog-search-field input {font-size:16px}
+}

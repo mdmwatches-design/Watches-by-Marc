@@ -1,0 +1,110 @@
+[
+  {
+    "file": "fonts/DMSans-400.ttf",
+    "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAopxhTg.ttf",
+    "bytes": 48280,
+    "sha256": "b0ae3e89a7d3ef2b1838bb4b1ceb0b17cc3435af061eee809d76aa623ff116e9"
+  },
+  {
+    "file": "fonts/DMSans-500.ttf",
+    "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAkJxhTg.ttf",
+    "bytes": 48308,
+    "sha256": "376427b5322148d8de1e03f263bcca4935a2d60ba71d9f94f4947ab664c711ae"
+  },
+  {
+    "file": "fonts/DMSans-600.ttf",
+    "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAfJthTg.ttf",
+    "bytes": 48280,
+    "sha256": "b79a2ea7a38f33fd96a282fadb9ce97626bb0724a44d21075859f0e50239993a"
+  },
+  {
+    "file": "fonts/LibreCaslonDisplay-400.ttf",
+    "url": "https://fonts.gstatic.com/s/librecaslondisplay/v18/TuGOUUFxWphYQ6YI6q9Xp61FQzxDRKmzr2lR.ttf",
+    "bytes": 91588,
+    "sha256": "199b2a7deefd8d7d9bae05d34902c4c6486bd11b8e5d1a22c0cea8862943a5a1"
+  },
+  {
+    "file": "fonts/dmsans-OFL.txt",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/OFL.txt",
+    "bytes": 4482,
+    "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1"
+  },
+  {
+    "file": "fonts/librecaslondisplay-OFL.txt",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/librecaslondisplay/OFL.txt",
+    "bytes": 4403,
+    "sha256": "9cc8cef15f5e8bcbe99a13ee8d268f6f6f6a5811cd1ed05056ef4608c9b16fd1"
+  },
+  {
+    "file": "fonts/google.css",
+    "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Libre+Caslon+Display&display=swap",
+    "bytes": 947,
+    "sha256": "b016406cd0dda07b737f5ed4c823fdc60502d8884825a79642be558393197183"
+  },
+  {
+    "file": "images/photo-1524805444758-089113d48a6d.jpg",
+    "url": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1400&q=85",
+    "bytes": 191860,
+    "sha256": "7d970f687c6cea652e2147e71e07fe50f14f06d9f8d442647d97c93832d650c4"
+  },
+  {
+    "file": "images/photo-1547996160-81dfa63595aa.jpg",
+    "url": "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1400&q=85",
+    "bytes": 180396,
+    "sha256": "acc32185d0b368d3099903f69e15235c00fe0da535cbd64c349f21684529c008"
+  },
+  {
+    "file": "images/photo-1523275335684-37898b6baf30.jpg",
+    "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=85",
+    "bytes": 50803,
+    "sha256": "78c1e1b5d33673bb539706769dcfc31d3706d460c686362b673594b558be6350"
+  },
+  {
+    "file": "images/photo-1455390582262-044cdead277a.jpg",
+    "url": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85",
+    "bytes": 138919,
+    "sha256": "c68595b59d45a6a04b9874b61cd5c889809303d97158b20691f8055248ea6bd2"
+  },
+  {
+    "file": "images/photo-1516035069371-29a1b244cc32.jpg",
+    "url": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=85",
+    "bytes": 235624,
+    "sha256": "a78e3a85bbdc78cc311c457a3f13eaa3126a2ac964681cfb8ad19532c4e19651"
+  },
+  {
+    "file": "images/photo-1503376780353-7e6692767b70.jpg",
+    "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85",
+    "bytes": 179547,
+    "sha256": "6a9645996804f7421db5200bead8d04de89d11eef8d3cc8c693daa098ec30a1f"
+  },
+  {
+    "file": "images/photo-1461360370896-922624d12aa1.jpg",
+    "url": "https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1400&q=85",
+    "bytes": 234424,
+    "sha256": "77fa933c5c82edde0696be25a3a0728e61f51f754394a6d17ce833c873fd2325"
+  },
+  {
+    "file": "images/photo-1523275335684-37898b6baf30-1920.jpg",
+    "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1920&q=85",
+    "bytes": 78943,
+    "sha256": "455f69b18e355fd3099c4a9c6a52ec8fa82a0cb435f640bde9f202e58520cb03"
+  },
+  {
+    "file": "images/photo-1523275335684-37898b6baf30-2400.jpg",
+    "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=2400&q=85",
+    "bytes": 110003,
+    "sha256": "b39dd03dd3bc888269cea76f91423f9c77c484ec56d8ac3e2002fb9044e194cc"
+  },
+  {
+    "file": "images/photo-1523275335684-37898b6baf30-640.jpg",
+    "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=640&q=85",
+    "bytes": 18743,
+    "sha256": "64b98576b83cd73e4c0564bc7a725cf434e3d83acdd0094aa86d144817b006df"
+  },
+  {
+    "file": "images/photo-1523275335684-37898b6baf30-960.jpg",
+    "url": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=960&q=85",
+    "bytes": 30967,
+    "sha256": "7cd942155f2fb8efa8716227f3647e0b9184bb3d9070f4e968ee6bffd8f573e1"
+  }
+]

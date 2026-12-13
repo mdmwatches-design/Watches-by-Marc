@@ -1,0 +1,19 @@
+/* Homepage journal only: one lead story and two supporting stories. */
+.journal-mosaic .journal-mosaic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.journal-mosaic .journal-tile{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-width:0;min-height:clamp(360px,30vw,560px);overflow:hidden;background:#1b2c34;color:#fff;text-decoration:none}
+.journal-mosaic .journal-tile:first-child{grid-column:1/-1;min-height:clamp(380px,28vw,560px)}
+.journal-mosaic .journal-tile-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
+.journal-mosaic .journal-tile:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.03) 5%,rgba(0,0,0,.18) 30%,rgba(0,0,0,.82) 100%);pointer-events:none}
+.journal-mosaic .journal-tile-copy{width:100%;padding:clamp(24px,3vw,48px);overflow-wrap:anywhere}
+.journal-mosaic .journal-tile-copy h3{font:400 clamp(28px,2.4vw,44px)/1.16 'Libre Caslon Display',Georgia,serif;color:#fff;letter-spacing:-.02em;margin:10px 0 12px;max-width:30ch}
+.journal-mosaic .journal-tile-copy p{font-size:16px;line-height:1.6;color:#fff;max-width:58ch;margin:0 0 20px}
+.journal-mosaic .journal-tile-meta{display:block;font-size:12px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.journal-mosaic .journal-tile-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid #fff9;font-size:13px;font-weight:600;letter-spacing:.08em;color:#fff;transition:background .2s,color .2s}
+.journal-mosaic .journal-tile:focus-visible{outline:3px solid var(--color-accent-text);outline-offset:4px}
+.journal-mosaic .journal-tile:focus-visible .journal-tile-link{background:#fff;color:#1b2c34}
+@media(hover:hover){.journal-mosaic .journal-tile:hover .journal-tile-image{transform:scale(1.025)}.journal-mosaic .journal-tile:hover .journal-tile-link{background:#fff;color:#1b2c34}}
+@media(max-width:700px){.journal-mosaic .journal-mosaic-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}.journal-mosaic .journal-tile,.journal-mosaic .journal-tile:first-child{min-height:440px;grid-column:auto}.journal-mosaic .journal-tile-copy{padding:24px}.journal-mosaic .journal-tile-copy h3{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.journal-mosaic .journal-tile-image,.journal-mosaic .journal-tile-link{transition:none}.journal-mosaic .journal-tile:hover .journal-tile-image{transform:none}}
+
+.journal-mosaic .journal-tile-image{object-fit:var(--journal-fit,cover);object-position:var(--journal-position,center)}
+@media(max-width:700px){.journal-mosaic .journal-tile-image{object-fit:var(--journal-mobile-fit,cover);object-position:var(--journal-mobile-position,center)}}

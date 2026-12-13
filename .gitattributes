@@ -1,0 +1,7 @@
+# Bytegenaue Übernahme, auch mit aktivem core.autocrlf.
+* -text
+*.png binary
+*.webp binary
+*.ico binary
+*.jpg binary
+*.ttf binary

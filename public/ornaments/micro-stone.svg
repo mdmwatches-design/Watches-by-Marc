@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+  <!-- Watches by Marc: original micro relief. Four 10.5-unit cells per 42px tile.
+       All geometry lies inside its cell so repetitions have no perimeter seam. -->
+  <defs>
+    <pattern id="micro" width="10.5" height="10.5" patternUnits="userSpaceOnUse">
+      <rect width="10.5" height="10.5" fill="#ECE8E1"/>
+      <path d="M1.5 1.5H9V9H1.5Z" fill="#E6E1D8"/>
+      <path d="M1.5 9V1.5H9L8 2.5H2.5V8Z" fill="#FFFEFB" fill-opacity=".72"/>
+      <path d="M9 1.5V9H1.5L2.5 8H8V2.5Z" fill="#C9C1B5" fill-opacity=".56"/>
+      <path d="M3 3.25H7.5M3 5.25H7.5M3 7.25H7.5" fill="none" stroke="#F6F4EF" stroke-opacity=".5" stroke-width=".45"/>
+    </pattern>
+  </defs>
+  <rect width="42" height="42" fill="url(#micro)"/>
+</svg>

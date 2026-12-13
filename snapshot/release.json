@@ -1,0 +1,24 @@
+{
+  "version": 104,
+  "commit": "bd5d7dc91a3fb3a42b9a73a8f3c8965e7386157f",
+  "published": "2026-12-11T11:47:55.478364+00:00",
+  "origin": "https://atelier-zeit-sammlung-1025.marc-c-schnieder.chatgpt.site",
+  "revision": 50,
+  "updatedAt": "2026-12-10T14:34:09.453Z",
+  "publishedAt": "2026-12-10T14:34:09.453Z",
+  "liveSha256": "a053492b5e50863e7fab9dfeb11ff63857ebf5efea22d5114481d4ddf925c537",
+  "html": {
+    "/": "f349fefd8229b90d786780fe46729d76355eec6900fed073f6ea8f6f1d816fe4",
+    "/about": "2a332271f6af300170271f77e1018e8c4503dde0934ab2b5f81fd2592b35b6c3",
+    "/anfragen": "56b3f24c8d6dcf1079b3b0bb058d461b679d7c298f0b1e537b4ee7511405dbc4",
+    "/journal": "f585dba637d843d3b8d5dc82449688b905c590e3af61bea8f713f68b4a97e279",
+    "/uhren/watch-classic": "d43f216d91408e4070551c01e9b347c94b5f88ccbd3baffd224a996fc82a0ea2",
+    "/uhren/watch-daily": "8abdec6a6635a3f43fccf264427fff220528abf739173fe394f5fcb9d96df711",
+    "/uhren/watch-nos": "0c6fd61ca477d19cf6cbfed8cab56b24db7902568dda6ac27676ac47c69c72f1",
+    "/uhren/ad060a7c-1947-4e49-9751-5ca3e235e0fa": "e7ffa17d17147ce462fdc01235b3f26d3b319dfd814ff5b4a5a6bd1ee27ddb52",
+    "/uhren/74fddf02-c078-4878-937c-d73ee9f20bc3": "d09da2a0add7fb392ce392c1b37149f2127188c3596786a0f241990cb7f5b041",
+    "/journal/essay-best": "8bce312184269bc0e765b599f8025918dc068725a61fe41bf2ee673a3220d04e",
+    "/journal/8a1689b7-66f5-4cb9-aeae-f6b0ebc149b4": "fdbb286f57003f8c1749fda9ffcb6d5464c20836cde060bcff51215117c904c9",
+    "/journal/53b06d43-55e7-44af-8892-fb028e223b8a": "cf65d4780cc6b0fc82c88a1e6d4434c57617315dc8d275d02be90603d030291a"
+  }
+}

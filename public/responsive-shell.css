@@ -1,0 +1,146 @@
+/* Full-width surfaces and fluid content; text retains its component reading measure.
+   Use percentages rather than 100vw so the vertical scrollbar adds no overflow. */
+:root{--layout-gutter:clamp(20px,4%,96px)}
+html{min-width:0}
+body{width:100%;max-width:none;margin:0}
+body>main{width:100%;min-width:0}
+body>header,body>footer{padding-inline:var(--layout-gutter)}
+.hero>*,.section-top>*{min-width:0}
+/* Keep the existing phone/tablet proportions and native swipe carousels. */
+@media(min-width:1024px){
+ main>.hero{padding-inline:var(--layout-gutter);grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:670px}
+ .hero-copy{padding:75px 60px 40px 0}
+ .hero-visual{margin:25px 0;min-width:0}
+ main>.strip,main>.new-arrivals,main>.journal,main>#quartett.cabinet,main>.about,main>.catalog-page,main>section.catalog-page{padding-inline:var(--layout-gutter)}
+ .inquiry-heading,.mdm-about-intro{padding-inline:var(--layout-gutter)}
+}
+@media(max-width:640px){
+ body>header,body>footer{padding-inline:max(20px,5%)}
+ body>footer{flex-wrap:wrap}
+ body>header nav{min-width:0;max-width:100%}
+ .hero h1{overflow-wrap:break-word}
+}
+
+/* Shared page shell. Loaded last so component breakpoints cannot restore boxed pages.
+   Galleries use the available width; prose keeps an independent reading measure. */
+body>main>:is(.catalog-page,.journal,.new-arrivals,.strip,.about,.cabinet),
+body>main .inquiry-heading,body>main .mdm-about-intro {
+ padding-inline:var(--layout-gutter);
+}
+body>main .watch-detail,
+body>main .cabinet-portrait,
+body>main .mdm-about-body,
+body>main .inquiry-layout {
+ width:100%;max-width:none;margin-inline:0;padding-inline:var(--layout-gutter);min-width:0;
+}
+.watch-detail .detail-content-column {max-width:76ch}
+.cabinet-portrait .cabinet-prose {max-width:76ch;min-width:0}
+.cabinet-portrait .cabinet-portrait-body {grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:clamp(24px,4vw,80px)}
+.inquiry-layout {grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,5vw,96px)}
+.inquiry-layout .inquiry-form {width:100%;max-width:880px}
+.inquiry-layout>* {min-width:0}
+.inquiry-aside {overflow-wrap:anywhere}
+.editorial-article .article-hero,
+.editorial-article .article-cover,
+.editorial-article .article-paper,
+.editorial-article .article-related,
+.editorial-article .article-products {padding-inline:var(--layout-gutter)}
+.editorial-article .article-hero-inner,
+.editorial-article .article-cover,
+.editorial-article .article-related-grid {width:100%;max-width:none}
+/* Full original remains visible, even on an ultrawide screen. */
+.editorial-article .article-cover img {max-height:75svh}
+.editorial-article .article-reading,
+.editorial-article .article-reading-settings {max-width:720px}
+body>header .language-switch a {min-width:44px;min-height:44px}
+body>footer>* {min-width:0;overflow-wrap:anywhere}
+@media(max-width:1000px){
+ .watch-detail .watch-detail-layout {grid-template-columns:minmax(0,1fr);grid-template-areas:'gallery' 'content';gap:28px}
+ .watch-detail .detail-content-column {position:static;top:auto;max-width:none}
+ .watch-detail .detail-photo-grid {display:none}
+ .watch-detail .detail-mobile-gallery {display:block}
+ .inquiry-layout {grid-template-columns:minmax(0,1fr);gap:32px}
+ .inquiry-layout .inquiry-form {max-width:none}
+ .cabinet-portrait .cabinet-portrait-body {grid-template-columns:minmax(0,1fr);gap:28px}
+ .cabinet-portrait .cabinet-prose {max-width:none}
+}
+@media(max-width:640px){
+ :root{--layout-gutter:20px}
+ body>header,body>footer {padding-inline:var(--layout-gutter)}
+ .editorial-article .article-cover img {max-height:50svh}
+ .inquiry-field :is(input,select,textarea) {font-size:16px}
+ .inquiry-field>span {flex-wrap:wrap}
+ .catalog-page .catalog-sort {min-width:0;flex-wrap:wrap}
+ .catalog-page .catalog-sort select {max-width:100%}
+ .watch-detail .watch-specifications dd {overflow-wrap:anywhere}
+ .article-reading-settings {flex-wrap:wrap}
+}
+/* Related editorial sections are siblings of the article, not its children. */
+body>main>:is(.article-related,.article-products) {padding-inline:var(--layout-gutter)}
+body>main .article-related-grid {max-width:none}
+
+/* Home About teaser: heading and prose share a grid row, regardless of copy length. */
+body>main>.about#sammler {
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ column-gap:clamp(32px,5vw,96px);row-gap:20px;align-items:start;
+}
+.about#sammler>div:first-child {display:contents}
+.about#sammler .tiny {grid-column:1;grid-row:1;margin:0;line-height:1.6}
+.about#sammler h2 {grid-column:1;grid-row:2;margin:0;line-height:1.12;text-wrap:balance;overflow-wrap:break-word}
+.about#sammler>div:last-child {grid-column:2;grid-row:2;min-width:0;max-width:72ch;align-self:start}
+.about#sammler>div:last-child p {margin:0 0 18px;font-size:16px;line-height:1.8;text-wrap:pretty;overflow-wrap:break-word}
+.about#sammler>div:last-child p:last-of-type {margin-bottom:0}
+.about#sammler>div:last-child .textlink {
+ display:inline-flex;align-items:center;min-height:44px;margin:20px 24px 0 0;padding:0;
+}
+@media(max-width:800px){
+ body>main>.about#sammler {grid-template-columns:minmax(0,1fr);gap:18px}
+ .about#sammler .tiny {grid-column:1;grid-row:1}
+ .about#sammler h2 {grid-column:1;grid-row:2}
+ .about#sammler>div:last-child {grid-column:1;grid-row:3;max-width:72ch}
+}
+
+/* Footer signature: restrained Oxide Copper on the gallery surface. */
+body>footer .logo {color:var(--color-accent)}
+body>footer .logo:hover {color:var(--color-accent-text)}
+
+/* Four direct mobile navigation links, always one horizontal row. At enlarged
+   text sizes the row can scroll rather than clipping links or wrapping. */
+@media(max-width:760px){
+ body>header nav {display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:clamp(8px,2vw,16px);width:100%;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px 2px;margin:0}
+ body>header nav::-webkit-scrollbar {display:none}
+ body>header nav a {flex:0 0 auto;white-space:nowrap;min-height:44px;max-width:none;font-size:clamp(.75rem,3.2vw,.875rem);letter-spacing:0;padding-inline:0}
+ body>header nav a .nav-full-label {display:none}
+ body>header nav a .nav-compact-label {display:inline}
+}
+@media(min-width:761px){body>header nav a .nav-compact-label {display:none}}
+
+/* Compact mobile masthead: brand/language on one row, four direct links below. */
+@media(max-width:760px){
+ body>header.tapisserie-header {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;
+  align-items:center;justify-content:normal;gap:4px 12px;
+  min-height:0;height:auto;padding:10px 16px 0;
+ }
+ body>header.tapisserie-header .maison-wordmark {
+  grid-column:1;grid-row:1;justify-self:start;align-self:center;
+  min-width:0;min-height:52px;justify-content:flex-start;
+ }
+ body>header.tapisserie-header .maison-wordmark-lines {gap:4px}
+ body>header.tapisserie-header .maison-wordmark-name {font-size:.875rem;line-height:1.15;letter-spacing:.2em}
+ body>header.tapisserie-header .maison-wordmark-rule {width:28px;margin-top:1px}
+ body>header.tapisserie-header .maison-wordmark-descriptor:empty {display:none}
+ body>header.tapisserie-header .language-switch {
+  position:static;grid-column:2;grid-row:1;justify-self:end;margin:0;padding:2px;
+ }
+ body>header.tapisserie-header .language-switch a {min-width:44px;min-height:44px;padding:4px;font-size:.6875rem}
+ body>header.tapisserie-header .header-note {display:none}
+ body>header.tapisserie-header nav {
+  grid-column:1/-1;grid-row:2;gap:6px;margin:0;padding:0;min-height:44px;
+ }
+ body>header.tapisserie-header nav a {
+  font-size:clamp(.75rem,3.3vw,.875rem);min-height:44px;padding:8px 0;
+ }
+ body>header.tapisserie-header nav a:hover,
+ body>header.tapisserie-header nav a[aria-current=page] {padding-bottom:8px}
+}

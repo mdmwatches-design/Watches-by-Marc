@@ -1,0 +1,109 @@
+/* Product portrait: original photography, concise facts and a separate editorial rhythm. */
+.watch-detail {max-width:1440px;padding:32px clamp(20px,5vw,72px) 80px;color:var(--color-brand)}
+.watch-detail>.textlink {display:inline-flex;align-items:center;min-height:44px;margin-bottom:30px;font-size:12px;text-decoration:none;border:0;color:var(--color-muted)}
+.watch-detail>.textlink:hover {color:var(--color-brand);text-decoration:underline;text-underline-offset:5px}
+.watch-detail .watch-detail-layout {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:'gallery heading' 'gallery specs';gap:0 clamp(28px,5vw,72px);align-items:start}
+.watch-detail .detail-gallery-slot {grid-area:gallery;min-width:0}
+.watch-detail .watch-detail-heading {grid-area:heading;margin:0;padding:8px 0 28px;min-width:0;border-bottom:1px solid var(--color-border)}
+.watch-detail .watch-detail-heading .kicker {font-size:10px;line-height:1.6;letter-spacing:.14em;color:var(--color-muted)}
+.watch-detail .watch-detail-heading h1 {font-size:clamp(36px,4vw,60px);line-height:1.05;letter-spacing:-.025em;margin:18px 0;overflow-wrap:anywhere}
+.watch-detail .detail-subtitle {font-size:14px;line-height:1.75;color:var(--color-muted);margin:0;max-width:52ch}
+.watch-detail .detail-subtitle:empty {display:none}
+.watch-detail .detail-offer {display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:24px}
+.watch-detail .watch-detail-heading .detail-price {font:500 25px/1.3 'DM Sans',Arial,sans-serif;margin:0;letter-spacing:-.035em;overflow-wrap:anywhere}
+.watch-detail .detail-availability {font-size:12px;line-height:1.5;color:var(--color-muted);border-left:1px solid var(--color-control-border);padding-left:16px}
+.watch-detail .detail-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:24px}
+.watch-detail .detail-actions .action {min-height:48px;padding:12px 26px}
+.watch-detail .detail-story-link {display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--color-brand);font-size:12px;text-decoration:underline;text-decoration-color:var(--color-border);text-underline-offset:5px}
+.watch-detail .detail-story-link:hover {text-decoration-color:currentColor}
+.watch-detail .watch-specifications {grid-area:specs;padding-top:26px;min-width:0}
+.watch-detail .watch-specifications h2 {font-size:27px;line-height:1.2;letter-spacing:-.025em;margin:0 0 8px}
+.watch-detail .watch-specifications dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0}
+.watch-detail .watch-specifications dl>div {padding:15px 0;min-width:0;border-color:var(--color-border)}
+.watch-detail .watch-specifications .spec-wide {grid-column:1/-1}
+.watch-detail .watch-specifications dt {font-size:10px;line-height:1.5;letter-spacing:.1em;margin-bottom:6px;color:var(--color-muted)}
+.watch-detail .watch-specifications dd {font-size:14px;line-height:1.65;color:var(--color-brand)}
+.watch-detail .watch-specifications .notice {font-size:12px;line-height:1.7;margin:22px 0 0;padding:16px 18px;border-radius:4px;background:var(--color-stone);color:var(--color-muted)}
+/* A definite image frame prevents portrait originals from overflowing their slide. */
+.watch-detail .watch-gallery.large .watch-slides {height:clamp(360px,48vw,660px);background:var(--color-stone);border-radius:5px}
+.watch-detail .watch-gallery.large .watch-slide {position:relative;display:block;height:100%;min-height:0;overflow:hidden}
+.watch-detail .watch-gallery.large .watch-slide img {position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+.watch-detail .gallery-arrow {width:44px;height:44px;border-radius:50%;opacity:1}
+.watch-detail .enlarge-image {width:44px;height:44px;border-radius:50%;background:var(--color-page);border-color:var(--color-control-border)}
+.watch-detail .watch-gallery-nav {gap:12px;margin-top:12px}
+.watch-detail .watch-gallery.large .watch-dots {gap:8px;padding:4px;scroll-padding:4px}
+.watch-detail .watch-gallery.large .watch-dots button {border-radius:4px;padding:3px;border:1px solid var(--color-border)}
+.watch-detail .watch-gallery.large .watch-dots button[aria-pressed=true] {border-color:var(--color-brand)}
+.watch-detail .watch-gallery.large .watch-dots img {width:56px;height:64px;border-radius:2px;object-fit:contain;background:var(--color-stone)}
+.watch-detail .watch-counter {font-size:11px;font-variant-numeric:tabular-nums}
+.watch-detail .watch-image-caption {line-height:1.6;color:var(--color-muted)}
+.watch-detail .editorial-notes {margin:48px 0 0;padding:28px 0;border-color:var(--color-border)}
+.watch-detail .editorial-notes>h2 {font-size:30px;margin:0}
+.watch-detail .editorial-note h3 {font-size:24px}
+.watch-detail .watch-full-story {max-width:760px;margin:56px auto 0;padding:0;scroll-margin-top:24px}
+.watch-detail .watch-full-story .eyebrow {color:var(--color-accent-text);font-size:10px;line-height:1.6}
+.watch-detail .watch-full-story h2 {font-size:clamp(32px,4vw,46px);line-height:1.12;margin:16px 0 24px;overflow-wrap:anywhere}
+.watch-detail .watch-full-story p {font-size:17px;line-height:1.85;color:var(--color-brand)}
+.watch-detail .product-journal {margin-top:48px;padding:36px 0 0}
+.watch-detail :is(a,button,[tabindex]):focus-visible {outline:2px solid var(--color-brand);outline-offset:4px}
+@media(min-width:1000px) and (min-height:780px){.watch-detail .detail-gallery-slot {position:sticky;top:24px}}
+@media(max-width:800px){
+ .watch-detail {padding:20px 5% 60px}
+ .watch-detail>.textlink {margin-bottom:18px}
+ .watch-detail .watch-detail-layout {grid-template-columns:minmax(0,1fr);grid-template-areas:'gallery' 'heading' 'specs';gap:24px}
+ .watch-detail .watch-detail-heading {padding:0 0 24px}
+ .watch-detail .watch-detail-heading h1 {font-size:clamp(36px,7vw,54px)}
+ .watch-detail .watch-gallery.large .watch-slides {height:clamp(320px,105vw,620px)}
+ .watch-detail .watch-specifications {padding-top:4px}
+ .watch-detail .editorial-notes {margin-top:32px}
+ .watch-detail .watch-full-story {margin-top:40px}
+}
+@media(max-width:380px){.watch-detail .watch-specifications dl {gap:0 16px}.watch-detail .detail-actions {align-items:stretch;flex-direction:column}.watch-detail .detail-actions .detail-story-link {justify-content:center}}
+
+.watch-detail .detail-reference {font-size:12px;color:var(--color-muted);margin:0 0 14px}
+.watch-detail .detail-key-facts {font-size:13px;line-height:1.7;margin:20px 0 0;color:var(--color-brand)}
+.watch-detail .detail-demo {font-size:12px;line-height:1.6;padding:12px 14px;margin:18px 0 0;background:var(--color-stone);border-radius:3px}
+.watch-detail .detail-enquiry-note {font-size:12px;line-height:1.6;color:var(--color-muted);margin:10px 0 0}
+@media(max-width:800px){.watch-detail .watch-gallery.large .watch-slides {height:clamp(280px,90vw,500px)}}
+
+/* Reference-inspired composition: natural page scrolling, never a nested image scroller. */
+.watch-detail .watch-detail-layout {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:'gallery content';align-items:start}
+.watch-detail .detail-gallery-slot {position:static;top:auto;min-width:0}
+.watch-detail .detail-content-column {grid-area:content;min-width:0;position:sticky;top:var(--detail-sticky-top,24px);align-self:start}
+.watch-detail .detail-content-column .watch-full-story {max-width:none;margin:30px 0 0;padding:28px 0 0;border-top:1px solid var(--color-border)}
+.watch-detail .detail-content-column .watch-full-story h2 {font-size:clamp(29px,3vw,38px);line-height:1.15}
+.watch-detail .detail-content-column .watch-full-story p {font-size:16px;line-height:1.85}
+.watch-detail .detail-content-column .editorial-notes {margin-top:30px;padding:24px 0}
+.watch-detail .detail-content-column .editorial-notes>div {grid-template-columns:minmax(0,1fr);gap:22px}
+.watch-detail .detail-mobile-gallery {display:none}
+.watch-detail .detail-photo-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.watch-detail .detail-photo {position:relative;display:block;aspect-ratio:var(--detail-media-ratio);min-width:0;width:100%;padding:0;border:0;border-radius:3px;background:var(--color-stone);overflow:hidden;cursor:pointer;color:var(--color-brand)}
+.watch-detail .detail-photo-main {grid-column:1/-1}
+.watch-detail .detail-photo>img {position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;max-height:100%;object-fit:cover}
+.watch-detail .detail-photo>img[hidden] {display:none}
+.watch-detail .detail-photo-number {position:absolute;right:12px;bottom:12px;min-width:32px;padding:8px;background:var(--color-page);color:var(--color-brand);font:11px/1 'DM Sans',Arial,sans-serif;border-radius:2px;pointer-events:none}
+.watch-detail .detail-all-photos {display:flex;gap:8px;margin:0 0 14px auto;min-height:44px;font-size:12px}
+@media(max-width:800px){
+ .watch-detail .watch-detail-layout {grid-template-columns:minmax(0,1fr);grid-template-areas:'gallery' 'content';gap:28px}
+ .watch-detail .detail-content-column {position:static;top:auto}
+ .watch-detail .detail-photo-grid {display:none}
+ .watch-detail .detail-mobile-gallery {display:block}
+ .watch-detail .detail-content-column .watch-specifications {padding-top:26px}
+ .watch-detail .detail-content-column .watch-full-story {margin-top:28px}
+}
+
+/* Detail photos are landscape 4:3 on every device; the lightbox retains originals.
+   Native page flow provides the image continuation beside the sticky text column. */
+.watch-detail .detail-mobile-gallery.watch-gallery.large .watch-slides {
+ height:auto;aspect-ratio:var(--detail-media-ratio);width:100%;
+}
+.watch-detail .detail-mobile-gallery.watch-gallery.large .watch-slide {
+ height:auto;aspect-ratio:var(--detail-media-ratio);align-self:stretch;
+}
+
+/* Full-bleed tiles; only the separate lightbox fits the complete original. */
+.watch-detail .detail-photo,
+.watch-detail .detail-mobile-gallery .watch-image-area,
+.watch-detail .detail-mobile-gallery .watch-slides {border:0;border-radius:0;padding:0}
+
+.watch-detail .detail-photo>img,.watch-detail .detail-mobile-gallery .watch-slide img {cursor:pointer}

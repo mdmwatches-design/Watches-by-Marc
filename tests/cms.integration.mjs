@@ -1,0 +1,111 @@
+import {createRequire} from 'node:module';
+import {readFileSync,readdirSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+const require=createRequire(import.meta.url);
+const {Miniflare}=require(require.resolve('miniflare',{paths:[path.dirname(require.resolve('wrangler/package.json'))]}));
+const root=path.resolve('dist/server');const files=readdirSync(root,{recursive:true}).filter(x=>/\.m?js$/.test(x));const modules=['index.js',...files.filter(x=>x!=='index.js')].map(x=>({type:'ESModule',path:path.join(root,x)}));
+const mf=new Miniflare({modules,modulesRoot:path.resolve('dist/server'),modulesRules:[{type:'ESModule',include:['**/*.js','**/*.mjs'],fallthrough:true}],compatibilityDate:'2026-05-15',compatibilityFlags:['nodejs_compat'],bindings:{ADMIN_BOOTSTRAP_EMAIL:'owner@example.test'},d1Databases:['DB'],r2Buckets:['BUCKET'],cf:false});
+const owner={'oai-authenticated-user-id':'test-owner','oai-authenticated-user-email':'owner@example.test'};
+const stranger={'oai-authenticated-user-id':'other-user','oai-authenticated-user-email':'other@example.test'};
+let checks=0;
+async function hit(url,init={}){return mf.dispatchFetch('https://site.test'+url,init)}
+async function expectStatus(promise,status){const response=await promise;assert.equal(response.status,status,await response.clone().text());checks++;return response}
+try{
+ const db=await mf.getD1Database('DB');for(const sql of readFileSync('drizzle/0000_tough_synch.sql','utf8').split('--> statement-breakpoint').map(s=>s.trim()).filter(Boolean))await db.prepare(sql).run();
+ await expectStatus(hit('/api/admin/content'),403);
+ await expectStatus(hit('/api/admin/content',{headers:stranger}),403);
+ const initial=await (await expectStatus(hit('/api/admin/content',{headers:owner}),200)).json();assert.equal(initial.draft.watches.length,3);checks++;
+ await expectStatus(hit('/api/admin/content',{headers:{...stranger,'oai-authenticated-user-email':'owner@example.test'}}),403);
+ const adminLogin=await (await hit('/admin')).text();assert(adminLogin.includes('WATCHES BY MARC / VERWALTUNG'));assert(!adminLogin.includes('ATELIER ZEIT'));assert(/noindex/.test(adminLogin));checks+=3;
+ await expectStatus(hit('/api/admin/content',{method:'PUT',headers:{...owner,Origin:'https://site.test','Content-Type':'application/json'},body:'null'}),400);
+ await expectStatus(hit('/api/admin/content',{method:'PUT',headers:{...owner,Origin:'https://site.test','Content-Type':'application/json'},body:'x'.repeat(1500001)}),413);
+ const draft=structuredClone(initial.draft);draft.settings.heroTitle='Meine echte Sammlung';draft.watches[0].title='Draft-only title';draft.watches[1].published=false;
+ async function write(content,revision,action,origin='https://site.test'){return hit('/api/admin/content',{method:'PUT',headers:{...owner,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({content,revision,action})})}
+ await expectStatus(write(draft,0,'save','https://evil.test'),403);
+ const invalidFit=structuredClone(draft);invalidFit.watches[0].images[0].fit='stretch';await expectStatus(write(invalidFit,0,'save'),400);
+ draft.watches[0].images[0].fit='cover';draft.watches[0].images[0].position='top';
+ await expectStatus(write(draft,0,'save'),200);
+ const framing=await (await expectStatus(hit('/api/admin/content',{headers:owner}),200)).json();assert.equal(framing.draft.watches[0].images[0].fit,'cover');assert.equal(framing.draft.watches[0].images[0].position,'top');checks+=2;
+ const live=await (await expectStatus(hit('/'),200)).text();assert(!live.includes('Draft-only title'));checks++;
+ await expectStatus(hit('/?preview=1'),403);
+ const preview=await (await expectStatus(hit('/?preview=1',{headers:owner}),200)).text();assert(preview.includes('Draft-only title'));assert((await hit('/?preview=1',{headers:owner})).headers.get('X-Robots-Tag').includes('noindex'));checks+=2;
+ await expectStatus(write(draft,0,'publish'),409);
+ const bad=structuredClone(draft);bad.watches[0].images=[];await expectStatus(write(bad,1,'publish'),400);
+ await expectStatus(hit('/api/admin/media',{method:'POST',headers:{...owner,Origin:'https://site.test','Content-Type':'image/svg+xml'},body:'<svg onload="alert(1)"></svg>'}),400);
+ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jN1sAAAAASUVORK5CYII=','base64');
+ await expectStatus(hit('/api/admin/media',{method:'POST',headers:{Origin:'https://site.test','Content-Type':'image/png'},body:png}),403);
+ const upload=await (await expectStatus(hit('/api/admin/media',{method:'POST',headers:{...owner,Origin:'https://site.test','Content-Type':'image/png','X-File-Name':'test.png'},body:png}),201)).json();
+ await expectStatus(hit(upload.url),404);
+ const privateImage=await expectStatus(hit(upload.url,{headers:owner}),200);assert.equal((await privateImage.arrayBuffer()).byteLength,png.length);checks++;
+ draft.watches[0].images=[{url:upload.url,alt:'Eine Testuhr'}];draft.settings.heroText='Text mit </script><script>alert(1)</script>';
+ await expectStatus(write(draft,1,'publish'),200);
+ const published=await (await hit('/')).text();assert(published.includes('Draft-only title'));assert(!published.includes('</script><script>alert(1)</script>'));const payload=JSON.parse(published.match(/<script id="site-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);assert.equal(payload.content.watches.length,2);checks+=3;
+ await expectStatus(hit(upload.url),200);
+ const reread=await (await hit('/api/admin/content',{headers:owner})).json();assert.equal(reread.revision,2);assert.equal(reread.draft.watches.length,3);checks+=2;
+ const unpublished=structuredClone(draft);unpublished.watches[0].published=false;await expectStatus(write(unpublished,2,'publish'),200);await expectStatus(hit(upload.url),404);
+ const admin=await expectStatus(hit('/admin',{headers:owner}),200);const adminHTML=await admin.text();assert(adminHTML.includes('Seitentexte'));assert(adminHTML.includes('Watches'));assert(!adminHTML.includes('atelier <em>'));checks+=3;
+ // Thirty fixtures live only in this isolated in-memory database.
+ const base=(await (await hit('/api/admin/content',{headers:owner})).json()).draft;
+ const legacyDates=base.objects.map(e=>e.createdAt);assert(legacyDates.every(Boolean));checks++;
+ const fixture=structuredClone(base);fixture.objects=Array.from({length:30},(_,i)=>({...base.objects[i%base.objects.length],id:'fixture-'+String(i).padStart(2,'0'),title:'Testobjekt '+i,category:['Fotografie','Unterwegs','Musik','Zeitmesser','Design'][i%5],createdAt:'1900-01-01T00:00:00.000Z'}));
+ const batch=await (await expectStatus(write(fixture,3,'publish'),200)).json();assert.equal(batch.content.objects.length,30);assert(new Set(batch.content.objects.map(e=>e.createdAt)).size===30);assert(batch.content.objects.every(e=>Date.parse(e.createdAt)>Date.parse(legacyDates.at(-1))));checks+=3;
+ const changed=structuredClone(batch.content);changed.objects.reverse();changed.objects[0].createdAt='1900-01-01T00:00:00.000Z';changed.objects.push({...base.objects[0],id:'new-category',title:'Ein Buch',category:'Bücher'});
+ const second=await (await expectStatus(write(changed,4,'save'),200)).json();assert.equal(second.content.objects.find(e=>e.id==='fixture-29').createdAt,batch.content.objects[29].createdAt);assert(Date.parse(second.content.objects.at(-1).createdAt)>Date.parse(batch.content.objects.at(-1).createdAt));checks+=2;
+ const afterDraft=JSON.parse((await (await hit('/')).text()).match(/<script id="site-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);assert.equal(afterDraft.content.objects.length,30);checks++;
+ // Boutique schema, persistence and dedicated routes, isolated from real CMS data.
+ const productDraft=structuredClone(second.content);const watch=productDraft.watches.find(e=>e.published);watch.brand='Testmarke';watch.editorialTitle='Originaltitel';watch.editorialTeaser='Eigener Teaser';watch.editorialBadges=[{type:'editors_pick',comment:'Mein eigener Kommentar',priority:2},{type:'worth_a_read',priority:1}];watch.images=Array.from({length:25},(_,i)=>({...watch.images[0],id:'photo-'+i,caption:'Testbild '+i}));
+ const invalid=structuredClone(productDraft);invalid.watches.find(e=>e.id===watch.id).editorialBadges=[{type:'unknown'}];await expectStatus(write(invalid,5,'save'),400);
+ const duplicate=structuredClone(productDraft);duplicate.watches.find(e=>e.id===watch.id).editorialBadges=[{type:'hidden_gem'},{type:'hidden_gem'}];await expectStatus(write(duplicate,5,'save'),400);
+ const noReading=structuredClone(productDraft);noReading.watches.find(e=>e.id===watch.id).text='';await expectStatus(write(noReading,5,'save'),400);
+ const savedWatch=await (await expectStatus(write(productDraft,5,'publish'),200)).json();assert.equal(savedWatch.content.watches.find(e=>e.id===watch.id).images.length,25);checks++;
+ const productPage=await expectStatus(hit('/uhren/'+watch.id),200);assert((await productPage.text()).includes('"productId":"'+watch.id+'"'));checks++;
+ await expectStatus(hit('/uhren/does-not-exist'),404);await expectStatus(hit('/uhren/'+watch.id+'?preview=1'),403);
+ const changedWatch=structuredClone(savedWatch.content);const cw=changedWatch.watches.find(e=>e.id===watch.id);cw.price='6.000 €';cw.status='reserved';cw.images.reverse();const resaved=await (await expectStatus(write(changedWatch,6,'save'),200)).json();assert.deepEqual(resaved.content.watches.find(e=>e.id===watch.id).editorialBadges,watch.editorialBadges);checks++;
+ // Shared showroom, catalog routes and immutable first-publication dates.
+ const oldBoutique=await expectStatus(hit('/boutique?lang=en&q=Omega',{redirect:'manual'}),307);assert.equal(oldBoutique.headers.get('location'),'https://site.test/?lang=en&q=Omega#uhren');checks++;const homeHTML=await (await expectStatus(hit('/'),200)).text();assert(!homeHTML.includes('id="journal"'));assert(homeHTML.includes('/about-tapisserie.css'));assert(homeHTML.includes('<header class="tapisserie-header">'));checks+=3;await expectStatus(hit('/boutique/'+watch.id),200);await expectStatus(hit('/boutique/not-found'),404);await expectStatus(hit('/boutique?preview=1',{redirect:'manual'}),307);await expectStatus(hit('/?preview=1'),403);
+ assert(resaved.content.watches.every(e=>!e.publishedAt&&e.publicationDateMissing));checks++;
+ const next=structuredClone(resaved.content);const newWatch={...next.watches[0],id:'fresh-watch',slug:'fresh-model',model:'Testmodell',brand:'Testmarke',published:true,publishedAt:'1900-01-01T00:00:00.000Z',publicationDateMissing:false};next.watches.push(newWatch);
+ const pending=await (await expectStatus(write(next,7,'save'),200)).json();assert.equal(pending.content.watches.at(-1).publishedAt,null);assert.equal(pending.content.watches.at(-1).publicationDateMissing,false);checks+=2;
+ await expectStatus(hit('/boutique/fresh-model'),404);await expectStatus(hit('/boutique/fresh-model?preview=1',{headers:owner}),200);
+ const firstPublication=await (await expectStatus(write(pending.content,8,'publish'),200)).json();const firstDate=firstPublication.content.watches.at(-1).publishedAt;assert(Date.parse(firstDate)>Date.parse('2026-01-01'));checks++;
+ const edited=structuredClone(firstPublication.content);edited.watches.at(-1).publishedAt='1900-01-01T00:00:00.000Z';edited.watches.at(-1).title='Neuer redaktioneller Titel';const republished=await (await expectStatus(write(edited,9,'publish'),200)).json();assert.equal(republished.content.watches.at(-1).publishedAt,firstDate);checks++;
+ await expectStatus(hit('/boutique/fresh-model'),200);await expectStatus(hit('/uhren/fresh-watch'),200);
+ const journalPage=await expectStatus(hit('/journal'),200);const journalHTML=await journalPage.text();assert(journalHTML.includes('\"page\":\"journal\"')&&journalHTML.includes('<section id=\"journal\">'));checks++;await expectStatus(hit('/journal?preview=1'),403);await expectStatus(hit('/journal?preview=1',{headers:owner}),200);
+ // Journal detail pages and optional editorial blocks, only in this isolated database.
+ const journalDraft=structuredClone(republished.content),article=journalDraft.articles[0];article.slug='original-essay';article.author='Bestätigter Testautor';article.articlePublishedDate='2026-10-28';article.journalBlocks=[{id:'heading',type:'heading',afterParagraph:1,text:'Eigene Zwischenüberschrift'},{id:'quote',type:'quote',afterParagraph:1,text:'Freigegebenes Zitat'}];article.text+='\n\nLiteral $& und </script><script>alert(1)</script>';journalDraft.articles.push({...article,id:'journal-private',slug:'draft-essay',published:false});
+ const badArticle=structuredClone(journalDraft);badArticle.articles[0].journalBlocks=[{id:'image',type:'image',afterParagraph:0,imageKeys:['missing-image']}];await expectStatus(write(badArticle,10,'save'),400);
+ const conflictArticle=structuredClone(journalDraft);conflictArticle.articles[1].slug='original-essay';await expectStatus(write(conflictArticle,10,'save'),400);
+ const journalSaved=await (await expectStatus(write(journalDraft,10,'publish'),200)).json();assert.equal(journalSaved.content.articles[0].text,article.text);checks++;
+ const articleResponse=await expectStatus(hit('/journal/original-essay'),200),articleHTML=await articleResponse.text();assert.equal((articleHTML.match(/<h1>/g)||[]).length,1);assert(articleHTML.includes('Literal $&amp; und &lt;/script&gt;'));assert(!articleHTML.includes('</script><script>alert(1)</script>'));assert(articleHTML.includes('Eigene Zwischenüberschrift'));checks+=4;
+ const structured=JSON.parse(articleHTML.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);assert.equal(structured.author.name,article.author);assert.equal(structured.datePublished,'2026-10-28');checks+=2;
+ await expectStatus(hit('/journal/'+article.id),200);await expectStatus(hit('/journal/missing'),404);await expectStatus(hit('/journal/draft-essay'),404);await expectStatus(hit('/journal/draft-essay?preview=1'),403);await expectStatus(hit('/journal/draft-essay?preview=1',{headers:owner}),200);await expectStatus(hit('/admin/journal-check'),403);
+ // FAQ persistence and publication checks in isolated storage only.
+ const faqDraft=structuredClone(journalSaved.content);faqDraft.settings.faqItems=[{id:'question-1',question:'Testfrage',answer:'Antwort mit zwei Absätzen.\n\nZweiter Absatz.',published:true},{id:'private-faq',question:'Private Frage',answer:'Privater Text',published:false}];
+ const faqSaved=await (await expectStatus(write(faqDraft,journalSaved.revision,'save'),200)).json();assert.deepEqual(faqSaved.content.settings.faqItems,faqDraft.settings.faqItems);checks++;
+ const faqPreview=await (await expectStatus(hit('/about?preview=1',{headers:owner}),200)).text();assert(faqPreview.includes('<span>Testfrage</span>'));assert(!faqPreview.includes('<span>Private Frage</span>'));checks+=2;
+ const faqLiveBefore=await (await hit('/about')).text();assert(!faqLiveBefore.includes('<span>Testfrage</span>'));checks++;
+ const duplicateFAQ=structuredClone(faqDraft);duplicateFAQ.settings.faqItems.push(duplicateFAQ.settings.faqItems[0]);await expectStatus(write(duplicateFAQ,faqSaved.revision,'save'),400);
+ const incompleteFAQ=structuredClone(faqDraft);incompleteFAQ.settings.faqItems[0].answer=' ';await expectStatus(write(incompleteFAQ,faqSaved.revision,'publish'),400);
+ const faqPublished=await (await expectStatus(write(faqDraft,faqSaved.revision,'publish'),200)).json();const faqLive=await (await hit('/about')).text();assert(faqLive.includes('<span>Testfrage</span>'));checks++;
+ const noFAQ=structuredClone(faqPublished.content);noFAQ.settings.faqItems=[];await expectStatus(write(noFAQ,faqPublished.revision,'publish'),200);const withoutFAQ=await (await hit('/about')).text();assert(!withoutFAQ.includes('class="mdm-faq"'));checks++;
+
+ const heroState=await (await hit('/api/admin/content',{headers:owner})).json();
+ const heroDraft=structuredClone(heroState.draft);
+ const heroPhoto={url:upload.url,alt:'Eigenes Hero-Motiv'};
+ const derivative=await (await expectStatus(hit('/api/admin/media',{method:'POST',headers:{...owner,Origin:'https://site.test','Content-Type':'image/png','X-File-Name':'view.png'},body:png}),201)).json();await expectStatus(hit(derivative.url),404);
+ heroPhoto.framing={heroMobile:{fit:'cover',x:85,y:35},card:{fit:'contain',x:50,y:50}};heroPhoto.variants=[{url:derivative.url,width:640,height:480}];
+ heroDraft.settings.heroImages=[heroPhoto,null,heroPhoto];
+ heroDraft.settings.pageCopy={...heroDraft.settings.pageCopy,heroSlide1Title:'Hero Verwaltungscheck',heroSlide3Text:'Dritter Kurztext'};
+ const heroUnknown=structuredClone(heroDraft);heroUnknown.settings.heroImages[0].url='/media/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';await expectStatus(write(heroUnknown,heroState.revision,'save'),400);
+ const badFocus=structuredClone(heroDraft);badFocus.settings.heroImages[0].framing.card.x=101;await expectStatus(write(badFocus,heroState.revision,'save'),400);
+ const unknownVariant=structuredClone(heroDraft);unknownVariant.settings.heroImages[0].variants[0].url='/media/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';await expectStatus(write(unknownVariant,heroState.revision,'save'),400);
+ const heroTooMany=structuredClone(heroDraft);heroTooMany.settings.heroImages.push(heroPhoto);await expectStatus(write(heroTooMany,heroState.revision,'save'),400);
+ const heroNoAlt=structuredClone(heroDraft);heroNoAlt.settings.heroImages[0].alt='';await expectStatus(write(heroNoAlt,heroState.revision,'publish'),400);
+ const heroSaved=await (await expectStatus(write(heroDraft,heroState.revision,'save'),200)).json();
+ const heroReloaded=await (await hit('/api/admin/content',{headers:owner})).json();assert.deepEqual(heroReloaded.draft.settings.heroImages,heroDraft.settings.heroImages);assert.equal(heroReloaded.draft.settings.pageCopy.heroSlide3Text,'Dritter Kurztext');checks+=2;
+ const heroPreview=await (await hit('/?preview=1',{headers:owner})).text();assert(heroPreview.includes('Hero Verwaltungscheck'));assert(heroPreview.includes('Eigenes Hero-Motiv'));checks+=2;
+ assert(!(await (await hit('/')).text()).includes('Hero Verwaltungscheck'));checks++;
+ await expectStatus(write(heroDraft,heroSaved.revision,'publish'),200);assert((await (await hit('/')).text()).includes('Hero Verwaltungscheck'));checks++;await expectStatus(hit(derivative.url),200);const originalAfter=await expectStatus(hit(upload.url,{headers:owner}),200);assert.deepEqual(Buffer.from(await originalAfter.arrayBuffer()),png);checks++;
+ console.log('PASS: '+checks+' integration checks (owner access, CSRF, drafts, publishing, conflicts, uploads, private images, safe rendering, admin route).');
+}finally{await mf.dispose()}

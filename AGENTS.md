@@ -1,0 +1,14 @@
+# Verbindliche Projektregeln für Watches by Marc
+
+Diese Regeln gelten für das gesamte Repository. Vor jeder Änderung README.md, DESIGN.md, CHANGELOG.md und die betroffenen Originaldateien lesen. Die freigegebene Ausgangsbasis ist Version 104. Bei späteren Aufträgen den aktuellen freigegebenen Git-Stand berücksichtigen.
+
+1. Nur die ausdrücklich beauftragten Änderungen umsetzen. Ohne Gestaltungsauftrag bleiben Farben, Schriften, Logos, Wortlaut, Bildausschnitte, Abstände, Animationen, Karten, Reihenfolge und mobile Navigation unverändert. Historische Entwürfe nicht aktivieren.
+2. Bestehende Änderungen anderer Personen erhalten. Aufgaben in einem eigenen Branch bearbeiten. Keine erzwungenen Pushes, automatischen Veröffentlichungen, Domainänderungen oder Schreibzugriffe auf Produktionsdaten ohne konkreten Auftrag.
+3. Vor Änderungen am Frontend die CSS-Reihenfolge in app/site-response.ts sowie die zugehörigen Komponenten prüfen. Gemeinsame Farbrollen und die Bildlogik verwenden. Keine parallele zweite Implementierung hinzufügen. Desktop, Tablet, Smartphone, Tastatur und Touch berücksichtigen.
+4. Texte im CMS und in den Sprachmodulen pflegen. Deutsch und Englisch gemeinsam prüfen. IDs, Slugs, gespeicherte Links, Preisangaben, Artikelbeziehungen und Bildschlüssel erhalten. Keine Produkte, Verfügbarkeit, Preise oder redaktionellen Aussagen erfinden.
+5. Veröffentlichte Daten und Entwürfe getrennt halten. Fotos nie ohne Auftrag ersetzen, zuschneiden, komprimieren oder umbenennen. Bei Schemaänderungen Migration, Sicherung und Wiederherstellung planen. Niemals den Erstimport gegen einen bestehenden Datenbestand ausführen.
+6. Keine echten Schlüssel, Kontobindungen, Entwurfsdateien, Anfrageinhalte oder privaten Daten in Git, Logs oder Testdaten aufnehmen. Authentifizierung, Eigentümerprüfung, Herkunftsprüfung, Uploadgrenzen und Zugriff auf private Medien erhalten. Keine vom Browser gelieferten Identitätsheader als Anmeldung akzeptieren.
+7. Keine Paketupdates oder Änderungen am Lockfile ohne sachlichen Bezug zum Auftrag. Lokale Zustände und generierte Builds aus Git heraushalten. Die ursprüngliche Projektkennung ist kein Auftrag zum Deployment.
+8. Vor Abschluss Unit-Tests, Typprüfung, Build und CMS-Integration gemäß README ausführen. Für den unveränderten Export zusätzlich migration/verify.mjs ausführen. Bei beabsichtigten Änderungen die Abweichungen zur Referenz dokumentieren. Historische Prüfsummen niemals zum Bestehen eines Tests umschreiben.
+9. Betroffene Ansichten und Interaktionen nach der Abnahmematrix aus DESIGN.md prüfen. Bei fehlendem Browserzugriff die Lücke nennen. Keine vollständige Geräteabdeckung behaupten, wenn nur Code oder HTML geprüft wurden.
+10. CHANGELOG.md mit den tatsächlichen Änderungen ergänzen. README bei Betriebsänderungen und DESIGN bei freigegebenen Designänderungen aktualisieren. Abschließend geänderte Dateien, Testergebnisse, offene Risiken und erforderliche Konfigurationen benennen.
