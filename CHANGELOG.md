@@ -1,5 +1,11 @@
 # Entwicklung von Watches by Marc
 
+## 13. Dezember 2026 · Versionen 106 und 107
+
+Der Einstieg auf der About-Seite verwendet Midnight Ink und eine eigene dunkle Tapisserie mit unveränderter Geometrie. Helle Schrift und Kupferakzente erhalten den Kontrast. Version 107 stellt die kleine Einleitung vor die weiche Hintergrundfläche des Titels. Der Seitenkopf, die Boutique und der übrige About-Inhalt bleiben unverändert.
+
+Sites-Commit `2d3a80ba95050f109bb20bdab7e472c0fafc9f27`. Build, Typprüfung, 117 Einzeltests und 136 Integrationsprüfungen erfolgreich. Test des Reliefmusters und der Textkontraste bestanden. Die lokale Browservorschau stand nicht zur Verfügung.
+
 ## 13. Dezember 2026 · Version 105
 
 Die Boutique verwendet Mineralgrau für die Fläche und Porzellanweiß für Produktkarten, Galerieleiste, geöffnete Geschichten und Filter. Graphit und Schiefergrau unterscheiden Titel und Zusatzangaben. Feine Trennlinien und kupferfarbene Markierungen ergänzen die Karten. Bildausschnitte, Maße, Header, Hero und CMS-Daten sind unverändert.

@@ -32,3 +32,14 @@ test('Mineral catalogue keeps text, controls and copper indicators legible on bo
  assert(contrast('--color-catalog-ink','--color-catalog-line')>=4.5);
  assert(contrast('--color-page','--color-photo-dark')>=4.5);
 });
+test('About intro keeps light text and copper legible on Midnight Ink',()=>{
+ for (const fg of ['--color-page','--color-on-dark-muted','--color-heading-accent-on-dark']) {
+  assert(contrast(fg,'--color-brand')>=4.5,fg);
+ }
+ const sheet=readFileSync(new URL('../public/about-tapisserie.css',import.meta.url),'utf8');
+ assert.match(sheet,/\.mdm-about > \.mdm-about-intro\s*\{[^}]*--motif-stone:var\(--color-brand\)[^}]*micro-ink\.svg/);
+ assert.match(sheet,/header\.tapisserie-header\)\s*\{[^}]*micro-stone\.svg/);
+ const geometry=name=>[...readFileSync(new URL('../public/ornaments/micro-'+name+'.svg',import.meta.url),'utf8').matchAll(/\bd="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(geometry('ink').length,4);
+ assert.deepEqual(geometry('ink'),geometry('stone'));
+});
