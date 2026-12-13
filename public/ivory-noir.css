@@ -2,7 +2,8 @@
    Product folios, galleries, administration and stored copy are deliberately unchanged. */
 .journal.journal-cabinet,.mdm-about-intro,.inquiry-heading {--color-heading-accent:var(--color-accent-text)}
 .editorial-accent {color:var(--color-heading-accent);font:inherit;letter-spacing:inherit;text-decoration:none}
-.cinematic-hero,.catalog-page,.new-arrivals,.journal-feature {--color-heading-accent:var(--color-heading-accent-on-dark)}
+.catalog-page,.new-arrivals {--color-heading-accent:var(--color-accent-text)}
+.cinematic-hero,.journal-feature {--color-heading-accent:var(--color-heading-accent-on-dark)}
 :is(.hero,.mdm-about,.journal,.inquiry-page,.about) :is(h1,h2,h3) {text-wrap:balance;overflow-wrap:break-word}
 :is(.mdm-about,.journal,.inquiry-page,.about) p {text-align:start;text-wrap:pretty}
 body>footer {background:var(--color-brand);color:var(--color-page);border-top:1px solid var(--color-track-on-dark);gap:24px;padding-block:40px}
