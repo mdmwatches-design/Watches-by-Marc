@@ -82,8 +82,13 @@ try{
  await expectStatus(hit('/journal/'+article.id),200);await expectStatus(hit('/journal/missing'),404);await expectStatus(hit('/journal/draft-essay'),404);await expectStatus(hit('/journal/draft-essay?preview=1'),403);await expectStatus(hit('/journal/draft-essay?preview=1',{headers:owner}),200);await expectStatus(hit('/admin/journal-check'),403);
  // FAQ persistence and publication checks in isolated storage only.
  const faqDraft=structuredClone(journalSaved.content);faqDraft.settings.faqItems=[{id:'question-1',question:'Testfrage',answer:'Antwort mit zwei Absätzen.\n\nZweiter Absatz.',published:true},{id:'private-faq',question:'Private Frage',answer:'Privater Text',published:false}];
+ faqDraft.settings.aboutText='Zeit bleibt. Uhren erzählen.\n\nFortsetzung auf der About-Seite.';
  const faqSaved=await (await expectStatus(write(faqDraft,journalSaved.revision,'save'),200)).json();assert.deepEqual(faqSaved.content.settings.faqItems,faqDraft.settings.faqItems);checks++;
  const faqPreview=await (await expectStatus(hit('/about?preview=1',{headers:owner}),200)).text();assert(faqPreview.includes('<span>Testfrage</span>'));assert(!faqPreview.includes('<span>Private Frage</span>'));checks+=2;
+ const teaserPreview=await (await expectStatus(hit('/?preview=1',{headers:owner}),200)).text();
+ assert.match(teaserPreview,/<p>Zeit bleibt\. Uhren erzählen\.<\/p><a class="textlink mdm-about-home-link" href="\/about\?preview=1">/);
+ assert(!teaserPreview.includes('Fortsetzung auf der About-Seite.'));
+ assert(faqPreview.includes('<p>Fortsetzung auf der About-Seite.</p>'));checks+=3;
  const faqLiveBefore=await (await hit('/about')).text();assert(!faqLiveBefore.includes('<span>Testfrage</span>'));checks++;
  const duplicateFAQ=structuredClone(faqDraft);duplicateFAQ.settings.faqItems.push(duplicateFAQ.settings.faqItems[0]);await expectStatus(write(duplicateFAQ,faqSaved.revision,'save'),400);
  const incompleteFAQ=structuredClone(faqDraft);incompleteFAQ.settings.faqItems[0].answer=' ';await expectStatus(write(incompleteFAQ,faqSaved.revision,'publish'),400);
