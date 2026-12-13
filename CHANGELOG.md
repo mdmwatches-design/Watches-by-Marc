@@ -1,5 +1,11 @@
 # Entwicklung von Watches by Marc
 
+## 13. Dezember 2026 · Version 108
+
+Die Startseite liefert den kurzen About-Einstieg mit direktem Link bereits im HTML aus. Das gilt auch für die geschützte Entwurfsvorschau. Für den Titel und den ersten Absatz sind englische Übersetzungen hinterlegt. Die vollständige Geschichte bleibt auf /about. Die CMS-Daten, Stile und Medien sind unverändert.
+
+Sites-Commit `1872b82bb9efb9190255e7e2bb21c1a6690039ba`. Build, Typprüfung, 121 Einzeltests und 140 Integrationsprüfungen erfolgreich. Der lokale Vergleich mit dem ursprünglichen Datenstand prüfte zwölf Routen und 15 Medien. Für die Startseite wurden die beiden beabsichtigten Unterschiede in HTML und Seitendaten beim Vergleich gesondert geprüft. Eine visuelle Browserprüfung war nicht verfügbar.
+
 ## 13. Dezember 2026 · Versionen 106 und 107
 
 Der Einstieg auf der About-Seite verwendet Midnight Ink und eine eigene dunkle Tapisserie mit unveränderter Geometrie. Helle Schrift und Kupferakzente erhalten den Kontrast. Version 107 stellt die kleine Einleitung vor die weiche Hintergrundfläche des Titels. Der Seitenkopf, die Boutique und der übrige About-Inhalt bleiben unverändert.

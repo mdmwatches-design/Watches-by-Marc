@@ -67,6 +67,8 @@ export const EN = {
   "Bei Watches by Marc steht eine persönliche Auswahl im Mittelpunkt. Mich interessieren Uhren mit eigenständigem Design, stimmigen Proportionen und einer Geschichte, die neugierig macht. Bekannte Klassiker können dabei ebenso ihren Platz finden wie weniger beachtete Modelle. Entscheidend ist für mich nicht allein der Name auf dem Zifferblatt, sondern der Charakter der Uhr.": "Watches by Marc centres on a personal selection. I am drawn to watches with distinctive design, balanced proportions and a story that sparks curiosity. Familiar classics can find their place alongside less celebrated models. For me, what matters is not simply the name on the dial, but the character of the watch.",
   "Die Motivation.": "The motivation.",
   "Mehr über Watches by Marc": "More about Watches by Marc",
+  "Geschichten die nur die Zeit schreiben kann.": "Stories only time can tell.",
+  "Es gibt einfach manche Dinge die über Generationen hinweg nicht an Relevanz verlieren. So ist es auch mit Uhren.": "Some things never lose their relevance, generation after generation. Watches are one of them.",
   "Die Haltung dahinter": "The philosophy behind it",
   "Kontakt aufnehmen": "Get in touch",
   "Lass uns über Uhren sprechen.": "Let’s talk watches.",

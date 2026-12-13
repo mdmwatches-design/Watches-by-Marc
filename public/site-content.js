@@ -1,4 +1,3 @@
-import {accentHeading} from './editorial-accent.mjs';
 import {mountCinematicHero} from './cinematic-hero.mjs';
 import {startLanguage} from './i18n/browser.mjs';
 startLanguage();
@@ -28,10 +27,10 @@ if(page==='article'){const article=c.articles.find(e=>e.id===articleId);if(artic
 let showroom,collectibles;
 if(page==='home'){
 const disposeHero=mountCinematicHero($('.cinematic-hero'));window.addEventListener('pagehide',e=>{if(!e.persisted)disposeHero()},{once:true});
-$('.about h2').innerHTML=accentHeading(c.settings.aboutTitle,'aboutTitle');$('.about>div:last-child').innerHTML=paragraphs(c.settings.aboutText)+(c.settings.contactEmail?`<a class="textlink" href="mailto:${esc(c.settings.contactEmail)}">${esc(copy.contactAction)}</a>`:'');$('#uhren .demo').textContent=c.settings.watchNote;
+$('#uhren .demo').textContent=c.settings.watchNote;
 if(preview){document.body.insertAdjacentHTML('afterbegin','<aside class="preview-banner">Entwurfsvorschau · Sichtbare Einträge aus dem gespeicherten Entwurf <a href="/admin">Zur Verwaltung ↗</a></aside>')}
 
-$('.about .tiny').textContent=copy.aboutKicker;$('.about>div:last-child').insertAdjacentHTML('beforeend',`<a class="textlink mdm-about-home-link" href="/about${preview?'?preview=1':''}">${esc(copy.aboutLink)}</a>`);document.querySelectorAll('.strip>span').forEach((el,i)=>{el.textContent='0'+(i+1)+' / '+copy[['stripOne','stripTwo','stripThree'][i]]});
+document.querySelectorAll('.strip>span').forEach((el,i)=>{el.textContent='0'+(i+1)+' / '+copy[['stripOne','stripTwo','stripThree'][i]]});
 showroom=mountCatalog({section:$('#uhren'),entries:c.watches,settings:c.settings,preview,home:true,showAll:true});
 $('#journal')?.remove();
 $('#quartett')?.remove();

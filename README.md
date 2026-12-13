@@ -1,6 +1,6 @@
 # Watches by Marc
 
-**Version 107 · veröffentlicht am 13. Dezember 2026 · About in Midnight Ink**
+**Version 108 · veröffentlicht am 13. Dezember 2026 · About-Teaser auf der Startseite**
 
 Die Gestaltungsänderung ist in [DESIGN.md](DESIGN.md) dokumentiert. Die CMS-Sicherung und die historischen Prüfsummen gehören weiterhin zum [ursprünglichen Export V104](https://github.com/mdmwatches-design/Watches-by-Marc/tree/fba190f50f59eece32789bab586d99c7e98fb2a8).
 
@@ -38,13 +38,13 @@ Für die Entwicklung den laufenden Server zuerst stoppen und `pnpm dev` verwende
 | migration/ | Getrennte lokale Import- und Prüfhilfen. Keine automatische Veröffentlichung |
 | docs/original/ | Unveränderte frühere README und Git-Ignore-Regeln sowie SHA-256 aller 273 Quelldateien |
 | docs/versionen.tsv | Zuordnung der 104 gespeicherten Versionen zu Commits und geänderten Dateien |
-| design-reviews/, weitere ältere Markdown-Dateien | Historische Entwürfe und Prüfberichte. Maßgeblich sind Version 107 und DESIGN.md |
+| design-reviews/, weitere ältere Markdown-Dateien | Historische Entwürfe und Prüfberichte. Maßgeblich sind Version 108 und DESIGN.md |
 
 Die Laufzeit verwendet React 19.2.6, Vinext 1.0.0-beta.5, Next 16.3.4 als Abhängigkeit, Vite 8.0.13, TypeScript, Drizzle und Wrangler 4.92.0. Alle aufgelösten Paketversionen stehen in pnpm-lock.yaml. Die npm-Bezeichnung des ursprünglichen Starters bleibt erhalten.
 
 ## Routen und Daten
 
-- `/` zeigt Hero und Katalog. `/boutique` leitet mit Status 307 auf `/#uhren` weiter. Parameter bleiben erhalten.
+- `/` zeigt Hero, Katalog und einen kurzen Auszug aus der About-Geschichte. Den ganzen Text im CMS unter About pflegen. Die Startseite übernimmt den Einstieg automatisch. `/boutique` leitet mit Status 307 auf `/#uhren` weiter. Parameter bleiben erhalten.
 - `/uhren/:id` und `/boutique/:slug` öffnen die Produktansicht. `/journal`, `/journal/:slug`, `/about` und `/anfragen` sind eigene Seiten. `/kabinett/:slug` benötigt ein als Kabinettporträt markiertes Objekt.
 - Die Sprache folgt `?lang=de` bzw. `?lang=en` und dem Cookie `mdm_language`. Der englische Stand entsteht aus Wörterbuch, CMS und Übersetzungslogik.
 - `/media/:id` liefert Bilder aus BUCKET. `/admin`, die Prüfseiten und die Admin-API setzen die passende Anmeldung voraus. `?preview=1` ist geschützt.
@@ -64,4 +64,4 @@ pnpm build
 node tests/cms.integration.mjs
 ```
 
-Der zusätzliche Befehl `node migration/verify.mjs` ist für die unveränderte Exportversion 104 vorgesehen. Er prüft auch den damaligen Quellcode und meldet auf Version 105 erwartungsgemäß die geänderten Stylesheets. Die historischen Prüfsummen bleiben erhalten. Für eine geplante Migration [Betriebsanleitung](docs/BETRIEB.md), [Exportprotokoll](docs/EXPORT.md), [Design](DESIGN.md), [Regeln für KI](AGENTS.md) und [Historie](CHANGELOG.md) beachten.
+Der zusätzliche Befehl `node migration/verify.mjs` ist für die unveränderte Exportversion 104 vorgesehen. Er prüft auch den damaligen Quellcode und meldet in Version 108 erwartungsgemäß Änderungen am Quellcode und der Startseite. Die historischen Prüfsummen bleiben erhalten. Für eine geplante Migration [Betriebsanleitung](docs/BETRIEB.md), [Exportprotokoll](docs/EXPORT.md), [Design](DESIGN.md), [Regeln für KI](AGENTS.md) und [Historie](CHANGELOG.md) beachten.
