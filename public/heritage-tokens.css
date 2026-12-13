@@ -1,6 +1,10 @@
 /* Watches by Marc — Midnight Ink. Shared public/CMS palette and functional roles. */
 :root {
-  --color-folio-surface: #111F27;
+  /* The catalogue and its detached mobile filter share one light palette. */
+  --color-folio-surface: #FCFCFA;
+  --color-catalog-ink: #252B2D;
+  --color-catalog-muted: #596366;
+  --color-catalog-line: #D4D9D8;
   --folio-radius: 10px;
   --folio-duration: 340ms;
   --card-frame-space: 20px;
@@ -48,10 +52,10 @@
   --color-background-card: var(--palette-white);
   --color-editorial: var(--palette-ink);
   --color-background-journal: var(--palette-gallery);
-  --color-surface-boutique: var(--palette-ink);
+  --color-surface-boutique: #E9ECEB;
   --color-surface-cabinet: var(--palette-mineral);
-  --color-surface-discovery: #223640;
-  --color-surface-arrivals: var(--palette-ink);
+  --color-surface-discovery: var(--color-folio-surface);
+  --color-surface-arrivals: var(--color-surface-boutique);
   --color-dark-control: #293F4A;
   --color-dark-control-hover: #344D59;
   --color-header-background: var(--palette-ink);

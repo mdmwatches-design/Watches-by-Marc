@@ -1,12 +1,18 @@
 # Entwicklung von Watches by Marc
 
+## 13. Dezember 2026 · Version 105
+
+Die Boutique verwendet Mineralgrau für die Fläche und Porzellanweiß für Produktkarten, Galerieleiste, geöffnete Geschichten und Filter. Graphit und Schiefergrau unterscheiden Titel und Zusatzangaben. Feine Trennlinien und kupferfarbene Markierungen ergänzen die Karten. Bildausschnitte, Maße, Header, Hero und CMS-Daten sind unverändert.
+
+Der veröffentlichte Sites-Commit ist `050484dbbde40736d27dde6f51e4af932aa6ddf4`. Geändert wurden vier Stylesheets und der Kontrasttest. Build, Typprüfung, 116 Einzeltests und 136 Integrationsprüfungen erfolgreich. Der lokale Worker mit dem gesicherten Inhaltsstand lieferte die zwölf deutschen HTML-Referenzen unverändert aus. Die englischen Routen und alle 15 Medien waren lokal abrufbar. Die Browser-Vorschau war nicht verfügbar. Die visuellen Prüfungen auf Mobilgeräten bleiben offen.
+
 ## 13. Dezember 2026 · Übergabepaket
 
 Anwendungsstand V104 unverändert gesichert. Neu sind Übergabedokumentation, Git-Regeln, leere Variablenvorlage, lokale Wiederherstellung, Prüfsummen, CMS-Snapshot und zusätzliche Ressourcenkopien. Keine neue Website-Version veröffentlicht. Die [Versionsliste](docs/versionen.tsv) enthält sämtliche 104 gespeicherten Versionsnummern und Commit-IDs. Die folgenden Meilensteine fassen Dateiverlauf und mitgelieferte Projektberichte zusammen. Ein gespeicherter Stand bedeutet nicht automatisch eine Veröffentlichung.
 
 | Versionen | Datum 2026 | Nachvollziehbare Entwicklung |
 | --- | --- | --- |
-| 104 | 11.12. | Letzte bestätigte Veröffentlichung. Kompakter zweizeiliger mobiler Header mit Wortmarke, Sprachen und vier Links. Separate Studie zu mobilen Karten. |
+| 104 | 11.12. | Ausgangsstand des Exports. Kompakter zweizeiliger mobiler Header mit Wortmarke, Sprachen und vier Links. Separate Studie zu mobilen Karten. |
 | 98–103 | 10.12. | Katalog auf der Startseite, Weiterleitung der Boutique, graue Tapisserie in Header und About, lokale Farb- und Kontrastregeln. |
 | 95–97 | 09.–10.12. | Quadratische Produktbilder, kontextabhängige Ausschnitte im CMS, randfüllende Galerie und angepasste Bildpositionierung. |
 | 89–94 | 08.12. | About-Texte und Relief, Hero-Editor und mobiler Fokus, Journal-Mosaik. |

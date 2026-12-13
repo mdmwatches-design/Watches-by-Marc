@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 104
+# Watches by Marc · Gestaltung der Version 105
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -25,11 +25,16 @@ In CSS gilt der Punkt als Dezimalzeichen. Die genauen Einzelregeln, darunter abw
 | Galerie und Seitenhintergrund | #FAFAF8 |
 | Mineralgrau, Kopfbereich und About-Intro | #E7E9E8 |
 | Helle Karte | #FFFFFF |
-| Produktkarte, Fotohintergrund | #111F27 und #101D24 |
+| Katalog und Neuheiten | #E9ECEB Mineralgrau |
+| Uhrenkarte, Galerieleiste, Geschichte, Such- und Filterfläche | #FCFCFA Porzellanweiß |
+| Katalogtitel und Modell, sekundäre Texte, Trennlinien | #252B2D Graphit, #596366 Schiefergrau, #D4D9D8 Silbergrau |
+| Fotohintergrund und große Bilderansicht | #101D24 |
 | Kupfer, Akzent auf hell, Akzent auf dunkel | #926249, #7D503A, #D8AD94 |
 | Sekundärtext, Trennlinie, Eingaberand | #4F5C63, #D2D7D8, #738087 |
 | Headertext, Hinweis, aktiver Strich | #252320, #514B44, #76533D |
 | Reserviert, Warnung, Fehler, Erfolg | #7D503A, #765321, #9B3038, #28604D |
+
+Kupfer #926249 markiert den aktiven Bildpunkt und die geöffnete Karte. Der mobile Filterdialog verwendet dieselben hellen Farbrollen wie die Suche. Schaltflächen auf den Fotos bleiben dunkel mit heller Schrift und zweifarbigem Tastaturfokus.
 
 Die vollständigen Rollen einschließlich Fokus, Hover, Auswahl, deaktivierter Elemente und Statusflächen stehen in `public/heritage-tokens.css`. Der Header überschreibt Farben lokal. Header und About verwenden das Relief `public/ornaments/micro-stone.svg` in 42-px-Kacheln mit maskierten Pseudoelementen. Grunddeckkraft 0,86, mobil im Header Faktor 0,65, im Intro 0,48. Im Modus erzwungener Farben entfällt die Dekoration. Der dunkle Footer verwendet die helle Kupferakzentfarbe.
 
@@ -39,7 +44,7 @@ Die vollständigen Rollen einschließlich Fokus, Hover, Auswahl, deaktivierter E
 - **Header** zeigt bis einschließlich 760 px oben links die Wortmarke und rechts die Sprachauswahl. Vier direkte Links stehen darunter in einer horizontalen Reihe. Bei vergrößertem Text kann die Reihe scrollen. Rasterabstand 4 × 12 px, Innenabstand 10 px oben und 16 px seitlich. Die kompakte About-Beschriftung und 44-px-Bedienflächen beibehalten.
 - **Hero** zeigt bis zu drei Motive. Bildpositionen, Überschriften und Handlungsziele stammen aus dem CMS. Der Wechsel nach sieben Sekunden pausiert unter anderem bei Fokus, Hover, verborgenem Dokument und reduzierter Bewegung. Die Bildhöhe hat als Minimum `clamp(400px,33vw,640px)`, bis 760 px `clamp(440px,115vw,680px)`. Textverlauf und Steuerelemente liegen über dem Bild.
 - **Katalog** ist auf der Startseite bei `#uhren` eingebunden. Filter, aktive Auswahlen, Zurücksetzen, Sortierung und URL-Zustand bilden eine Einheit. Bis 640 px wechselt das Filterformular in einen Dialog. Die Markenleiste verwendet natives horizontales Scrollen.
-- **Produktkarte** verwendet einen randfüllenden quadratischen Bildbereich und eine getrennte Navigationsleiste. Die Galerie hat 44-px-Pfeiltasten. Die dunkle Karte hat einen Radius von 10 px und eine Übergangsdauer von 340 ms. Bei ausreichender Breite erstreckt sich die offene Karte über zwei Spalten. Sonst stehen die Informationen untereinander. Die Bildfläche bleibt beim Öffnen unverändert.
+- **Produktkarte** verwendet einen randfüllenden quadratischen Bildbereich und eine getrennte Navigationsleiste. Die Galerie hat 44-px-Pfeiltasten. Die porzellanweiße Karte mit feinem silbergrauem Rand hat einen Radius von 10 px und eine Übergangsdauer von 340 ms. Bei ausreichender Breite erstreckt sich die offene Karte über zwei Spalten. Sonst stehen die Informationen untereinander. Die Bildfläche bleibt beim Öffnen unverändert.
 - **Produktdetail** zeigt eine Galerie im Format 4 zu 3. Ab 1000 px Breite und 780 px Höhe kann sie mit 24 px Abstand oben stehen bleiben. Bis 800 px gelten die kompakten Regeln. Bildwechsel, Wischgesten, Zoom, Verschieben, Tastatursteuerung und Rückkehr zum Auslöser zusammen prüfen.
 - **Journal und About** verwenden die Überlagerungen aus ivory-noir.css. Im Journal wechselt das Raster bei 900 px zu einer Spalte. Das große About-Intro und die FAQ-Aufklappfelder behalten ihre Abstände. Einzelartikel haben eigene Metadaten und Links. Das Journal-Mosaik bleibt als Modul erhalten. Die Startseitenantwort von Version 104 entfernt die frühere Journal-Sektion.
 - **Anfragen und Verwaltung** verwenden die bestehenden Formulare, Statusmeldungen, Fotoauswahl und Validierung. Die Adminansicht besitzt ein eigenes Stylesheet in `app/admin/admin.css`. Vorschau, Veröffentlichung und Entwurf bleiben getrennt.
@@ -69,7 +74,7 @@ Zuerst `heritage-tokens.css` und der Inline-Stil aus `app/site-template.ts`. Es 
 4. responsive-shell.css, journal-mosaic.css, auf der Startseite zusätzlich cinematic-hero.css
 5. ivory-noir.css, about-tapisserie.css
 
-Ältere Deklarationen wie ein früheres Kartenformat werden später überschrieben. Vor Eingriffen die berechneten Stile der konkreten Komponente prüfen. Der [Regelindex](docs/CSS-INDEX.md) führt Variablen, Medien- und Containerabfragen mit Fundstellen auf.
+Ältere Deklarationen wie ein früheres Kartenformat werden später überschrieben. Vor Eingriffen die berechneten Stile der konkreten Komponente prüfen. Der [Regelindex](docs/CSS-INDEX.md) dokumentiert den Export V104. Für die neueren Katalogfarben gelten die aktuellen CSS-Dateien.
 
 ## Abnahme vor dem Wechsel der Domain
 

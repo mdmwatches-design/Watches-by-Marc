@@ -22,3 +22,13 @@ test('Public styles no longer reference the old palette or undefined color roles
  const defined=new Set([...sheets.matchAll(/(--(?:color|palette)-[\w-]+)\s*:/g)].map(m=>m[1]));
  for(const [,name] of sheets.matchAll(/var\((--(?:color|palette)-[\w-]+)\)/g))assert(defined.has(name),name);
 });
+test('Mineral catalogue keeps text, controls and copper indicators legible on both light surfaces',()=>{
+ for(const bg of ['--color-surface-boutique','--color-folio-surface']){
+  for(const fg of ['--color-catalog-ink','--color-catalog-muted']) assert(contrast(fg,bg)>=4.5,fg+' on '+bg);
+  for(const fg of ['--color-control-border','--color-accent']) assert(contrast(fg,bg)>=3,fg+' on '+bg);
+ }
+ assert.equal(color('--color-surface-discovery'),color('--color-folio-surface'));
+ assert.equal(color('--color-surface-arrivals'),color('--color-surface-boutique'));
+ assert(contrast('--color-catalog-ink','--color-catalog-line')>=4.5);
+ assert(contrast('--color-page','--color-photo-dark')>=4.5);
+});
