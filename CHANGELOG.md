@@ -1,5 +1,11 @@
 # Entwicklung von Watches by Marc
 
+## 14. Dezember 2026 · Version 109
+
+Die Startseite verwendet die manuelle Hero-Steuerung mit drei feinen Linien. Der aktive Balken schaltet weiter. Wischgesten bleiben erhalten, Pfeiltasten sind bei fokussierter Bildauswahl nutzbar. Die automatische Wiedergabe sowie Start- und Pausentaste entfallen. Die Motive, Verlinkungen und CMS-Inhalte bleiben unverändert.
+
+Sites-Commit `dc5175d85c0fdb9a29a222de3db11d7387649857`. Build, Typprüfung, 123 Einzeltests und 140 Integrationsprüfungen erfolgreich. Der Vergleich mit den gesicherten Daten prüfte zwölf Routen und 15 Medien unter gesonderter Berücksichtigung des Teasers und der Hero-Steuerung. Die visuelle Browservorschau stand nicht zur Verfügung.
+
 ## 13. Dezember 2026 · Version 108
 
 Die Startseite liefert den kurzen About-Einstieg mit direktem Link bereits im HTML aus. Das gilt auch für die geschützte Entwurfsvorschau. Für den Titel und den ersten Absatz sind englische Übersetzungen hinterlegt. Die vollständige Geschichte bleibt auf /about. Die CMS-Daten, Stile und Medien sind unverändert.
