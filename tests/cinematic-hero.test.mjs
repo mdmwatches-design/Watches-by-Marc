@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {renderCinematicHero,heroImageSources,heroSlides} from '../public/cinematic-hero.mjs';
+import {mountCinematicHero,renderCinematicHero,heroImageSources,heroSlides} from '../public/cinematic-hero.mjs';
 import {createTranslator,localizeContent} from '../public/i18n/core.mjs';
 const settings={heroTitle:'Eine Frage des Charakters.',heroText:'Manche Dinge bleiben.',tagline:'Uhren & andere Obsessionen',heroImage:{url:'/media/original',alt:'Die Uhr <Original>'}};
 test('hero renders accessible, eager original and a real preview-aware boutique link without JS',()=>{
@@ -36,7 +36,7 @@ test('hero uses up to three distinct originals, excludes sold/private products a
 });
 test('individual slide text is editable and English controls and links are consistent',()=>{
  const html=renderCinematicHero({...settings,pageCopy:{heroSlide2Title:'Individueller Titel',heroSlide2Text:'Eigener Kurztext'}},{watches:[watch('a','/media/a')],language:'en'});
- assert.match(html,/Individueller Titel/);assert.match(html,/Eigener Kurztext/);assert.match(html,/aria-label="Pause slideshow"/);assert.match(html,/href="\/uhren\/a\?lang=en"/);
+ assert.match(html,/Individueller Titel/);assert.match(html,/Eigener Kurztext/);assert.match(html,/data-next-label="Next image"/);assert.match(html,/aria-label="Image 2"/);assert.match(html,/href="\/uhren\/a\?lang=en"/);
 });
 
 test('hero image overrides keep their slot and text, without changing original product images',()=>{
@@ -59,4 +59,38 @@ test('mobile focus is independent, bounded and rendered per hero slot',async()=>
  assert.ok(html.includes('--hero-mobile-focus:72%'));
  assert.ok(html.includes('object-position:0% 50%'));
  assert.equal(JSON.stringify(settings),before);
+});
+
+test('manual hero has one line per image and no playback or arrow controls',()=>{
+ const html=renderCinematicHero(settings,{watches:[watch('a','/a'),watch('b','/b')]});
+ assert.equal((html.match(/data-hero-to=/g)||[]).length,3);
+ assert.equal((html.match(/aria-current="true"/g)||[]).length,1);
+ assert.match(html,/data-next-label="Nächstes Bild"/);
+ assert.doesNotMatch(html,/data-play|data-pause|data-prev|data-next |Diashow/);
+ assert.doesNotMatch(renderCinematicHero(settings),/hero-controls/);
+});
+
+test('direct selection, current-line advance, wrap, focus, touch and cleanup',()=>{
+ const buttons=[0,1,2].map(i=>{
+  const attrs={'aria-label':'Bild '+(i+1)};
+  return Object.assign(new EventTarget(),{getAttribute:k=>attrs[k],setAttribute:(k,v)=>attrs[k]=v,focus(){this.focused=true}});
+ });
+ const slides=buttons.map((_,i)=>({querySelectorAll:()=>[],querySelector:()=>({textContent:'Uhr '+i}),setAttribute(){},classList:{toggle(){}}}));
+ const status={},controls={dataset:{nextLabel:'Nächstes Bild'},hidden:true,querySelectorAll:()=>buttons,querySelector:()=>status};
+ const root=Object.assign(new EventTarget(),{querySelectorAll:s=>s==='img'?[]:slides,querySelector:()=>controls,closest:()=>null});
+ const dispose=mountCinematicHero(root);
+ const current=()=>buttons.findIndex(b=>b.getAttribute('aria-current')==='true');
+ const tap=i=>buttons[i].dispatchEvent(new Event('click'));
+ const touch=(type,x,y)=>root.dispatchEvent(Object.assign(new Event(type),{pointerType:'touch',pointerId:1,isPrimary:true,clientX:x,clientY:y}));
+ assert.equal(controls.hidden,false);assert.equal(current(),0);
+ tap(2);assert.equal(current(),2);assert.equal(slides[2].inert,false);assert.equal(slides[0].inert,true);
+ assert.match(buttons[2].getAttribute('aria-label'),/Nächstes Bild/);
+ tap(2);assert.equal(current(),0);tap(0);assert.equal(current(),1);
+ buttons[1].dispatchEvent(Object.assign(new Event('keydown'),{key:'ArrowLeft'}));
+ assert.equal(current(),0);assert(buttons[0].focused);
+ touch('pointerdown',100,20);touch('pointerup',10,25);assert.equal(current(),1);
+ assert.match(status.textContent,/Bild 2 .*Uhr 1/);
+ touch('pointerdown',100,20);touch('pointerup',10,180);assert.equal(current(),1);
+ touch('pointerdown',10,25);touch('pointerup',100,20);assert.equal(current(),0);
+ dispose();tap(2);assert.equal(current(),0);
 });
