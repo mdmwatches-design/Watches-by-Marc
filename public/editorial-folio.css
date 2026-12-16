@@ -111,3 +111,134 @@
 .folio-card .watch-gallery .watch-slide{background:var(--color-photo-dark);padding:0;border:0;border-radius:0}
 .folio-card .watch-gallery .watch-slides{gap:0;overscroll-behavior-x:none}
 .folio-card .watch-gallery .watch-slide img{display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;object-fit:cover}
+
+/* Catalogue only. The arrivals rail still owns its original geometry. */
+.catalog-page .catalog-grid[data-view] {align-items:stretch}
+.catalog-grid[data-view]>.watch-card.folio-card{
+ container:watch / inline-size;align-self:stretch;display:flex;flex-direction:column;
+ border-radius:6px;min-width:0;margin:0
+}
+.catalog-grid[data-view] .folio-visual{height:auto;grid-template-rows:auto}
+.catalog-grid[data-view] .folio-card .folio-info{
+ flex:1;display:flex;flex-direction:column;min-height:0;border-color:var(--color-catalog-line)
+}
+.catalog-grid[data-view] .folio-card .folio-info-inner{
+ flex:1;display:flex;padding:clamp(10px,4cqi,22px) clamp(14px,5cqi,26px) clamp(18px,5cqi,26px)
+}
+.catalog-grid[data-view] .folio-card .product-identity{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:0 8px
+}
+.catalog-grid[data-view] .folio-card .product-brand{
+ grid-area:1/1;display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;
+ margin:0;min-width:0;line-height:1.55;letter-spacing:.13em;font-size:.75rem;font-weight:600;overflow-wrap:anywhere
+}
+.folio-condition{font-size:.6875rem;letter-spacing:.065em;font-weight:400}
+.catalog-grid[data-view] .folio-card .folio-photo-header{
+ position:static;grid-area:1/2;align-items:center;justify-content:end;gap:0;pointer-events:auto;
+}
+.catalog-grid[data-view] .folio-photo-header :is(.editorial-badge,[data-save]){
+ display:grid;place-items:center;position:static;background:none;color:var(--color-catalog-ink);
+ width:44px;height:44px;cursor:pointer;border:none;border-radius:0;padding:0
+}
+.catalog-grid[data-view] .folio-photo-header .editorial-badge{color:var(--color-accent-text)}
+.catalog-grid[data-view] .folio-card .product-identity h3{
+ grid-column:1/-1;font:400 clamp(1.5rem,calc(1.02rem + 3cqi),2.15rem)/1.13 'Libre Caslon Display',Georgia,serif;
+ letter-spacing:-.018em;overflow-wrap:anywhere;margin:0;min-width:0
+}
+.catalog-grid[data-view] .product-identity h3 a{display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere}
+.catalog-grid[data-view] .folio-card .product-reference{
+ grid-column:1/-1;margin:4px 0 0;font-size:.875rem;line-height:1.55;letter-spacing:.015em;overflow-wrap:anywhere
+}
+.catalog-grid[data-view] .folio-card .watch-gallery-nav{
+ padding:0 6px;gap:0;justify-content:center;min-height:44px;height:auto;max-height:none;flex-wrap:wrap
+}
+.catalog-grid[data-view] .folio-card .watch-gallery-nav:empty{display:none}
+.catalog-grid[data-view] .folio-card .watch-dots{flex:1 1 36px;justify-content:safe center}
+.catalog-grid[data-view] .folio-card .watch-dots button{
+ display:grid;place-items:center;flex:0 0 clamp(26px,8cqi,44px);min-width:26px;padding:0;height:44px
+}
+.catalog-page .catalog-grid[data-view] .watch-card.folio-card .watch-dots button span{
+ width:60%;height:1px;border-radius:0;box-shadow:none;background:var(--color-control-border)
+}
+.catalog-page .catalog-grid[data-view] .watch-card.folio-card .watch-dots button[aria-pressed=true] span{
+ background:var(--color-accent-text);height:3px
+}
+.catalog-grid[data-view] .watch-gallery-nav .watch-counter{font-variant-numeric:tabular-nums;font-size:.75rem}
+.catalog-grid[data-view] .watch-gallery-nav .folio-open{
+ position:static;flex:0 0 auto;color:var(--color-catalog-muted);border:0;background:none;
+ font:500 .8125rem/1.45 'DM Sans',Arial,sans-serif;min-width:44px;padding:4px 8px;justify-content:center
+}
+.catalog-grid[data-view] .folio-open[aria-expanded=true],.catalog-grid[data-view] .folio-open:hover{
+ color:var(--color-accent-text);text-decoration:underline;text-underline-offset:4px
+}
+.catalog-grid[data-view] .folio-open[aria-expanded=true] svg{stroke-width:2}
+.catalog-grid[data-view] .folio-card :is(.editorial-badge,.folio-open,[data-save]):focus-visible{
+ outline:2px solid var(--color-catalog-ink);outline-offset:-3px;box-shadow:none
+}
+.catalog-grid[data-view] .folio-story{scroll-margin-block:24px}
+.catalog-grid[data-view] .folio-story-scroll{font-size:1rem}
+.catalog-grid[data-view] .folio-story p{font-size:1rem;line-height:1.7}
+.catalog-grid[data-view] .folio-story h3{font-size:clamp(1.6rem,4cqi,2rem)}
+.catalog-grid[data-view] .folio-story .eyebrow{font-size:.75rem}
+.catalog-grid[data-view] .folio-story :is(a,.folio-story-link){font-size:.875rem}
+@container watch (width < 24rem){
+ .folio-card .watch-gallery-nav .folio-open:not(:only-child) span{display:none}
+ .folio-card .watch-gallery-nav .watch-counter{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@container watch (width < 16rem){
+ .catalog-grid[data-view] .folio-card .product-brand{grid-column:1/-1}
+ .catalog-grid[data-view] .folio-card .folio-photo-header{grid-area:2/1/3/-1;justify-content:start}
+}
+/* Compact list shares the gallery, selectors and story. No cloned mobile cards. */
+.catalog-page .catalog-grid[data-view=list]{grid-template-columns:minmax(0,1fr);max-width:1080px}
+.catalog-grid[data-view=list]>.folio-card.watch-card{
+ display:grid;grid-template-columns:clamp(96px,32%,208px) minmax(0,1fr);align-items:center
+}
+.catalog-grid[data-view=list] .folio-card :is(.folio-visual,.folio-photo,.card-gallery-slot,.watch-gallery){display:contents}
+.catalog-grid[data-view=list] .folio-card .watch-image-area{grid-area:1/1;align-self:center}
+.catalog-grid[data-view=list] .folio-card .folio-info{grid-area:1/2;border:0}
+.catalog-grid[data-view=list] .folio-card .folio-info-inner{padding:10px clamp(10px,3cqi,24px)}
+.catalog-grid[data-view=list] .folio-card .product-identity h3{font-size:clamp(1.3rem,calc(1rem + 1.4cqi),1.9rem)}
+.catalog-grid[data-view=list] .folio-card .watch-gallery-nav{grid-area:2/1/3/-1;border-top:1px solid var(--color-catalog-line)}
+.catalog-grid[data-view=list] .folio-card .watch-dots{max-width:340px}
+.catalog-grid[data-view=list] .folio-card .folio-story{grid-area:3/1/4/-1}
+@container watch (width < 30rem){
+ .catalog-grid[data-view=list] .folio-card .product-brand{grid-column:1/-1}
+ .catalog-grid[data-view=list] .folio-card .folio-photo-header{grid-area:4/1/5/-1;justify-content:start}
+ .catalog-grid[data-view=list] .folio-card .product-identity h3{grid-row:2}
+ .catalog-grid[data-view=list] .folio-card .product-reference{grid-row:3}
+}
+@container boutique (width < 16rem){
+ .catalog-grid[data-view=list]>.folio-card.watch-card{grid-template-columns:minmax(0,1fr)}
+ .catalog-grid[data-view=list] .folio-card .folio-info{grid-area:2/1}
+ .catalog-grid[data-view=list] .folio-card .watch-gallery-nav{grid-row:3}
+ .catalog-grid[data-view=list] .folio-card .folio-story{grid-row:4}
+}
+.folio-card .photo-link{position:absolute;inset:0;display:block;touch-action:manipulation}
+.folio-card .watch-slide .photo-link:focus-visible{
+ outline:2px solid var(--color-page);outline-offset:-5px;box-shadow:inset 0 0 0 6px var(--color-catalog-ink)
+}
+@media(forced-colors:active){
+ .catalog-views button[aria-pressed=true],.catalog-grid[data-view] button[data-save][aria-pressed=true]{outline:2px solid Highlight;outline-offset:-5px}
+ .catalog-page .catalog-grid[data-view] .watch-card.folio-card .watch-dots button span{border-top:1px solid ButtonText}
+ .catalog-page .catalog-grid[data-view] .watch-card.folio-card .watch-dots button[aria-pressed=true] span{border-top:3px solid Highlight}
+}
+/* Share the baselines of neighbouring cards without imposing a global text height. */
+@supports (grid-template-rows:subgrid){
+ .catalog-grid[data-view=gallery]>.watch-card.folio-card{
+  display:grid;grid-row:span 4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0
+ }
+ .catalog-grid[data-view=gallery] .folio-card .folio-info,
+ .catalog-grid[data-view=gallery] .folio-card .folio-info-inner,
+ .catalog-grid[data-view=gallery] .folio-card .product-identity{
+  display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;min-width:0
+ }
+ .catalog-grid[data-view=gallery] .folio-card .product-identity h3{grid-row:2}
+ .catalog-grid[data-view=gallery] .folio-card .product-reference{grid-row:3}
+ @container watch (width < 16rem){
+  .catalog-grid[data-view=gallery] .folio-card .product-identity{
+   display:flex;flex-direction:column;align-items:start
+  }
+  .catalog-grid[data-view=gallery] .folio-card .folio-photo-header{order:1}
+ }
+}

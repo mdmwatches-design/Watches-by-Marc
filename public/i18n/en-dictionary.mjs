@@ -1,4 +1,14 @@
 export const EN = {
+ "Katalogansicht": "Catalogue view",
+ "Galerieansicht": "Gallery view",
+ "Listenansicht": "List view",
+ "Merkliste": "Saved",
+ "Uhr merken": "Save watch",
+ "Deine Merkliste ist leer.": "You have no saved watches yet.",
+ "Bildergalerie": "Photo gallery",
+ "vergrößern": "enlarge",
+ "Produktseite öffnen": "View watch",
+
  "Bild vergrößert. Bewegen oder ziehen zum Erkunden. Escape verkleinert.": "Image enlarged. Move or drag to explore. Escape zooms out.",
  "Vollständiges Bild. Klicken zum Vergrößern.": "Full image. Click to zoom in.",
  "Häufige Fragen.": "Frequently asked questions.",
@@ -9,7 +19,6 @@ export const EN = {
  "Im Journal „If you would ask me“ findest du redaktionelle Beiträge und persönliche Perspektiven in den Rubriken Design studies, Lets challenge und Referencepoints.": "The journal ‘If you would ask me’ features editorial stories and personal perspectives in the Design studies, Lets challenge and Referencepoints sections.",
   "Alle Bilder ansehen": "View all photos",
   "Produktbilder": "Product photos",
-  "Bild derzeit nicht verfügbar": "Image currently unavailable",
   "Anfrage zu dieser Uhr": "Enquire about this watch",
   "Unverbindliche Anfrage · Kein Online-Kauf": "Non-binding enquiry · No online purchase",
   "Ausgewählte Uhr": "Selected watch",

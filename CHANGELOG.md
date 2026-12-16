@@ -1,5 +1,11 @@
 # Entwicklung von Watches by Marc
 
+## 16. Dezember 2026 · Galerieentwurf zur Abnahme
+
+Separater Branch auf Basis von Version 109. Die vorhandenen Karten unterstützen Galerie und Liste, eine lokale Merkliste, direkte Bildlinks und eine eigene Leiste für Bildwahl und Geschichten. Die mobile Detailansicht öffnet Fotos über eine vollflächige Taste. Filter, CMS-Bildpositionen und Produktinformationen bleiben erhalten.
+
+128 Unit-Tests, Typprüfung, Build und 140 CMS-Prüfungen erfolgreich. Zusätzlich 17 Routen je Sprache und 15 Medien geprüft. Die visuelle Browser- und Geräteabnahme steht aus. Keine Veröffentlichung. [Gestaltung, Dateiliste, Prüfprotokoll und offene Punkte](docs/GALERIE-ENTWURF.md).
+
 ## 14. Dezember 2026 · Version 109
 
 Die Startseite verwendet die manuelle Hero-Steuerung mit drei feinen Linien. Der aktive Balken schaltet weiter. Wischgesten bleiben erhalten, Pfeiltasten sind bei fokussierter Bildauswahl nutzbar. Die automatische Wiedergabe sowie Start- und Pausentaste entfallen. Die Motive, Verlinkungen und CMS-Inhalte bleiben unverändert.
