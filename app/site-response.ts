@@ -1,3 +1,4 @@
+import {withSuperoceanStory} from '../lib/cms/collection';
 import {renderCinematicHero} from '../public/cinematic-hero.mjs';
 import {createTranslator,localizeContent,languageFor,languageURL} from '../public/i18n/core.mjs';
 import {translateHTML} from '../public/i18n/html.mjs';
@@ -12,7 +13,8 @@ import {readState,isAdmin} from '../lib/cms/server';
 import {publishedContent,type Content} from '../lib/cms/model';
 export async function renderSite(req:Request,page:'home'|'boutique'|'product'|'journal'|'article'|'cabinet'|'about'|'inquiries'='home',key?:string){
  const language=languageFor(req.url,req.headers.get('cookie')||'');
- const preview=new URL(req.url).searchParams.get('preview')==='1';if(preview&&!await isAdmin())return new Response('Bitte zuerst unter /admin anmelden.',{status:403});const state=await readState(),originalContent=preview?((page==='article'||page==='cabinet')?state.draft:publishedContent(state.draft)):state.live;
+ const preview=new URL(req.url).searchParams.get('preview')==='1';if(preview&&!await isAdmin())return new Response('Bitte zuerst unter /admin anmelden.',{status:403});const state=await readState(),pageContent=preview?((page==='article'||page==='cabinet')?state.draft:publishedContent(state.draft)):state.live;
+ const originalContent=['home','boutique','product'].includes(page)?withSuperoceanStory(pageContent):pageContent;
  const translate=createTranslator(originalContent.settings.translationOverrides||[]),content:Content=language==='en'?localizeContent(originalContent,translate):originalContent;
  const product=page==='product'?content.watches.find(e=>e.id===key||e.slug===key):undefined;if(page==='product'&&!product)return new Response(language==='en'?'This watch is not available.':'Diese Uhr ist nicht verfügbar.',{status:404});
  const cabinet=page==='cabinet'?content.objects.find(e=>e.cabinet&&(e.id===key||e.slug===key)):undefined;if(page==='cabinet'&&!cabinet)return new Response(language==='en'?'This portrait is not available.':'Dieses Porträt ist nicht verfügbar.',{status:404});

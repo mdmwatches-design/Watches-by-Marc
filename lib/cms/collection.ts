@@ -241,3 +241,17 @@ export function withCollection(content:Content):Content {
   return {...w,...original.values};
  })};
 }
+
+// Display-only copy for the photographed watch. Never persist it in the CMS.
+export function withSuperoceanStory(content:Content):Content {
+ return {...content,watches:content.watches.map(w=>{
+  if(w.id!=='74fddf02-c078-4878-937c-d73ee9f20bc3' || w.reference?.trim()!=='A1739102/BA78'
+   || w.brand?.trim()!=='Breitling' || w.model?.trim()!=='Superocean 44'
+   || w.text?.trim() || w.editorialTeaser?.trim() || (w.articleVerified && w.articleUrl?.trim())) return w;
+  return {...w,
+   editorialTitle:w.editorialTitle?.trim() || w.title?.trim() || 'Eine Minute in Gelb',
+   text:'Auf den ersten Blick bestimmen die kräftigen Ziffern auf der Lünette das Gesicht dieser Superocean 44. Wer einen Moment länger hinsieht, folgt bald einer feinen gelben Linie.'+
+    '\n\nDer Sekundenzeiger zieht seine Runde über das schwarze Zifferblatt. Er streift die dunkle Sechs, zieht an der Neun vorbei und erreicht schließlich das helle Dreieck bei zwölf Uhr. Eine Minute lang lässt sich so beobachten, wie wenig Farbe es braucht, um den Blick zu lenken.'
+  };
+ })};
+}

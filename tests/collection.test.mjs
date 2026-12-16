@@ -52,3 +52,25 @@ test('photo links work for both the four-photo and five-photo galleries',()=>{
  assert.equal(selectedPhoto('?preview=1&photo=5',5),4);
  for(const q of ['','?photo=-1','?photo=3.5','?photo=5','?photo=no'])assert.equal(selectedPhoto(q,4),0);
 });
+
+import {withSuperoceanStory} from '../lib/cms/collection.ts';
+import {folioStory} from '../public/folio-layout.mjs';
+import {createTranslator,localizeContent} from '../public/i18n/core.mjs';
+const ocean=Object.freeze({id:'74fddf02-c078-4878-937c-d73ee9f20bc3',brand:'Breitling',model:'Superocean 44',reference:'A1739102/BA78',text:'',title:'',images:[]});
+test('Superocean card and detail share the same translated story without changing CMS content',()=>{
+ const de=withSuperoceanStory({settings:{},watches:[ocean]});
+ const en=localizeContent(de,createTranslator());
+ for(const [data,title,word] of [[de,'Eine Minute in Gelb','Sekundenzeiger'],[en,'A minute in yellow','seconds hand']]){
+  const w=data.watches[0],story=folioStory(w),html=detailMarkup(w);
+  assert(story.available && story.text.includes(word));
+  assert(html.includes('id="geschichte"')&&html.includes(title));
+  for(const p of story.text.split('\n\n'))assert(html.includes(p));
+ }
+ assert.equal(ocean.text,'');
+});
+test('Superocean copy respects editorial overrides and does not apply to other stock',()=>{
+ for(const patch of [{text:'Meine Geschichte'},{editorialTeaser:'Einleitung'},{articleVerified:true,articleUrl:'https://example.org/story'},{id:'other'},{reference:'other'},{model:'other'},{brand:'other'}]){
+  const entry={...ocean,...patch};
+  assert.equal(withSuperoceanStory({watches:[entry]}).watches[0],entry);
+ }
+});

@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 16. Dezember 2026 · Version 117 · Geschichte zur Superocean 44
+
+Die Breitling-Karte hatte keinen Text für das ausklappbare Feld. Die Website ergänzt für dieses Exemplar „Eine Minute in Gelb“ auf Deutsch und Englisch und zeigt den Text auch auf der Detailseite. Eigene CMS-Inhalte haben Vorrang. Die gespeicherten CMS-Daten und Fotos bleiben unverändert.
+
+138 Unit-Tests, Typprüfung, Build und 140 CMS-Integrationsprüfungen bestanden. Galerie, Liste und Bildwechsel auf Deutsch und Englisch im Funktionstest geprüft. Im Browser am Desktop geöffnet und geschlossen, bei 390 px Breite das Buchsymbol und den Link zur Geschichte auf der Detailseite geprüft. Kein Test auf einem physischen Smartphone.
+
+Sites-Commit `9b32ac11240da9050efa2ad55f822b4ace1b48ac`.
+
 ## 16. Dezember 2026 · Version 116 · Premium-Galerie
 
 Der Abgleich übernimmt die Änderungen der Website seit Version 109 in einem gemeinsamen Stand. Versionen 110 bis 115 ergänzen die vier Modellporträts mit 20 statischen Bildern, Detailansichten, Anfrageverhalten und die mobile Bedienung. Version 116 vereinheitlicht die Bildflächen und Kartenhöhen, trennt Fotowahl und Produktinformation und übernimmt das ausgewählte Foto beim Wechsel zur Detailseite. Die Merkliste bleibt lokal im Browser.

@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 116
+# Watches by Marc · Gestaltung der Version 117
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -57,6 +57,8 @@ Die vollständigen Rollen einschließlich Fokus, Hover, Auswahl, deaktivierter E
 Jede Karte reserviert die quadratische Fotofläche im normalen Dokumentfluss. Bildwahl, Zähler und gegebenenfalls die Geschichte stehen darunter. Marke, Kennzeichnung, Merkliste, Modell, Durchmesser und Referenz bleiben im eigenen Inhaltsbereich. Nur echte Angebote erhalten die entsprechende Preisinformation. Die vier Modellporträts sind als solche zu kennzeichnen. Karten wachsen mit ihrem Inhalt und gleichen ihre Höhe innerhalb derselben Reihe an. Keine feste Gesamthöhe und keine verschachtelten Subgrids für die Kartenzeilen einsetzen.
 
 Beim Öffnen der Detailseite das gewählte Bild beibehalten. Ein einzelnes Antippen des Detailfotos öffnet die Großansicht. Die Prüfung umfasst auch 1424 px Fensterbreite, englische Modellnamen und die Rückkehr aus der Großansicht.
+
+Die Breitling Superocean 44 verwendet dieselbe Geschichtenfunktion wie die übrigen Karten. Auf schmalen Bildschirmen öffnet das Buchsymbol unter dem Foto den Text. Der ergänzte Text „Eine Minute in Gelb“ erscheint nur, solange bei diesem Eintrag weder ein eigener Text noch ein Teaser oder ein bestätigter Artikellink vorliegt.
 
 ### Kartenraster nach verfügbarer Breite
 
