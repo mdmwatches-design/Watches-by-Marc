@@ -27,7 +27,7 @@ export function heroSlides(settings,watches=[]){
  if(!slides.length)slides.push({image:null,title:copy.heroPhotoTitle,text:copy.heroPhotoLabel,link:'/#uhren'});
  return Array.from({length:Math.max(slides.length,(settings.heroImages||[]).length)},(_,i)=>{
   const slide=slides[i]||{image:null,title:copy.heroPhotoTitle,text:copy.heroPhotoLabel,link:'/#uhren'};
-  return {...slide,slot:i,image:settings.heroImages?.[i]||slide.image,title:copy[`heroSlide${i+1}Title`]?.trim()||slide.title,text:copy[`heroSlide${i+1}Text`]?.trim()||slide.text,action:copy[`heroSlide${i+1}Action`]?.trim()||copy.heroAction};
+  return {...slide,slot:i,link:settings.heroImages?.[i]&&copy[`heroSlide${i+1}Title`]?.trim()&&copy[`heroSlide${i+1}Title`].trim()!==slide.title?'/#uhren':slide.link,image:settings.heroImages?.[i]||slide.image,title:copy[`heroSlide${i+1}Title`]?.trim()||slide.title,text:copy[`heroSlide${i+1}Text`]?.trim()||slide.text,action:copy[`heroSlide${i+1}Action`]?.trim()||copy.heroAction};
  }).filter(slide=>slide.image||slide.slot===0);
 }
 /** @param {any} settings @param {{preview?:boolean,watches?:any[],language?:string}} options */

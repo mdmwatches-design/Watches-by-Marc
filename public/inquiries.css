@@ -15,3 +15,6 @@
 .inquiry-draft-clear {display:inline-flex;align-items:center;min-height:44px;padding:10px 0;margin:0 24px 12px 0;background:none;border:0;font:inherit;font-size:12px;color:var(--color-muted);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .inquiry-message>span {flex-wrap:wrap}
 @media(max-width:600px){.inquiry-field input,.inquiry-field select,.inquiry-field textarea{font-size:16px}.inquiry-choice label{min-height:64px}.inquiry-product-context{padding:18px}}
+
+.inquiry-form #inquiry-status.inquiry-unavailable{font-size:1rem;margin:0 0 16px;padding:12px 16px;background:var(--color-stone);border-inline-start:3px solid var(--color-accent-text)}
+.inquiry-form .inquiry-field :is(input,textarea,select){font-size:max(16px,1rem)}

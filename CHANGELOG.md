@@ -1,5 +1,23 @@
 # Entwicklung von Watches by Marc
 
+## 16. Dezember 2026 · Version 116 · Premium-Galerie
+
+Der Abgleich übernimmt die Änderungen der Website seit Version 109 in einem gemeinsamen Stand. Versionen 110 bis 115 ergänzen die vier Modellporträts mit 20 statischen Bildern, Detailansichten, Anfrageverhalten und die mobile Bedienung. Version 116 vereinheitlicht die Bildflächen und Kartenhöhen, trennt Fotowahl und Produktinformation und übernimmt das ausgewählte Foto beim Wechsel zur Detailseite. Die Merkliste bleibt lokal im Browser.
+
+Die aktive Website verwendet fünf Karten mit insgesamt 24 Bildern. Der bestehende CMS-Export aus Version 104 und seine Prüfsummen bleiben erhalten. Die vier Breitling-Bilder stammen aus dem CMS. Der Abgleich enthält keine neue Sicherung der produktiven Datenbank.
+
+Prüfungen bestanden mit 136 Unit-Tests, Typprüfung, Build und 140 CMS-Integrationsprüfungen. Nach der Aktivierung wurden im Browser zehn Seiten in je 25 Fenstergrößen ohne Layoutauffälligkeit gemessen. Beim ersten Aufruf trat ein Modul-Ladefehler auf, der nach dem Neuladen nicht mehr auftrat. Die Messungen umfassen keine physischen Geräte.
+
+| Website-Version | Sites-Commit |
+| --- | --- |
+| 110 | `a2eead75287777e34f6d5e635e9d25afb6aa3d27` |
+| 111 | `6d97809d91c4b3a8d2428ec0648015d15410663d` |
+| 112 | `66c667266eb893a02095770e6e0cc0ec3d70b6de` |
+| 113 | `581a60fa92343284e230e3dfc2e77ad74f9014f6` |
+| 114 | `73e558ab2291d4dc32ef22a7f13134271f585c5f` |
+| 115 | `2af040ce6667e1f44aea8740bc8b88ad5347294f` |
+| 116 | `b245a4e2c59fac4bf50c52e3e14d9239b3998fd2` |
+
 ## 14. Dezember 2026 · Version 109
 
 Die Startseite verwendet die manuelle Hero-Steuerung mit drei feinen Linien. Der aktive Balken schaltet weiter. Wischgesten bleiben erhalten, Pfeiltasten sind bei fokussierter Bildauswahl nutzbar. Die automatische Wiedergabe sowie Start- und Pausentaste entfallen. Die Motive, Verlinkungen und CMS-Inhalte bleiben unverändert.

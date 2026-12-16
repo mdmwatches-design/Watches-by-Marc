@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 109
+# Watches by Marc · Gestaltung der Version 116
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -52,20 +52,26 @@ Die vollständigen Rollen einschließlich Fokus, Hover, Auswahl, deaktivierter E
 - **Journal und About** verwenden die Überlagerungen aus ivory-noir.css. Im Journal wechselt das Raster bei 900 px zu einer Spalte. Das große About-Intro und die FAQ-Aufklappfelder behalten ihre Abstände. Einzelartikel haben eigene Metadaten und Links. Das Journal-Mosaik bleibt als Modul erhalten. Die Startseitenantwort von Version 104 entfernt die frühere Journal-Sektion.
 - **Anfragen und Verwaltung** verwenden die bestehenden Formulare, Statusmeldungen, Fotoauswahl und Validierung. Die Adminansicht besitzt ein eigenes Stylesheet in `app/admin/admin.css`. Vorschau, Veröffentlichung und Entwurf bleiben getrennt.
 
+### Premium-Galerie
+
+Jede Karte reserviert die quadratische Fotofläche im normalen Dokumentfluss. Bildwahl, Zähler und gegebenenfalls die Geschichte stehen darunter. Marke, Kennzeichnung, Merkliste, Modell, Durchmesser und Referenz bleiben im eigenen Inhaltsbereich. Nur echte Angebote erhalten die entsprechende Preisinformation. Die vier Modellporträts sind als solche zu kennzeichnen. Karten wachsen mit ihrem Inhalt und gleichen ihre Höhe innerhalb derselben Reihe an. Keine feste Gesamthöhe und keine verschachtelten Subgrids für die Kartenzeilen einsetzen.
+
+Beim Öffnen der Detailseite das gewählte Bild beibehalten. Ein einzelnes Antippen des Detailfotos öffnet die Großansicht. Die Prüfung umfasst auch 1424 px Fensterbreite, englische Modellnamen und die Rückkehr aus der Großansicht.
+
 ### Kartenraster nach verfügbarer Breite
 
 | Container | Spalten | Abstand |
 | --- | ---: | ---: |
-| unter 620 px | 1 | 12 px |
-| 620 bis 899 px | 2 | 24 px |
-| 900 bis 1319 px | 3 | 24 px |
-| ab 1320 px | 4 | 28 px |
+| unter 600 px | 1 | 20 px |
+| 600 bis unter 936 px | 2 | 20 px |
+| 936 bis unter 1560 px | 3 | 24 px |
+| ab 1560 px | 4 | 28 px |
 
-`public/folio-layout.mjs` setzt die Maße dynamisch. Die Seitenansicht erfordert mindestens 620 px Containerbreite und 240 px Basisbreite. Einspaltige Neuheiten verwenden 88 % der verfügbaren Breite.
+`public/folio-layout.mjs` setzt die Maße dynamisch. Die Angaben gelten für die Boutique bei 16 px Grundschrift. Größere Grundschrift reduziert die Zahl der Spalten. Die Liste bleibt einspaltig. Die Geschichte kann ab zwei Spalten und mindestens 240 px Basisbreite neben dem Foto stehen. Die Neuheitenleiste verwendet eigene Schwellen von 620, 900 und 1320 px. Einspaltige Neuheiten verwenden 88 % der verfügbaren Breite.
 
 ### Bilder
 
-`public/photo-presentation.mjs` definiert die Vorschauformate. Hero 16 zu 9, mobil 390 zu 450. Karten 1 zu 1, Details und Kabinett 4 zu 3. Journal groß 3,6 zu 1, klein 1,75 zu 1, mobil 350 zu 440. Diese Werte beschreiben die Bildausschnitt-Vorschau. Die sichtbaren Flächen können durch responsive Mindesthöhen abweichen. Produktkarte und Detail füllen mit `cover`. Position je Kontext aus `framing`, sonst aus der gespeicherten Ausrichtung oder der Mitte. Originaldateien bleiben unverändert. Varianten nur unter den vorgesehenen IDs und mit korrekten Breiten nutzen.
+`public/photo-presentation.mjs` definiert die Vorschauformate. Hero 16 zu 9, mobil 390 zu 450. Karten 1 zu 1, Details und Kabinett 4 zu 3. Journal groß 3,6 zu 1, klein 1,75 zu 1, mobil 350 zu 440. Diese Werte beschreiben die Bildausschnitt-Vorschau. Die sichtbaren Flächen können durch responsive Mindesthöhen abweichen. Die Karte verwendet `cover`. Die mobilen Detailbilder der Modellporträts verwenden `contain` auf Schwarz. Position je Kontext aus `framing`, sonst aus der gespeicherten Ausrichtung oder der Mitte. Originaldateien bleiben unverändert. Varianten nur unter den vorgesehenen IDs und mit korrekten Breiten nutzen.
 
 ## Kaskade der öffentlichen Seiten
 
@@ -75,7 +81,7 @@ Zuerst `heritage-tokens.css` und der Inline-Stil aus `app/site-template.ts`. Es 
 2. journal.css, article.css, heritage.css, cabinet.css, inquiries.css, i18n/language.css
 3. catalog-responsive.css, watch-detail.css, midnight-theme.css, editorial-frame.css, editorial-folio.css
 4. responsive-shell.css, journal-mosaic.css, auf der Startseite zusätzlich cinematic-hero.css
-5. ivory-noir.css, about-tapisserie.css
+5. ivory-noir.css, about-tapisserie.css, collection.css
 
 Ältere Deklarationen wie ein früheres Kartenformat werden später überschrieben. Vor Eingriffen die berechneten Stile der konkreten Komponente prüfen. Der [Regelindex](docs/CSS-INDEX.md) dokumentiert den Export V104. Für die neueren Katalogfarben gelten die aktuellen CSS-Dateien.
 

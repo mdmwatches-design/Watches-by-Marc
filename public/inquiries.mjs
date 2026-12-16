@@ -26,6 +26,12 @@ export async function mountInquiries(preview=false){
  if(!draft)draftStatus.textContent=storage?'Eingaben bleiben für 30 Minuten in diesem Browser-Tab erhalten. Fotos werden nicht gespeichert.':'';
  if(!preview){try{const response=await fetch('/api/inquiries');const data=await response.json();ready=response.ok&&data.ready;status.textContent=ready?'Deine Anfrage wird direkt an Watches by Marc gesendet.':'Der Anfrageversand wird gerade eingerichtet. Bitte versuche es später erneut.';button.disabled=!ready}catch{status.textContent='Die Verbindung konnte nicht hergestellt werden. Bitte lade die Seite erneut.'}}
  const encode=file=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error('Ein Foto konnte nicht gelesen werden. Bitte wähle es erneut aus.'));reader.readAsDataURL(file)});
+ if(!ready){
+  // Let visitors see the delivery state before they enter contact details.
+  form.prepend(status);
+  status.classList.add('inquiry-unavailable');
+  button.setAttribute('aria-describedby',status.id);
+ }
  form.addEventListener('submit',async event=>{event.preventDefault();if(!ready||busy||preview||!form.reportValidity())return;const values=Object.fromEntries(new FormData(form));let invalidField=null;values.consent=form.elements.consent.checked;const selected=values.type==='sell'?photos.map(p=>p.file):[];const selectionError=photoSelectionError(selected);if(selectionError){photoStatus.textContent=selectionError;return}
  saveDraft();busy=true;button.disabled=true;button.textContent='Wird gesendet …';status.textContent=selected.length?'Deine Anfrage und Fotos werden übermittelt …':'Deine Anfrage wird übermittelt.';form.setAttribute('aria-busy','true');const controls=[...form.querySelectorAll('input,select,textarea,button')],disabled=controls.map(el=>el.disabled);controls.forEach(el=>{el.disabled=true});
  try{values.photos=[];for(const file of selected)values.photos.push({name:file.name,type:file.type,content:await encode(file)});const signature=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(values)));const fingerprint=Array.from(new Uint8Array(signature),n=>n.toString(16).padStart(2,'0')).join('');if(fingerprint!==lastBody){requestId=crypto.randomUUID();lastBody=fingerprint}saveDraft();

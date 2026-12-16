@@ -1,6 +1,6 @@
 # Watches by Marc
 
-**Version 109 · veröffentlicht am 14. Dezember 2026 · Manuelle Bildauswahl im Hero**
+**Version 116 · privat aktiviert am 16. Dezember 2026 · Premium-Galerie**
 
 Die Gestaltungsänderung ist in [DESIGN.md](DESIGN.md) dokumentiert. Die CMS-Sicherung und die historischen Prüfsummen gehören weiterhin zum [ursprünglichen Export V104](https://github.com/mdmwatches-design/Watches-by-Marc/tree/fba190f50f59eece32789bab586d99c7e98fb2a8).
 
@@ -37,8 +37,8 @@ Für die Entwicklung den laufenden Server zuerst stoppen und `pnpm dev` verwende
 | resources/ | Zusätzliche Kopien externer Fotos, Fonts, Lizenztexte und Quellenverzeichnis |
 | migration/ | Getrennte lokale Import- und Prüfhilfen. Keine automatische Veröffentlichung |
 | docs/original/ | Unveränderte frühere README und Git-Ignore-Regeln sowie SHA-256 aller 273 Quelldateien |
-| docs/versionen.tsv | Zuordnung der 104 gespeicherten Versionen zu Commits und geänderten Dateien |
-| design-reviews/, weitere ältere Markdown-Dateien | Historische Entwürfe und Prüfberichte. Maßgeblich sind Version 109 und DESIGN.md |
+| docs/versionen.tsv | Zuordnung der ersten 104 gespeicherten Versionen zu Commits und geänderten Dateien |
+| design-reviews/, weitere ältere Markdown-Dateien | Historische Entwürfe und Prüfberichte. Maßgeblich sind Version 116 und DESIGN.md |
 
 Die Laufzeit verwendet React 19.2.6, Vinext 1.0.0-beta.5, Next 16.3.4 als Abhängigkeit, Vite 8.0.13, TypeScript, Drizzle und Wrangler 4.92.0. Alle aufgelösten Paketversionen stehen in pnpm-lock.yaml. Die npm-Bezeichnung des ursprünglichen Starters bleibt erhalten.
 
@@ -53,7 +53,9 @@ Die Laufzeit verwendet React 19.2.6, Vinext 1.0.0-beta.5, Next 16.3.4 als Abhän
 
 ## Entwicklung
 
-Im privaten Repository einen Arbeitsbranch von `main` erstellen. Die Originalfotos können Kamerametadaten enthalten. Das Repository privat halten. Der Snapshot ist eine Momentaufnahme. Künftige CMS-Änderungen in DB und BUCKET separat und gemeinsam sichern.
+Zuerst die Website bearbeiten und prüfen. Nach jeder freigegebenen Aktivierung den aktiven Stand im bestehenden privaten Repository auf `main` sichern und den übertragenen Stand prüfen. Der Ablauf steht in [AGENTS.md](AGENTS.md), Abschnitt 11. Der Abgleich erfolgt beim jeweiligen Auftrag. Eine automatische Synchronisierung ist nicht eingerichtet.
+
+Die vier Modellporträts verwenden je fünf Fotos unter `public/collection/`. Die Zuordnung in `lib/cms/collection.ts` greift nur bei den passenden ursprünglichen Demo-Einträgen. Die Breitling verwendet weiterhin die CMS-Fotos. Vor einer öffentlichen Nutzung der Fremdfotos die Nutzungsrechte klären. Der historische CMS-Export bleibt auf Version 104. Die Originalfotos können Kamerametadaten enthalten. Das Repository privat halten. Der Snapshot ist eine Momentaufnahme. Künftige CMS-Änderungen in DB und BUCKET separat und gemeinsam sichern.
 
 ## Tests und Hosting
 
@@ -64,4 +66,4 @@ pnpm build
 node tests/cms.integration.mjs
 ```
 
-Der zusätzliche Befehl `node migration/verify.mjs` ist für die unveränderte Exportversion 104 vorgesehen. Er prüft auch den damaligen Quellcode und meldet in Version 109 erwartungsgemäß Änderungen am Quellcode und der Startseite. Die historischen Prüfsummen bleiben erhalten. Für eine geplante Migration [Betriebsanleitung](docs/BETRIEB.md), [Exportprotokoll](docs/EXPORT.md), [Design](DESIGN.md), [Regeln für KI](AGENTS.md) und [Historie](CHANGELOG.md) beachten.
+Der zusätzliche Befehl `node migration/verify.mjs` ist für die unveränderte Exportversion 104 vorgesehen. Er prüft auch den damaligen Quellcode und meldet in Version 116 erwartungsgemäß Änderungen am Quellcode und der Startseite. Die historischen Prüfsummen bleiben erhalten. Für eine geplante Migration [Betriebsanleitung](docs/BETRIEB.md), [Exportprotokoll](docs/EXPORT.md), [Design](DESIGN.md), [Regeln für KI](AGENTS.md) und [Historie](CHANGELOG.md) beachten.
