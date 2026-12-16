@@ -1,5 +1,11 @@
 # Entwicklung von Watches by Marc
 
+## 16. Dezember 2026 · Galerieentwurf, Korrektur 1
+
+In der ersten Vorschau zeigte das Desktop-Raster nur schmale Bildstreifen. Die Karten bestimmen ihre Höhe nun unabhängig von den verschachtelten Zeilen der Nachbarkarten. Das äußere Raster gleicht die Gesamthöhe pro Reihe an. Die getrennte HTML-Vorschau prüft zusätzlich, ob die Bild- und Textbereiche innerhalb der jeweiligen Karte liegen.
+
+129 Unit-Tests einschließlich einer zusätzlichen CSS-Prüfung, Typprüfung, Build, 140 CMS-Prüfungen und 17 Routen je Sprache erfolgreich. Die Browserabnahme der Korrektur steht aus.
+
 ## 16. Dezember 2026 · Galerieentwurf zur Abnahme
 
 Separater Branch auf Basis von Version 109. Die vorhandenen Karten unterstützen Galerie und Liste, eine lokale Merkliste, direkte Bildlinks und eine eigene Leiste für Bildwahl und Geschichten. Die mobile Detailansicht öffnet Fotos über eine vollflächige Taste. Filter, CMS-Bildpositionen und Produktinformationen bleiben erhalten.

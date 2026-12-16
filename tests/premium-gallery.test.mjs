@@ -69,3 +69,15 @@ test('single taps tolerate small drift, native pan and swipes block activation',
  assert.equal(movedDuringPress(start,{clientX:100,clientY:80},320),true);
  assert.equal(movedDuringPress(start,{clientX:100,clientY:100},326),true);
 });
+
+test('gallery rows use the full card height and reserve square photos before decoding',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const css=readFileSync(new URL('../public/editorial-folio.css',import.meta.url),'utf8');
+ // Nested row spans formerly reported only gap and padding height to the outer grid.
+ assert.doesNotMatch(css,/grid-template-rows\s*:\s*subgrid|grid-row\s*:\s*span\s+[34]/);
+ assert.match(css,/\.catalog-grid\[data-view\]>.watch-card.folio-card\s*\{[^}]*display:block/);
+ assert.match(css,/\[data-view=gallery\] \.folio-visual\s*\{[^}]*display:block;height:auto/);
+ assert.match(css,/\[data-view=gallery\] \.folio-card \.watch-image-area\s*\{[^}]*aspect-ratio:var\(--card-media-ratio\)/);
+ assert.match(css,/\[data-view=gallery\]\[data-folio-layout=side\]>.folio-card.is-open \.folio-visual\s*\{[^}]*display:grid/);
+ assert.match(css,/\[data-view=list\]>.folio-card.watch-card\s*\{[^}]*display:grid/);
+});

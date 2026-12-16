@@ -26,7 +26,7 @@ Der Entwurf räumt der Aufnahme die gesamte quadratische Fläche ein. Die Katego
 | 1440 | 3 | 424 px | Das frühere Vierspaltenraster bot rund 308 px. |
 | 1920 und breiter | 4 | 397 px | Eine vierte Karte erhöht die Vergleichbarkeit. Die Galerie bleibt auf 1680 px begrenzt. |
 
-Die Werte sind Rechenbeispiele bei 16 px Grundschrift ohne Scrollbalken. Abgezogen wurden der Seitenrand, die Zwischenräume und 2 px Kartenrand. Die Galerie wechselt bei 600, 936 und 1560 px nutzbarer Breite. Die Abstände betragen 20, 20, 24 und 28 px. Bei vergrößerter Grundschrift steigen die Schwellen proportional. Die Liste ist bis zu 1080 px breit. Sehr schmale Textspalten führen auch dort zu einer gestapelten Darstellung. In der Galerie gleichen CSS-Subgrids die Textzeilen je Reihe an. Ohne Subgrid bleibt eine flexible Karte mit natürlichem Umbruch.
+Die Werte sind Rechenbeispiele bei 16 px Grundschrift ohne Scrollbalken. Abgezogen wurden der Seitenrand, die Zwischenräume und 2 px Kartenrand. Die Galerie wechselt bei 600, 936 und 1560 px nutzbarer Breite. Die Abstände betragen 20, 20, 24 und 28 px. Bei vergrößerter Grundschrift steigen die Schwellen proportional. Die Liste ist bis zu 1080 px breit. Sehr schmale Textspalten führen auch dort zu einer gestapelten Darstellung. Das äußere Raster gleicht die Kartenhöhe je Reihe an. Innerhalb der Karte liegen Foto, Bildwahl und Text untereinander. Der quadratische Bildbereich reserviert seine Höhe schon vor dem Laden des Fotos. Mehrzeilige Namen erhalten den nötigen Platz. Bei unterschiedlicher Textlänge können Referenzzeilen unterschiedlich hoch stehen.
 
 ## Bedienung und betroffene Dateien
 
@@ -47,12 +47,12 @@ Es sind keine neuen Pakete, Zugangsdaten, Datenmigrationen oder Änderungen an d
 
 | Prüfung | Ergebnis |
 | --- | --- |
-| `node --test tests/*.test.mjs` | 128 bestanden. Die neue Rasterprüfung umfasst 35 Breiten von 320 bis 3440 px bei 100, 125, 150 und 200 Prozent sowie Werte unmittelbar um die drei Schwellen. |
+| `node --test tests/*.test.mjs` | 129 bestanden. Die neue Rasterprüfung umfasst 35 Breiten von 320 bis 3440 px bei 100, 125, 150 und 200 Prozent sowie Werte unmittelbar um die drei Schwellen. |
 | `pnpm exec tsc --noEmit` und `pnpm build` | Beide erfolgreich mit den vorhandenen Projektabhängigkeiten. |
 | `node tests/cms.integration.mjs` | 140 Prüfungen erfolgreich mit lokalem Testbestand. |
 | `node tests/catalog-routes.integration.mjs` | 17 Routen je Sprache, 15 Medien per Prüfsumme, Ressourcen, Bildpositionen, CSS-Reihenfolge, Weiterleitung und Zugriffsschutz bestanden. Die Datenbank und der Bildspeicher sind flüchtige Testinstanzen. |
 | Zusätzliche lokale DOM-Simulation | Fünf Karten, Filter, Sortierung, mobile Dialoglogik, Liste, Merkliste, Bildlinks, Geschichten und 14 Detailfotos je Sprache geprüft. 28 Ereignisfolgen für Wischen, Abbruch, Tippen, Bildwechsel und Rückkehr bestanden. Die separate Vorschau ließ sich im simulierten DOM auf Deutsch und Englisch bedienen. |
-| Browser und physische Geräte | Offen. Der Cloud-Browser erreichte den lokalen Entwicklungsserver nicht. Es gibt keine Screenshots des gerenderten Branches. Die Vorschau enthält die gebündelten Komponenten des Entwurfs und eine lokale Messfunktion. |
+| Browser und physische Geräte | Offen. Der Cloud-Browser erreichte den lokalen Entwicklungsserver nicht. Ein vom Nutzer eingereichter Screenshot zeigt abgeschnittene Karten in der ersten Vorschau. Für die Korrektur liegt noch keine visuelle Bestätigung vor. Die Vorschau enthält die gebündelten Komponenten des Entwurfs und eine lokale Messfunktion. |
 | Barrierefreiheit und Performance | Automatische Farbtests der Tokens bestanden. Offen sind die reale Fokusreihenfolge, Screenreader, Forced Colors, reduzierte Bewegung, hoher Zoom, tatsächliche Touchflächen, Scrollen und messbare Layoutverschiebungen. Es liegen keine Felddaten für LCP, INP oder CLS vor. |
 
 ### Visuelle Abnahme vor Freigabe
