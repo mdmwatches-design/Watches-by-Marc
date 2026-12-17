@@ -6,7 +6,7 @@
 .cinematic-hero,.journal-feature {--color-heading-accent:var(--color-heading-accent-on-dark)}
 :is(.hero,.mdm-about,.journal,.inquiry-page,.about) :is(h1,h2,h3) {text-wrap:balance;overflow-wrap:break-word}
 :is(.mdm-about,.journal,.inquiry-page,.about) p {text-align:start;text-wrap:pretty}
-body>footer {background:var(--color-brand);color:var(--color-page);border-top:1px solid var(--color-track-on-dark);gap:24px;padding-block:40px}
+body>footer {background:var(--color-footer-background);--color-focus:var(--color-page);color:var(--color-page);border-top:1px solid var(--color-footer-background);gap:24px;padding-block:40px}
 body>footer .logo {color:var(--color-heading-accent-on-dark)}
 body>footer .logo:hover {color:var(--color-page)}
 body>footer p,body>footer .admin-link {color:var(--color-on-dark-muted)}

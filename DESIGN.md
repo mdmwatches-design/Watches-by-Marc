@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 118
+# Watches by Marc · Gestaltung der Version 121
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -23,7 +23,7 @@ In CSS gilt der Punkt als Dezimalzeichen. Die genauen Einzelregeln, darunter abw
 | --- | --- |
 | Tinte, primäre Aktion und dunkle Flächen | #192A33 |
 | Galerie und Seitenhintergrund | #FAFAF8 |
-| Mineralgrau im Seitenkopf | #E7E9E8 |
+| Seitenkopf und Fußzeile in Quarzgrau | #49433F |
 | About-Einstieg in Midnight Ink | #192A33 |
 | About-Überschrift und Unterzeile, Kupferakzente, kleine Einleitung | #FAFAF8, #D8AD94, #D2DADD |
 | Helle Karte | #FFFFFF |
@@ -33,12 +33,13 @@ In CSS gilt der Punkt als Dezimalzeichen. Die genauen Einzelregeln, darunter abw
 | Fotohintergrund und große Bilderansicht | #101D24 |
 | Kupfer, Akzent auf hell, Akzent auf dunkel | #926249, #7D503A, #D8AD94 |
 | Sekundärtext, Trennlinie, Eingaberand | #4F5C63, #D2D7D8, #738087 |
-| Headertext, Hinweis, aktiver Strich | #252320, #514B44, #76533D |
+| Wortmarke oben, Navigation und Hinweis | #FAFAF8 |
+| Aktiver Strich, Linie unter der Wortmarke, Schriftzug im Footer | #D8AD94 |
 | Reserviert, Warnung, Fehler, Erfolg | #7D503A, #765321, #9B3038, #28604D |
 
 Kupfer #926249 markiert den aktiven Bildpunkt und die geöffnete Karte. Der mobile Filterdialog verwendet dieselben hellen Farbrollen wie die Suche. Schaltflächen auf den Fotos bleiben dunkel mit heller Schrift und zweifarbigem Tastaturfokus.
 
-Die vollständigen Rollen einschließlich Fokus, Hover, Auswahl, deaktivierter Elemente und Statusflächen stehen in `public/heritage-tokens.css`. Der Header überschreibt Farben lokal. Der Seitenkopf behält `public/ornaments/micro-stone.svg` mit Deckkraft 0,86 und mobilem Faktor 0,65. Nur der Einstieg von /about verwendet `public/ornaments/micro-ink.svg`. Beide Muster verwenden dieselben vier Reliefzellen pro 42 px Kantenlänge. Die dunkle Variante hat blaugraue Lichtkanten und tiefere Schatten. Ihre Deckkraft beträgt vor dem Verlauf 0,94 und bis einschließlich 760 px Breite 0,84. Das Relief läuft zur Schrift hin aus und ist rechts, mobil rechts unten, am deutlichsten sichtbar. „Watches“ und „Marc“ erscheinen in hellem Kupfer. Die kleine Einleitung liegt über der weichen Hintergrundfläche der Hauptüberschrift. Im Modus erzwungener Farben entfällt die Dekoration. Der dunkle Footer verwendet die helle Kupferakzentfarbe.
+Die vollständigen Rollen einschließlich Fokus, Hover, Auswahl, deaktivierter Elemente und Statusflächen stehen in `public/heritage-tokens.css`. Kopf- und Fußzeile verwenden Quarzgrau. Die Kopfzeile verwendet die transparente Tapisserie aus `public/ornaments/micro-quartz.svg` mit 65 % Deckkraft und einem von links nach rechts ansteigenden Verlauf. Bis einschließlich 760 px sinkt die Deckkraft auf 46,8 %. Die aktive Sprache steht in Quarzgrau auf hellem Grund. Die Fußzeile bleibt einfarbig und verwendet einen hellen Tastaturfokus. Nur der Einstieg von /about verwendet `public/ornaments/micro-ink.svg`. Das Muster verwendet dieselben vier Reliefzellen pro 42 px Kantenlänge. Die About-Variante hat blaugraue Lichtkanten und tiefere Schatten. Ihre Deckkraft beträgt vor dem Verlauf 0,94 und bis einschließlich 760 px Breite 0,84. Das Relief läuft zur Schrift hin aus und ist rechts, mobil rechts unten, am deutlichsten sichtbar. „Watches“ und „Marc“ erscheinen in hellem Kupfer. Die kleine Einleitung liegt über der weichen Hintergrundfläche der Hauptüberschrift. Im Modus erzwungener Farben entfällt die Dekoration. Der dunkle Footer verwendet die helle Kupferakzentfarbe.
 
 ## Aufbau und Interaktionen
 

@@ -2,10 +2,7 @@
 /* Shared decorative relief for the About intro and site header.
    CSS decoration creates no accessible content or interactive hit targets. */
 :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) {
- --motif-opacity: .86;
  --tile: 42px;
- --motif-stone: var(--color-stone);
- --motif-tile: url('/ornaments/micro-stone.svg');
  --motif-fade: radial-gradient(ellipse 78% 110% at 86% 44%, #000 0%, rgba(0,0,0,.92) 28%, rgba(0,0,0,.36) 60%, transparent 88%);
  position:relative;
  isolation:isolate;
@@ -60,32 +57,26 @@
 }
 
 
-/* Header colors are local: other dark site surfaces retain their palette. */
+/* Quarzgrau from the approved header study. The tile is transparent. */
 body > header.tapisserie-header {
- --motif-stone:var(--color-stone);
- --color-header-text:#252320;
- --color-focus:#252320;
- --color-border-on-dark:#8B8276;
- --motif-fade:radial-gradient(ellipse 90% 180% at 90% 50%, #000 12%, rgba(0,0,0,.75) 60%, transparent 100%);
- border-bottom:1px solid var(--color-border);
+ --motif-stone:var(--color-header-background);
+ --motif-tile:url('/ornaments/micro-quartz.svg');
+ --motif-opacity:.65;
+ --motif-fade:linear-gradient(90deg,transparent 1%,#0007 47%,#000 95%);
+ --color-accent:var(--color-heading-accent-on-dark);
+ --color-focus:var(--color-header-text);
+ border-bottom:1px solid var(--color-header-background);
  overflow:visible;
- color:#252320;
+ color:var(--color-header-text);
 }
-body > header.tapisserie-header::before {filter:grayscale(1)}
-body > header.tapisserie-header::after {
- background:linear-gradient(90deg,color-mix(in srgb,var(--color-stone) 88%,transparent),color-mix(in srgb,var(--color-stone) 35%,transparent) 48%,color-mix(in srgb,var(--color-stone) 12%,transparent));
-}
-body > header.tapisserie-header .header-note {color:#514B44}
-body > header.tapisserie-header .language-switch {background:var(--color-stone);border-color:#738087}
-body > header.tapisserie-header .language-switch a {color:#252320}
-body > header.tapisserie-header .language-switch a[aria-current=true] {background:#252320;color:#FFFEFB}
-body > header.tapisserie-header nav a:hover,
-body > header.tapisserie-header nav a[aria-current=page] {color:#252320;border-bottom-color:#76533D}
-body > header.tapisserie-header a:focus-visible {outline-color:#252320}
+body > header.tapisserie-header::before {filter:none}
+body > header.tapisserie-header::after {content:none}
+body > header.tapisserie-header .header-note {color:var(--color-header-text)}
+body > header.tapisserie-header .language-switch {background:var(--color-header-background);border-color:var(--color-header-text)}
+body > header.tapisserie-header .language-switch a[aria-current=true] {background:var(--color-header-text);color:var(--color-header-background)}
 #uhren.home-catalog {padding-top:clamp(24px,4vw,56px)}
 @media(max-width:760px){
- body > header.tapisserie-header::before {opacity:calc(var(--motif-opacity) * .65)}
- body > header.tapisserie-header::after {background:color-mix(in srgb,var(--color-stone) 48%,transparent)}
+ body > header.tapisserie-header::before {opacity:calc(var(--motif-opacity) * .72)}
 }
 @media(forced-colors:active){
  body > header.tapisserie-header {color:CanvasText;border-color:CanvasText;--color-header-text:CanvasText}

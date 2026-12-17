@@ -14,6 +14,7 @@
   --card-media-ratio: 1 / 1;
   --detail-media-ratio: 4 / 3;
   --palette-ink: #192A33;
+  --palette-quartz: #49433F;
   --palette-gallery: #FAFAF8;
   --palette-mineral: #E7E9E8;
   --palette-white: #FFFFFF;
@@ -58,7 +59,8 @@
   --color-surface-arrivals: var(--color-surface-boutique);
   --color-dark-control: #293F4A;
   --color-dark-control-hover: #344D59;
-  --color-header-background: var(--palette-ink);
+  --color-header-background: var(--palette-quartz);
+  --color-footer-background: var(--palette-quartz);
   --color-header-text: var(--palette-gallery);
   --color-on-dark-muted: #D2DADD;
   --color-border-on-dark: #8B9BA3;

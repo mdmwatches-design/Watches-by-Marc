@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 17. Dezember 2026 · Version 121 · Quarzgrau für Kopf- und Fußzeile
+
+Die gemeinsame Kopf- und Fußzeile verwenden #49433F. Der Seitenkopf hat ein transparentes Tapisserie-Relief, helle Schrift und helle Kupferlinien. Das Footer-Logo bleibt kupferfarben. Die Boutique, der About-Einstieg und das CMS sind unverändert. Version 119 enthielt die Farbänderung. Bei der Browserprüfung waren noch alte Styles aktiv. Version 120 versieht die drei zugehörigen CSS-Verweise gemeinsam mit einer Versionskennung. Version 121 gibt den Links der Fußzeile einen hellen Fokusrahmen für die Tastaturbedienung.
+
+143 Unit-Tests, Typprüfung, Build und 142 CMS-Integrationsprüfungen bestanden. Geprüft wurden außerdem die gebauten Dateien und deutsch- und englischsprachige Seiten mit einer lokalen Kopie der CMS-Inhalte. Die Startseite zeigte in Version 120 bei 25 simulierten Fenstergrößen von 320 bis 1920 px keine horizontale Überbreite. In Version 121 wurden die Hintergrundfarben beider Bereiche auf Deutsch und Englisch sowie der helle Tastaturfokus im Footer im Browser bestätigt.
+
+Privat aktiviert mit Sites-Commit `d5971f6adbed7bc2717d836da66c5afdd5f0d880`.
+
 ## 17. Dezember 2026 · Version 118 · Reading Room
 
 Die Journalübersicht zeigt einen wechselbaren Leitartikel, Suche, Themenfilter, lokale Leseliste und weitere Artikel aus dem CMS. Die Einzelansicht erhält eine helle Lesefläche, ein Lesezeichen und einen Rückweg zu den gewählten Filtern. Die Datenbank, Originalfotos, Startseite und Boutique bleiben unverändert.

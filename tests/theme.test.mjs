@@ -38,8 +38,22 @@ test('About intro keeps light text and copper legible on Midnight Ink',()=>{
  }
  const sheet=readFileSync(new URL('../public/about-tapisserie.css',import.meta.url),'utf8');
  assert.match(sheet,/\.mdm-about > \.mdm-about-intro\s*\{[^}]*--motif-stone:var\(--color-brand\)[^}]*micro-ink\.svg/);
- assert.match(sheet,/header\.tapisserie-header\)\s*\{[^}]*micro-stone\.svg/);
  const geometry=name=>[...readFileSync(new URL('../public/ornaments/micro-'+name+'.svg',import.meta.url),'utf8').matchAll(/\bd="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(geometry('ink').length,4);
  assert.deepEqual(geometry('ink'),geometry('stone'));
+ assert.deepEqual(geometry('quartz'),geometry('stone'));
+});
+
+test('Quartz header and footer retain readable type and copper accents',()=>{
+ for(const bg of ['--color-header-background','--color-footer-background']){
+  assert.equal(color(bg),'#49433F');
+  for(const fg of ['--color-header-text','--color-page','--color-heading-accent-on-dark','--color-on-dark-muted'])
+   assert(contrast(fg,bg)>=4.5,fg+' on '+bg);
+ }
+ assert.equal(color('--color-brand'),'#192A33');
+ assert.equal(color('--color-surface-boutique'),'#E9ECEB');
+ const header=readFileSync(new URL('../public/about-tapisserie.css',import.meta.url),'utf8');
+ const footer=readFileSync(new URL('../public/ivory-noir.css',import.meta.url),'utf8');
+ assert.match(header,/header\.tapisserie-header\s*\{[^}]*--motif-stone:var\(--color-header-background\)[^}]*micro-quartz\.svg/);
+ assert.match(footer,/body>footer\s*\{[^}]*background:var\(--color-footer-background\)[^}]*--color-focus:var\(--color-page\)/);
 });
