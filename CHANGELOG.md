@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 17. Dezember 2026 · Version 118 · Reading Room
+
+Die Journalübersicht zeigt einen wechselbaren Leitartikel, Suche, Themenfilter, lokale Leseliste und weitere Artikel aus dem CMS. Die Einzelansicht erhält eine helle Lesefläche, ein Lesezeichen und einen Rückweg zu den gewählten Filtern. Die Datenbank, Originalfotos, Startseite und Boutique bleiben unverändert.
+
+142 Unit-Tests, Typprüfung, Build und 140 CMS-Integrationstests bestanden. Übersicht und Artikel mit deutschen und englischen Inhalten geprüft. Die aktive Journalübersicht zeigte in 25 Browserfenstern von 320 bis 1920 px keine horizontale Überbreite. Suche, Leseliste, Beitragswechsel und Rücksprung zum gewählten Beitrag im Browser geprüft. Die Mobilprüfung erfolgte mit simulierten Fenstergrößen.
+
+Privat aktiviert mit Sites-Commit `1d9a661352d048028f50823c9a7028cc2c79247d`.
+
 ## 16. Dezember 2026 · Version 117 · Geschichte zur Superocean 44
 
 Die Breitling-Karte hatte keinen Text für das ausklappbare Feld. Die Website ergänzt für dieses Exemplar „Eine Minute in Gelb“ auf Deutsch und Englisch und zeigt den Text auch auf der Detailseite. Eigene CMS-Inhalte haben Vorrang. Die gespeicherten CMS-Daten und Fotos bleiben unverändert.
