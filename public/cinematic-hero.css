@@ -19,8 +19,8 @@ body>main>.cinematic-hero {position:relative;isolation:isolate;display:block;wid
 .cinematic-hero .hero-controls[hidden] {display:none}
 .cinematic-hero .hero-controls button {display:grid;place-items:center;width:27px;height:44px;min-width:0;padding:0;margin:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
 .cinematic-hero .hero-controls button:focus-visible {outline-offset:-2px}
-.cinematic-hero .hero-controls button span {display:block;width:19px;height:1px;background:#FAFAF8;opacity:.39;pointer-events:none}
-.cinematic-hero .hero-controls button[aria-current="true"] span {height:5px;transform:scaleY(.5);background:#D8AD94;opacity:.72}
+.cinematic-hero .hero-controls button span {display:block;width:19px;height:1px;background:var(--color-page);opacity:.39;pointer-events:none}
+.cinematic-hero .hero-controls button[aria-current="true"] span {height:5px;transform:scaleY(.5);background:var(--color-heading-accent-on-dark);opacity:.72}
 @media (forced-colors:active){
  .cinematic-hero .hero-controls button span {forced-color-adjust:none;background:ButtonText;opacity:1}
  .cinematic-hero .hero-controls button[aria-current="true"] span {background:Highlight;opacity:1}

@@ -1,4 +1,4 @@
-/* Watches by Marc — Midnight Ink. Shared public/CMS palette and functional roles. */
+/* Watches by Marc — shared roles and CMS defaults. Public palette below. */
 :root {
   /* The catalogue and its detached mobile filter share one light palette. */
   --color-folio-surface: #FCFCFA;
@@ -76,4 +76,22 @@
   --color-error-surface: #F9EBEC;
   --color-success: #28604D;
   --color-success-surface: #E8F2ED;
+}
+
+/* Public pages only. Keep the administration palette and status messages independent. */
+:root[data-wbm-theme="quartz"] {
+  --palette-gallery: #F8F6F1;
+  --palette-mineral: #E4E0DA;
+  --palette-white: #FDFCF9;
+  --palette-slate: #605B55;
+  --palette-border: #D1CBC2;
+  --palette-copper: var(--color-accent-text);
+  --color-control-border: #7E776F;
+  --color-folio-surface: var(--color-card);
+  --color-surface-boutique: var(--color-stone);
+  --color-catalog-ink: var(--color-brand);
+  --color-catalog-muted: var(--color-muted);
+  --color-catalog-line: var(--color-border);
+  --color-surface-selected: var(--color-stone);
+  --color-on-dark-muted: var(--color-stone);
 }

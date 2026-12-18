@@ -22,7 +22,7 @@ test('Public styles no longer reference the old palette or undefined color roles
  const defined=new Set([...sheets.matchAll(/(--(?:color|palette)-[\w-]+)\s*:/g)].map(m=>m[1]));
  for(const [,name] of sheets.matchAll(/var\((--(?:color|palette)-[\w-]+)\)/g))assert(defined.has(name),name);
 });
-test('Mineral catalogue keeps text, controls and copper indicators legible on both light surfaces',()=>{
+test('Cashmere catalogue keeps text, controls and copper indicators legible on both light surfaces',()=>{
  for(const bg of ['--color-surface-boutique','--color-folio-surface']){
   for(const fg of ['--color-catalog-ink','--color-catalog-muted']) assert(contrast(fg,bg)>=4.5,fg+' on '+bg);
   for(const fg of ['--color-control-border','--color-accent']) assert(contrast(fg,bg)>=3,fg+' on '+bg);
@@ -32,12 +32,12 @@ test('Mineral catalogue keeps text, controls and copper indicators legible on bo
  assert(contrast('--color-catalog-ink','--color-catalog-line')>=4.5);
  assert(contrast('--color-page','--color-photo-dark')>=4.5);
 });
-test('About intro keeps light text and copper legible on Midnight Ink',()=>{
- for (const fg of ['--color-page','--color-on-dark-muted','--color-heading-accent-on-dark']) {
-  assert(contrast(fg,'--color-brand')>=4.5,fg);
+test('About intro keeps ink and dark copper legible on cashmere',()=>{
+ for (const fg of ['--color-brand','--color-muted','--color-accent-text']) {
+  assert(contrast(fg,'--color-stone')>=4.5,fg);
  }
  const sheet=readFileSync(new URL('../public/about-tapisserie.css',import.meta.url),'utf8');
- assert.match(sheet,/\.mdm-about > \.mdm-about-intro\s*\{[^}]*--motif-stone:var\(--color-brand\)[^}]*micro-ink\.svg/);
+ assert.match(sheet,/\.mdm-about > \.mdm-about-intro\s*\{[^}]*--motif-stone:var\(--color-stone\)[^}]*micro-stone\.svg/);
  const geometry=name=>[...readFileSync(new URL('../public/ornaments/micro-'+name+'.svg',import.meta.url),'utf8').matchAll(/\bd="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(geometry('ink').length,4);
  assert.deepEqual(geometry('ink'),geometry('stone'));
@@ -51,9 +51,28 @@ test('Quartz header and footer retain readable type and copper accents',()=>{
    assert(contrast(fg,bg)>=4.5,fg+' on '+bg);
  }
  assert.equal(color('--color-brand'),'#192A33');
- assert.equal(color('--color-surface-boutique'),'#E9ECEB');
+ assert.equal(color('--color-surface-boutique'),'#E4E0DA');
  const header=readFileSync(new URL('../public/about-tapisserie.css',import.meta.url),'utf8');
  const footer=readFileSync(new URL('../public/ivory-noir.css',import.meta.url),'utf8');
  assert.match(header,/header\.tapisserie-header\s*\{[^}]*--motif-stone:var\(--color-header-background\)[^}]*micro-quartz\.svg/);
  assert.match(footer,/body>footer\s*\{[^}]*background:var\(--color-footer-background\)[^}]*--color-focus:var\(--color-page\)/);
+});
+
+test('Public theme uses the approved colours for reading, catalogue, forms and controls',()=>{
+ const expected={
+  '--color-page':'#F8F6F1','--color-stone':'#E4E0DA','--color-folio-surface':'#FDFCF9',
+  '--color-catalog-ink':'#192A33','--color-catalog-muted':'#605B55','--color-catalog-line':'#D1CBC2',
+  '--color-accent':'#7D503A','--color-heading-accent-on-dark':'#D8AD94','--color-control-border':'#7E776F',
+  '--color-surface-selected':'#E4E0DA','--color-on-action':'#FDFCF9','--color-hover':'#304752'
+ };
+ for(const [role,value] of Object.entries(expected))assert.equal(color(role),value,role);
+ assert(contrast('--color-catalog-muted','--color-folio-surface')>=4.5);
+ assert(contrast('--color-on-action','--color-action-primary')>=4.5);
+ assert(contrast('--color-on-action','--color-hover')>=4.5);
+});
+
+test('Disabled inquiry action keeps a readable label independently of the global disabled colour',()=>{
+ const sheet=readFileSync(new URL('../public/inquiries.css',import.meta.url),'utf8');
+ assert.match(sheet,/\.inquiry-submit:disabled\s*\{[^}]*background:var\(--color-stone\);color:var\(--color-muted\);opacity:1;/);
+ assert(contrast('--color-muted','--color-stone')>=4.5);
 });

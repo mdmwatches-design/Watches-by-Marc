@@ -63,8 +63,9 @@ try{
  await expectStatus(hit('/uhren/does-not-exist'),404);await expectStatus(hit('/uhren/'+watch.id+'?preview=1'),403);
  const changedWatch=structuredClone(savedWatch.content);const cw=changedWatch.watches.find(e=>e.id===watch.id);cw.price='6.000 €';cw.status='reserved';cw.images.reverse();const resaved=await (await expectStatus(write(changedWatch,6,'save'),200)).json();assert.deepEqual(resaved.content.watches.find(e=>e.id===watch.id).editorialBadges,watch.editorialBadges);checks++;
  // Shared showroom, catalog routes and immutable first-publication dates.
- const oldBoutique=await expectStatus(hit('/boutique?lang=en&q=Omega',{redirect:'manual'}),307);assert.equal(oldBoutique.headers.get('location'),'https://site.test/?lang=en&q=Omega#uhren');checks++;const homeHTML=await (await expectStatus(hit('/'),200)).text();assert(!homeHTML.includes('id="journal"'));for(const name of ['heritage-tokens','ivory-noir','about-tapisserie']){
-  assert(homeHTML.includes('href="/'+name+'.css?v=quartz-2"'));checks++;
+ const oldBoutique=await expectStatus(hit('/boutique?lang=en&q=Omega',{redirect:'manual'}),307);assert.equal(oldBoutique.headers.get('location'),'https://site.test/?lang=en&q=Omega#uhren');checks++;const homeHTML=await (await expectStatus(hit('/'),200)).text();assert(!homeHTML.includes('id="journal"'));assert(homeHTML.includes('data-wbm-theme="quartz"'));checks++;
+ for(const name of ['heritage-tokens','heritage','ivory-noir','about-tapisserie','inquiries','cinematic-hero']){
+  assert(homeHTML.includes('href="/'+name+'.css?v=quartz-copper-2"'));checks++;
  }
  assert(homeHTML.includes('<header class="tapisserie-header">'));checks+=2;await expectStatus(hit('/boutique/'+watch.id),200);await expectStatus(hit('/boutique/not-found'),404);await expectStatus(hit('/boutique?preview=1',{redirect:'manual'}),307);await expectStatus(hit('/?preview=1'),403);
  assert(resaved.content.watches.every(e=>!e.publishedAt&&e.publicationDateMissing));checks++;

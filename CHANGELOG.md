@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 18. Dezember 2026 · Version 123 · Quarzgrau und Kupfer
+
+Version 122 vereinheitlicht die Farben der deutsch- und englischsprachigen Besucherseiten. Quarzgrau rahmt die Website ein. Kaschmirgrau trennt Boutique und Einstiege von den Leseflächen in Papierweiß. Karten und Eingabefelder sind porzellanfarben. Midnight Ink und zwei Kupfertöne sorgen für Kontrast. Das Tapisserie-Relief im About-Einstieg bleibt sichtbar. Version 123 verbessert die Lesbarkeit der deaktivierten Schaltfläche „Anfrage senden“. Beide Änderungen lassen Bildmaterial, CMS-Inhalte, Administration und Zugriffsrechte unverändert.
+
+145 Einzeltests und 146 CMS-Integrationsprüfungen bestanden. Typprüfung und Produktionsbuild erfolgreich. Die lokale Prüfung mit einer Kopie der Inhalte umfasste zwölf Seiten je Sprache. Die interne Layoutprüfung auf der privaten Website meldete bei zehn Seiten und jeweils 25 simulierten Fenstergrößen keine Auffälligkeiten. Die Sichtprüfung umfasste auch die drei Titelbilder und die Geschichte der Breitling. Der Anfrageversand ist wie beim Export noch nicht eingerichtet. Es wurde keine Anfrage verschickt.
+
+Privater Sites-Commit `5bd6c32aab18c69ffefaa76fc6f43dff1d4acb49`.
+
 ## 17. Dezember 2026 · Version 121 · Quarzgrau für Kopf- und Fußzeile
 
 Die gemeinsame Kopf- und Fußzeile verwenden #49433F. Der Seitenkopf hat ein transparentes Tapisserie-Relief, helle Schrift und helle Kupferlinien. Das Footer-Logo bleibt kupferfarben. Die Boutique, der About-Einstieg und das CMS sind unverändert. Version 119 enthielt die Farbänderung. Bei der Browserprüfung waren noch alte Styles aktiv. Version 120 versieht die drei zugehörigen CSS-Verweise gemeinsam mit einer Versionskennung. Version 121 gibt den Links der Fußzeile einen hellen Fokusrahmen für die Tastaturbedienung.

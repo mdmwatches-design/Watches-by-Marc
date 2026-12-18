@@ -25,5 +25,5 @@ test('About default headings translate before highlighting',()=>{
 });
 test('both copper tokens exceed AA normal-text contrast on their intended surfaces',()=>{
  const lum=hex=>{const [r,g,b]=hex.match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
- for(const [fg,bg] of [['926249','FAFAF8'],['7D503A','E7E9E8'],['D8AD94','192A33']]){const a=lum(fg),b=lum(bg);assert((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,fg+' on '+bg)}
+ for(const [fg,bg] of [['7D503A','F8F6F1'],['7D503A','E4E0DA'],['D8AD94','49433F'],['D8AD94','192A33']]){const a=lum(fg),b=lum(bg);assert((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,fg+' on '+bg)}
 });

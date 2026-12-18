@@ -86,23 +86,23 @@ body > header.tapisserie-header .language-switch a[aria-current=true] {backgroun
  body > header.tapisserie-header .language-switch a[aria-current=true] {background:Highlight;color:HighlightText}
 }
 
-/* Midnight Ink is limited to the About masthead. The soft masks behind
-   the title and lead use the same ink as the surrounding background. */
+/* Light cashmere masthead. The relief fades towards the copy. */
 .mdm-about > .mdm-about-intro {
- --motif-stone:var(--color-brand);
- --motif-tile:url('/ornaments/micro-ink.svg');
- --motif-opacity:.94;
- --color-heading-accent:var(--color-heading-accent-on-dark);
- color:var(--color-page);
+ --motif-stone:var(--color-stone);
+ --motif-tile:url('/ornaments/micro-stone.svg');
+ --motif-opacity:.51;
+ --motif-fade:linear-gradient(to right,transparent 40%,black);
+ --color-heading-accent:var(--color-accent-text);
+ color:var(--color-brand);
 }
-.mdm-about > .mdm-about-intro::before {filter:none}
+.mdm-about > .mdm-about-intro::before {filter:none;mix-blend-mode:luminosity}
+.mdm-about > .mdm-about-intro::after {content:none}
 .mdm-about > .mdm-about-intro h1,
-.mdm-about > .mdm-about-intro .mdm-about-lead {color:var(--color-page)}
-/* The heading's blurred backdrop extends beyond its top margin. */
-.mdm-about > .mdm-about-intro .kicker {z-index:1;color:var(--color-on-dark-muted);opacity:1}
+.mdm-about > .mdm-about-intro .mdm-about-lead {color:var(--color-brand)}
+.mdm-about > .mdm-about-intro .kicker {z-index:1;color:var(--color-muted);opacity:1}
 .mdm-about > .mdm-about-intro h1 .editorial-accent {color:var(--color-heading-accent)}
 @media (max-width:760px) {
- .mdm-about > .mdm-about-intro::before {opacity:.84}
+ .mdm-about > .mdm-about-intro::before {opacity:.26}
  .mdm-about > .mdm-about-intro > :is(h1,p)::before {inset:-.35em -.55em;opacity:.86}
 }
 @media (forced-colors:active) {

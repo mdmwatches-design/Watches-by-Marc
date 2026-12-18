@@ -1,10 +1,10 @@
 /* Reading Room · only /journal and its article pages load this layer. */
 #journal.reading-room,.editorial-article {
- --rr-paper:var(--color-page,#faf9f5);
+ --rr-paper:var(--color-page,#f8f6f1);
  --rr-ink:var(--color-brand,#192a33);
  --rr-accent:var(--color-accent-text,#7d503a);
- --rr-quiet:var(--color-muted,#53626a);
- --rr-line:color-mix(in srgb,var(--rr-ink) 21%,transparent);
+ --rr-quiet:var(--color-muted,#605b55);
+ --rr-line:var(--color-border,#d1cbc2);
  --rr-display:'Libre Caslon Display',Georgia,serif;
  --rr-sans:'DM Sans',Arial,sans-serif;
  --color-focus:var(--rr-ink);

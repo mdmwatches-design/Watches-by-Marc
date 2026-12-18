@@ -11,10 +11,10 @@ nav a:hover,.textlink:hover,.catalog-page .textlink:hover {color:var(--color-bra
 nav a:hover {text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .textlink {border-color:var(--color-control-border);color:var(--color-brand)}
 .action,.catalog-page .watch-actions .action {
-  --action-fill:var(--color-brand);--action-label:var(--color-page);--action-border:var(--color-control-border);
+  --action-fill:var(--color-brand);--action-label:var(--color-on-action);--action-border:var(--color-control-border);
 }
-.action.action-primary,.cta {background:var(--color-brand);color:var(--color-page);border-color:var(--color-brand)}
-.action.action-primary:hover,.catalog-page .watch-actions .action-primary:hover,.cta:hover {background:var(--color-hover);border-color:var(--color-hover);color:var(--color-page)}
+.action.action-primary,.cta {background:var(--color-brand);color:var(--color-on-action);border-color:var(--color-brand)}
+.action.action-primary:hover,.catalog-page .watch-actions .action-primary:hover,.cta:hover {background:var(--color-hover);border-color:var(--color-hover);color:var(--color-on-action)}
 .action.action-secondary,.catalog-page .watch-actions .action-secondary {background:transparent;color:var(--color-brand);border-color:var(--color-control-border)}
 .action.action-secondary:hover,.catalog-page .watch-actions .action-secondary:hover {background:var(--color-stone);border-color:var(--color-brand);color:var(--color-brand)}
 :is(button,input,select,a,[tabindex]):focus-visible,.catalog-page :is(button,input,select,a):focus-visible,.catalog-page .watch-image-area :is(button,a):focus-visible,.catalog-page .watch-back :is(button,a):focus-visible,.journal-page :is(button,a,input):focus-visible,.editorial-article :is(a,button,select):focus-visible {outline:2px solid var(--color-focus);outline-offset:4px}
@@ -93,7 +93,7 @@ nav a:hover {text-decoration:underline;text-underline-offset:6px;text-decoration
 .new-arrivals .watch-card .card-meta,.catalog-page .watch-card .card-meta {padding:0 4px;margin-top:18px}
 .new-arrivals .watch-card .watch-actions,.catalog-page .watch-card .watch-actions {margin:18px 4px 4px}
 .catalog-page .watch-card .product-brand,.catalog-page .watch-card .product-availability {color:var(--color-muted)}
-.catalog-page .watch-card .watch-actions .action-primary {background:var(--color-brand);color:var(--color-page);border-color:var(--color-brand)}
+.catalog-page .watch-card .watch-actions .action-primary {background:var(--color-brand);color:var(--color-on-action);border-color:var(--color-brand)}
 .catalog-page .watch-card .watch-actions .action-primary:hover {background:var(--color-hover);color:var(--color-page);border-color:var(--color-hover)}
 .catalog-page .watch-card .watch-actions .action-secondary {background:transparent;color:var(--color-brand);border-color:var(--color-control-border)}
 .catalog-page .watch-card .watch-actions .action-secondary:hover {background:var(--color-stone);color:var(--color-brand);border-color:var(--color-brand)}
