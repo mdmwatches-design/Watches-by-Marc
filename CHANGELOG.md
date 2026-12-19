@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 19. Dezember 2026 · Version 126 · Kompakte Sprachauswahl
+
+Der gemeinsame Header zeigt DE und EN bei Standardschrift in einem Rahmen von 76 × 32 CSS-Pixeln. Beide Links behalten getrennte Bedienflächen von jeweils 44 × 44 CSS-Pixeln. Das Stylesheet wird mit aktualisierter Versionskennung geladen. Sprachlogik, CMS und Inhalte bleiben unverändert.
+
+149 Einzeltests und 185 CMS-Integrationsprüfungen bestanden. Typprüfung und Produktionsbuild erfolgreich. Lokale Prüfung von zwölf Seiten je Sprache. Auf der privaten Website wurden die Maße bei 320, 390, 768, 1024, 1440 und 1920 Pixeln Fensterbreite im Browser geprüft. Sprachwechsel in beide Richtungen, Tastaturfokus und Klick im erweiterten Randbereich erfolgreich. Die mobilen Größen wurden im Browser simuliert.
+
+Privater Sites-Commit `b64d06b1aca27d255d105acadcaebe6bae8ee417`.
+
 ## 19. Dezember 2026 · Version 125 · Verwaltung nach Website-Bereichen
 
 Version 124 ersetzt die frühere Bereichsliste durch eine Übersicht mit dem ersten Titelbild, Uhren und Artikeln des CMS-Entwurfs. Die Fotos führen in den passenden Editor. Die Navigation, die Felder für Seitentexte und die englische Textauswahl orientieren sich an der aktiven Website. Uhrenkabinett, Collectibles, Markenwelt, „Neu eingetroffen“ und nicht mehr verwendete Einleitungen sind ausgeblendet. Die Daten bleiben erhalten. Mediathek und Bildauswahl haben eine Suche. Die Vorschau öffnet den zur Auswahl passenden gespeicherten Stand. Vor dem Übernehmen aller Änderungen gibt es eine Bestätigung. Version 125 richtet die Kartenbilder bündig aus und verwendet die Modellnamen und Preisformatierung der Boutique.
