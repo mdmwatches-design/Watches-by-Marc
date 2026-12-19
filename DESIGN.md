@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 126
+# Watches by Marc · Gestaltung der Version 127
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -109,6 +109,10 @@ Zuerst `heritage-tokens.css` und der Inline-Stil aus `app/site-template.ts`. Es 
 3. catalog-responsive.css, watch-detail.css, midnight-theme.css, editorial-frame.css, editorial-folio.css
 4. responsive-shell.css, journal-mosaic.css, auf der Startseite zusätzlich cinematic-hero.css
 5. ivory-noir.css, about-tapisserie.css, collection.css
+6. Im Journal und in Artikeln zusätzlich reading-room.css
+7. safari-edge.css
+
+Die Besucherseiten verwenden `viewport-fit=cover` und `theme-color` in Quarzgrau (`#49433F`). Bei Unterstützung von `-webkit-touch-callout` und bis einschließlich 760 CSS-Pixeln Breite erhält der Dokumenthintergrund das Quarzgrau der Fußzeile. Der Hauptbereich bleibt hell. Kopfzeile, Fußzeile und Seitenränder berücksichtigen die sicheren Abstände des Geräts. Bei breiteren Ansichten, auch im Querformat, greift diese zusätzliche CSS-Regel nicht. Die Farbe der nativen Browserleisten kann abweichen.
 
 Ältere Deklarationen wie ein früheres Kartenformat werden später überschrieben. Vor Eingriffen die berechneten Stile der konkreten Komponente prüfen. Der [Regelindex](docs/CSS-INDEX.md) dokumentiert den Export V104. Für die neueren Katalogfarben gelten die aktuellen CSS-Dateien.
 
