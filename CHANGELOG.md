@@ -1,5 +1,9 @@
 # Entwicklung von Watches by Marc
 
+## Noch nicht veröffentlicht · iPhone-Safari-Randflächen (Designentwurf, 19. Dezember 2026)
+
+Kleiner, isolierter Website-Entwurf: iOS-Safari-Randflächen verwenden für den Dokumenthintergrund das freigegebene Quarzgrau der Kopf- und Fußzeile. Der eigentliche Hauptinhalt bleibt papierweiß. Der Viewport unterstützt `viewport-fit=cover`, Safe-Area-Abstände werden an Header, Footer und horizontalen Seitenrändern berücksichtigt. Ein einzelner `theme-color`-Hinweis dient als Browser-Fallback; iOS Safari 26+ kann seine Browserleisten unabhängig davon einfärben. Keine Veränderungen an Uhrenbildern, CMS, Farben anderer Komponenten oder Navigation. **Nur im GitHub-Entwurfsbranch; nicht live aktiviert.** Physische Safari-Prüfung mit ein- und ausgeklappter Werkzeugleiste sowie Hoch-/Querformat steht aus.
+
 ## 19. Dezember 2026 · Version 126 · Kompakte Sprachauswahl
 
 Der gemeinsame Header zeigt DE und EN bei Standardschrift in einem Rahmen von 76 × 32 CSS-Pixeln. Beide Links behalten getrennte Bedienflächen von jeweils 44 × 44 CSS-Pixeln. Das Stylesheet wird mit aktualisierter Versionskennung geladen. Sprachlogik, CMS und Inhalte bleiben unverändert.
