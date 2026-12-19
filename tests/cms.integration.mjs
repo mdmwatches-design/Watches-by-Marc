@@ -44,7 +44,9 @@ try{
  await expectStatus(hit(upload.url),200);
  const reread=await (await hit('/api/admin/content',{headers:owner})).json();assert.equal(reread.revision,2);assert.equal(reread.draft.watches.length,3);checks+=2;
  const unpublished=structuredClone(draft);unpublished.watches[0].published=false;await expectStatus(write(unpublished,2,'publish'),200);await expectStatus(hit(upload.url),404);
- const admin=await expectStatus(hit('/admin',{headers:owner}),200);const adminHTML=await admin.text();assert(adminHTML.includes('Seitentexte'));assert(adminHTML.includes('Watches'));assert(!adminHTML.includes('atelier <em>'));checks+=3;
+ const admin=await expectStatus(hit('/admin',{headers:owner}),200);const adminHTML=await admin.text();assert(adminHTML.includes('Boutique'));assert(adminHTML.includes('Watches'));assert(!adminHTML.includes('atelier <em>'));checks+=3;
+ for(const label of ['Übersicht','Startseite','If you would ask me','About','Anfragen','Mediathek','Englisch','Entwurf speichern','Website aktualisieren']){assert(adminHTML.includes(label),label);checks++}
+ for(const retired of ['Uhrenkabinett','Collectibles','Neu eingetroffen','Markenwelt','Seitentexte &amp; Kontakt']){assert(!adminHTML.includes(retired),retired);checks++}
  // Thirty fixtures live only in this isolated in-memory database.
  const base=(await (await hit('/api/admin/content',{headers:owner})).json()).draft;
  const legacyDates=base.objects.map(e=>e.createdAt);assert(legacyDates.every(Boolean));checks++;

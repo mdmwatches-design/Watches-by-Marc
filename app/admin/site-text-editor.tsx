@@ -1,16 +1,57 @@
 'use client';
+import {useEffect,useState} from 'react';
 import FAQEditor from './faq-editor';
-import {faqItems} from '../../public/about-faq.mjs';
-import {useState,type ReactNode} from 'react';
 import {COPY_GROUPS,siteCopy} from '../../public/site-copy.mjs';
+import {copyKeys} from './sections.mjs';
 import type {Content} from '../../lib/cms/model';
+
 type Settings=Content['settings'];
-type CopyGroup=[string,string,string,Array<[string,string,string]>];
-const copyGroups=COPY_GROUPS as CopyGroup[];
-const existing:Record<string,Array<[keyof Settings,string,boolean?]>>={inquiries:[['inquiryEmail','Empfängeradresse für alle Anfragen']],global:[['brand','Name der Website']],hero:[],about:[['aboutTitle','Überschrift deiner Geschichte'],['aboutText','Deine Geschichte (Startseite & About-Seite)',true],['contactEmail','Kontakt-E-Mail']],footer:[['watchNote','Hinweis unter den Boutique-Angeboten',true],['footerNote','Fußzeile',true]]};
-export default function SiteTextEditor({settings,onChange,photos}:{settings:Settings;onChange:(settings:Settings)=>void;photos:ReactNode}){
- const [query,setQuery]=useState('');const copy=siteCopy(settings),q=query.trim().toLocaleLowerCase('de');
- const groups=copyGroups.filter(([id])=>id!=='brands'&&id!=='hero').filter(([id,title,hint,fields])=>!q||[title,hint,...(id==='faq'?faqItems(settings).flatMap((item:{question:string;answer:string})=>[item.question,item.answer]):[]),...fields.flatMap(([key,label]:string[])=>[label,copy[key]]),...(existing[id]||[]).flatMap(([key,label])=>[label,settings[key]])].join(' ').toLocaleLowerCase('de').includes(q));
- return <div className="site-text-editor"><section className="panel"><h2>Alle Seitentexte an einem Ort.</h2><p>Öffne einen Bereich oder suche nach einem sichtbaren Text. Überschriften und Einleitungen bearbeitest du hier; einzelne Uhren, Artikel und Porträts in ihren eigenen Verwaltungsbereichen. Die drei Hero-Bilder mit ihren Texten findest du unter „Landingpage · Hero“.</p><label className="field"><span>Seitentexte durchsuchen</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Zum Beispiel: Uhrenkabinett, Einleitung, persönliche Auswahl …"/></label><p role="status" className="muted">{groups.length} Bereiche{q?' gefunden':''}. Änderungen zunächst speichern und in der Vorschau prüfen, anschließend „Website aktualisieren“.</p></section>
- {groups.map(([id,title,hint,fields])=><details key={id+(q?'search':'browse')} className="panel copy-group" open={q?true:undefined}><summary><span><strong>{title}</strong><small>{hint}</small></span><span aria-hidden="true">+</span></summary><div className="copy-fields">{(existing[id]||[]).map(([key,label,area])=><label className="field" key={key}><span>{label}</span>{area?<textarea rows={key==='aboutText'?8:3} value={String(settings[key]||'')} onChange={e=>onChange({...settings,[key]:e.target.value})}/>:<input type={(key==='contactEmail'||key==='inquiryEmail')?'email':'text'} value={String(settings[key]||'')} onChange={e=>onChange({...settings,[key]:e.target.value})}/>}</label>)}{fields.map(([key,label]:string[])=><label className="field" key={key}><span>{label}</span><textarea rows={/Intro|Empty|NoResults|Foot|Text/.test(key)?3:2} maxLength={6000} value={copy[key]} onChange={e=>onChange({...settings,pageCopy:{...settings.pageCopy,[key]:e.target.value}})}/><small>{key.startsWith('heroSlide')?'Leer verwendet den vorhandenen Bild- oder Produkttext.':'Normaler Text ohne HTML. Ein leeres Feld blendet diesen Text aus.'}</small></label>)}{id==='inquiries'&&<p className="workflow-note">Diese Adresse empfängt Kaufinteresse und Verkaufsangebote. Nach einer Änderung speichern und „Website aktualisieren“. Für den Versand müssen serverseitig RESEND_API_KEY und INQUIRY_FROM_EMAIL (verifizierte Absenderadresse) eingerichtet sein. Zugangsschlüssel niemals in Textfelder eintragen. Ohne Versandkonfiguration bleibt das Formular gesperrt.</p>}{id==='faq'&&<FAQEditor settings={settings} onChange={onChange}/>} {id==='hero'&&<><p className="workflow-note">Slide 1 verwendet das Startseitenbild. Bis zu zwei weitere Motive stammen automatisch aus den ersten sichtbaren, nicht verkauften Uhren mit unterschiedlichen Titelbildern. Die folgenden Titel und Kurztexte gelten in dieser Reihenfolge. Die frühere Überschrift „Eine Frage des Charakters“ wird nicht mehr verwendet.</p>{photos}</>}{id==='cabinet'&&<p className="workflow-note">Die Porträts selbst findest du unter „Uhrenkabinett & Archiv“. Epochen und Neuheiten werden weiterhin aus den Porträtdaten ermittelt.</p>}{id==='footer'&&<details><summary>Bisheriges Collectibles-Archiv</summary><label className="field"><span>Archivhinweis (gespeichert, im neuen Uhrenkabinett nicht angezeigt)</span><textarea value={settings.collectionNote} onChange={e=>onChange({...settings,collectionNote:e.target.value})}/></label></details>}</div></details>)}{!groups.length&&<p className="panel">Kein Bereich gefunden. Suche nach einem kürzeren Begriff. Produkttitel und Artikeltexte findest du unter Uhren beziehungsweise Journal.</p>}</div>
+type Area='settings'|'about'|'inquiries'|'watches'|'articles';
+type Block=Exclude<keyof typeof copyKeys,'hero'>;
+const areas:Record<Area,Block[]>={settings:['global','footer'],about:['about','faq'],inquiries:['inquiries'],watches:['boutique'],articles:['journal']};
+const titles={
+ global:'Logo und Navigation',footer:'Fußzeile',about:'Meine Geschichte',faq:'Häufige Fragen',
+ inquiries:'Anfrageformular',boutique:'Suche, Filter und Hinweis unter den Uhren',journal:'Überschrift, Einleitung und Artikelsuche'
+};
+const names:Record<string,string>={
+ boutiqueTitle:'Überschrift für Screenreader',aboutSelectionText:'Text zur Auswahl',
+ aboutLink:'Link unter dem Startseitenauszug',journalRead:'Link zum Leitartikel',contactAction:'Text des E-Mail-Links',
+ navJournal:'Navigation · If you would ask me',inquiryPrivacyURL:'Link zum Datenschutz'
+};
+const labels=new Map((COPY_GROUPS as [string,string,string,string[][]][]).flatMap(g=>g[3].map(([key,title])=>[key,title] as const)));
+function Delivery(){
+ const [ready,setReady]=useState<boolean|null>(null);
+ useEffect(()=>{const controller=new AbortController();
+ fetch('/api/inquiries',{cache:'no-store',signal:controller.signal}).then(r=>r.ok?r.json() as Promise<{ready:boolean}>:null).then(d=>setReady(d?.ready??null)).catch(()=>{});
+ return ()=>controller.abort()},[]);
+ return <p role="status" className="delivery">{ready===null?'Versandstatus der Website unbekannt.':ready?'Der Versand ist auf der Website eingerichtet.':'Der Versand ist noch inaktiv. Dafür braucht die Website eine Empfängeradresse, einen verifizierten Absender und eine serverseitige Versandkonfiguration.'}</p>
+}
+export default function SiteTextEditor({settings,onChange,area}:{settings:Settings;onChange:(settings:Settings)=>void;area:Area}){
+ const copy=siteCopy(settings);
+ function field(key:'brand'|'aboutTitle'|'aboutText'|'contactEmail'|'inquiryEmail'|'watchNote'|'footerNote',title:string,rows=0){
+  const props={value:settings[key]||'',onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>onChange({...settings,[key]:e.target.value})};
+  return <label className="field"><span>{title}</span>{rows?<textarea {...props} rows={rows}/>:<input {...props} type={key.endsWith('Email')?'email':'text'}/>}</label>
+ }
+ function line(key:string){
+  const props={value:copy[key]||'',maxLength:6000,onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>onChange({...settings,pageCopy:{...settings.pageCopy,[key]:e.target.value}})};
+  return <label key={key} className="field"><span>{names[key]||labels.get(key)}</span>{/Intro|Text|Process|PrivacyNote|NoResults|Empty/.test(key)?<textarea {...props} rows={key.endsWith('Text')?5:3}/>:<input {...props}/>}</label>
+ }
+ return <div className="site-text-editor">{areas[area].map((id,i)=>
+  <details key={id} className="panel copy-group" open={i===0&&area!=='watches'&&area!=='articles'||undefined}>
+   <summary><span><strong>{titles[id]}</strong></span><span aria-hidden="true">+</span></summary>
+   <div className="copy-fields">
+    {id==='footer'&&<>{field('brand','Name in Fußzeile und Browsertitel')}{field('footerNote','Text der Fußzeile',2)}</>}
+    {id==='about'?<>
+     {field('aboutTitle','Leitsatz auf Startseite und About')}
+     {field('aboutText','Meine Geschichte',9)}
+     <p>Die Startseite übernimmt automatisch einen kurzen Auszug aus dem ersten Absatz.</p>
+     <details className="extras"><summary>Seitentitel und Startseitenlink</summary>{copyKeys.about.slice(0,4).map(line)}</details>
+     <details className="extras"><summary>Motivation und Auswahl</summary>{copyKeys.about.slice(4,8).map(line)}</details>
+     <details className="extras"><summary>Kontakt</summary>{field('contactEmail','Öffentliche E-Mail-Adresse')}{line('contactAction')}</details>
+    </>:copyKeys[id].map(line)}
+    {id==='boutique'&&field('watchNote','Hinweis unter den Uhren',2)}
+    {id==='inquiries'&&<>{field('inquiryEmail','Empfängeradresse für Anfragen (intern)')}<Delivery/></>}
+    {id==='faq'&&<FAQEditor settings={settings} onChange={onChange}/>}
+   </div>
+  </details>)}</div>
 }

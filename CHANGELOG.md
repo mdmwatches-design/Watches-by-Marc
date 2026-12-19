@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 19. Dezember 2026 · Version 125 · Verwaltung nach Website-Bereichen
+
+Version 124 ersetzt die frühere Bereichsliste durch eine Übersicht mit dem ersten Titelbild, Uhren und Artikeln des CMS-Entwurfs. Die Fotos führen in den passenden Editor. Die Navigation, die Felder für Seitentexte und die englische Textauswahl orientieren sich an der aktiven Website. Uhrenkabinett, Collectibles, Markenwelt, „Neu eingetroffen“ und nicht mehr verwendete Einleitungen sind ausgeblendet. Die Daten bleiben erhalten. Mediathek und Bildauswahl haben eine Suche. Die Vorschau öffnet den zur Auswahl passenden gespeicherten Stand. Vor dem Übernehmen aller Änderungen gibt es eine Bestätigung. Version 125 richtet die Kartenbilder bündig aus und verwendet die Modellnamen und Preisformatierung der Boutique.
+
+149 Einzeltests und 160 CMS-Integrationsprüfungen bestanden. Typprüfung und Produktionsbuild erfolgreich. Die lokale Prüfung umfasste zwölf Besucherseiten je Sprache. Auf der privaten Website wurden im Desktopbrowser alle Verwaltungsbereiche, Bildauswahl, Suche, FAQ, die Smartphone-Vorschau des Titelbilds und die Breitling-Detailvorschau geprüft. Die mobile Bedienung der Verwaltung wurde nicht auf einem separaten Gerät getestet. Schreibvorgänge wurden ausschließlich mit isolierten Testdaten geprüft. Die Versandkonfiguration blieb unverändert.
+
+Privater Sites-Commit `2fd38e7ca80e950ffe41c3214f0cfd96cf863666`.
+
 ## 18. Dezember 2026 · Version 123 · Quarzgrau und Kupfer
 
 Version 122 vereinheitlicht die Farben der deutsch- und englischsprachigen Besucherseiten. Quarzgrau rahmt die Website ein. Kaschmirgrau trennt Boutique und Einstiege von den Leseflächen in Papierweiß. Karten und Eingabefelder sind porzellanfarben. Midnight Ink und zwei Kupfertöne sorgen für Kontrast. Das Tapisserie-Relief im About-Einstieg bleibt sichtbar. Version 123 verbessert die Lesbarkeit der deaktivierten Schaltfläche „Anfrage senden“. Beide Änderungen lassen Bildmaterial, CMS-Inhalte, Administration und Zugriffsrechte unverändert.

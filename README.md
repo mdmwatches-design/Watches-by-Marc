@@ -1,6 +1,6 @@
 # Watches by Marc
 
-**Version 123 · privat aktiviert am 18. Dezember 2026 · Quarzgrau und Kupfer**
+**Version 125 · privat aktiviert am 19. Dezember 2026 · Verwaltung nach Website-Bereichen**
 
 Die Gestaltungsänderung ist in [DESIGN.md](DESIGN.md) dokumentiert. Die CMS-Sicherung und die historischen Prüfsummen gehören weiterhin zum [ursprünglichen Export V104](https://github.com/mdmwatches-design/Watches-by-Marc/tree/fba190f50f59eece32789bab586d99c7e98fb2a8).
 
@@ -38,7 +38,7 @@ Für die Entwicklung den laufenden Server zuerst stoppen und `pnpm dev` verwende
 | migration/ | Getrennte lokale Import- und Prüfhilfen. Keine automatische Veröffentlichung |
 | docs/original/ | Unveränderte frühere README und Git-Ignore-Regeln sowie SHA-256 aller 273 Quelldateien |
 | docs/versionen.tsv | Zuordnung der ersten 104 gespeicherten Versionen zu Commits und geänderten Dateien |
-| design-reviews/, weitere ältere Markdown-Dateien | Historische Entwürfe und Prüfberichte. Maßgeblich sind Version 123 und DESIGN.md |
+| design-reviews/, weitere ältere Markdown-Dateien | Historische Entwürfe und Prüfberichte. Maßgeblich sind Version 125 und DESIGN.md |
 
 Die Laufzeit verwendet React 19.2.6, Vinext 1.0.0-beta.5, Next 16.3.4 als Abhängigkeit, Vite 8.0.13, TypeScript, Drizzle und Wrangler 4.92.0. Alle aufgelösten Paketversionen stehen in pnpm-lock.yaml. Die npm-Bezeichnung des ursprünglichen Starters bleibt erhalten.
 
@@ -50,6 +50,14 @@ Die Laufzeit verwendet React 19.2.6, Vinext 1.0.0-beta.5, Next 16.3.4 als Abhän
 - `/media/:id` liefert Bilder aus BUCKET. `/admin`, die Prüfseiten und die Admin-API setzen die passende Anmeldung voraus. `?preview=1` ist geschützt.
 - D1 speichert die redaktionelle Revision in `cms_content`, Medienmetadaten in `cms_media` und die Kontobindung in `cms_owner`. Beim Import startet der Entwurf als Kopie der Veröffentlichung. Ein separater älterer Arbeitsstand wird damit nicht wiederhergestellt.
 - Die Anwendung erzeugt bei konfiguriertem Versand die Tabelle `inquiry_limits`. Der Live-Endpunkt meldete beim Export `ready: false`. Es wurde keine Anfrage verschickt.
+
+## Inhalte pflegen
+
+Unter `/admin` das Titelbild, eine Uhr oder einen Artikel auf der Übersicht anklicken. Alle Einträge einschließlich Entwürfen sind über Boutique und „If you would ask me“ erreichbar. Die jeweilige Seite enthält auch ihre Such- und Einführungstexte. FAQ und Kontakt befinden sich unter About. Die Mediathek zeigt hochgeladene Bilder. Fest mitgelieferte Fotos sind beim jeweiligen Eintrag zu finden.
+
+„Entwurf speichern“ sichert den gesamten Bearbeitungsstand. Die Vorschau öffnet die zuletzt gespeicherte Fassung für den gewählten Bereich. Bei Uhren ist die Detailvorschau erst möglich, wenn „Auf der Website anzeigen“ im gespeicherten Entwurf gesetzt ist. Ein gespeicherter Artikel lässt sich auch als Entwurf einzeln prüfen. „Website aktualisieren“ übernimmt nach Bestätigung alle vorgemerkten Änderungen gemeinsam. Die Zugriffsrechte der Website bleiben dabei erhalten.
+
+Frühere Bereiche wie das Uhrenkabinett sind aus der Bedienoberfläche entfernt. Bestehende Felder und Datensätze bleiben im CMS erhalten. Der JSON-Export am Seitenende enthält auch diese Daten und die Bildverweise. Die eigentlichen Bilddateien sind separat zu sichern.
 
 ## Entwicklung
 
@@ -66,4 +74,4 @@ pnpm build
 node tests/cms.integration.mjs
 ```
 
-Der zusätzliche Befehl `node migration/verify.mjs` ist für die unveränderte Exportversion 104 vorgesehen. Er prüft auch den damaligen Quellcode und meldet in Version 123 erwartungsgemäß Änderungen am Quellcode und der Startseite. Die historischen Prüfsummen bleiben erhalten. Für eine geplante Migration [Betriebsanleitung](docs/BETRIEB.md), [Exportprotokoll](docs/EXPORT.md), [Design](DESIGN.md), [Regeln für KI](AGENTS.md) und [Historie](CHANGELOG.md) beachten.
+Der zusätzliche Befehl `node migration/verify.mjs` ist für die unveränderte Exportversion 104 vorgesehen. Er prüft auch den damaligen Quellcode und meldet in Version 125 erwartungsgemäß Änderungen am Quellcode und der Startseite. Die historischen Prüfsummen bleiben erhalten. Für eine geplante Migration [Betriebsanleitung](docs/BETRIEB.md), [Exportprotokoll](docs/EXPORT.md), [Design](DESIGN.md), [Regeln für KI](AGENTS.md) und [Historie](CHANGELOG.md) beachten.

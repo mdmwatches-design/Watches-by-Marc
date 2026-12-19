@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 123
+# Watches by Marc · Gestaltung der Version 125
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -19,7 +19,7 @@ In CSS gilt der Punkt als Dezimalzeichen. Die genauen Einzelregeln, darunter abw
 
 ## Farbrollen und Oberflächen
 
-Die Website verwendet das Farbkonzept „Quarzgrau und Kupfer“. Das Attribut `data-wbm-theme="quartz"` auf dem HTML-Element aktiviert die Farben in `public/heritage-tokens.css`. Die Verwaltung behält ihre bisherigen Standardwerte. Die öffentlichen Seiten verwenden dieselben Farbrollen in beiden Sprachen.
+Die Website verwendet das Farbkonzept „Quarzgrau und Kupfer“. Das Attribut `data-wbm-theme="quartz"` auf dem HTML-Element aktiviert die Farben in `public/heritage-tokens.css`. Die Verwaltungsansicht verwendet über `:root:has(.cms)` dieselbe Palette. Die öffentlichen Seiten verwenden dieselben Farbrollen in beiden Sprachen.
 
 | Verwendung | Wert |
 | --- | --- |
@@ -53,6 +53,18 @@ Der Header verwendet `public/ornaments/micro-quartz.svg` bei 65 % Deckkraft, mob
 - **About-Teaser** auf der Startseite zeigt aus dem ersten Absatz höchstens zwei Sätze mit einem Richtwert von 160 Zeichen. Nach einem vollständigen Satz steht kein zusätzliches Auslassungszeichen. Ist schon der erste Satz zu lang, endet der Auszug an einer Wortgrenze mit „ …“. Der Link „Mehr über Watches by Marc“ führt zu `/about`. Für alle Bildschirmbreiten gilt derselbe Text mit natürlichem Umbruch. Der vollständige CMS-Text bleibt erhalten.
 - **Journal und About** verwenden die Überlagerungen aus ivory-noir.css. Die Regeln des Reading Room für das Journal stehen weiter unten. Das große About-Intro und die FAQ-Aufklappfelder behalten ihre Abstände. Einzelartikel haben eigene Metadaten und Links. Das Journal-Mosaik bleibt als Modul erhalten. Die Startseitenantwort von Version 104 entfernt die frühere Journal-Sektion.
 - **Anfragen und Verwaltung** verwenden die bestehenden Formulare, Statusmeldungen, Fotoauswahl und Validierung. Die Adminansicht besitzt ein eigenes Stylesheet in `app/admin/admin.css`. Vorschau, Veröffentlichung und Entwurf bleiben getrennt.
+
+### Verwaltung
+
+Die Übersicht unter `/admin` nutzt die CMS-Entwurfsdaten. Sie zeigt das erste Titelmotiv der Startseite, bis zu fünf Uhren und drei Artikel in der Sortierung der Website. Entwürfe sind als solche gekennzeichnet. Die Karten öffnen direkt den passenden Editor. Fotos stehen jeweils an der Oberkante, kurze und lange Titel beginnen auf derselben Höhe. Die Karten übernehmen die Preisformatierung und die Kennzeichnung der Modellporträts aus der Boutique.
+
+Die Kopfzeile verwendet Quarzgrau mit Tapisserie-Relief und die kupferfarbene Wortmarke. Die aktive Seite ist unterstrichen. Bis 1060 px ersetzt ein Auswahlfeld die horizontale Navigation. Liste und Einzelbearbeitung haben dort eigene Ansichten. Bis 760 px stehen zwei Uhren nebeneinander, Artikel untereinander.
+
+- Auf der Startseite wird jeweils ein Titelmotiv mit Desktop- oder Smartphone-Vorschau bearbeitet. Die Themenzeile liegt darunter.
+- Boutique und „If you would ask me“ enthalten Suchfelder, Sichtbarkeitsfilter und die Texte der jeweiligen Seite. Bilder, weitere Angaben und Verknüpfungen sind aufklappbar.
+- About bündelt Geschichte, Startseitenauszug, Motivation, Auswahl, Kontakt und FAQ. Anfragen zeigt die interne Empfängeradresse und den Versandstatus der aktiven Website.
+- Kopf & Fuß enthält Wortmarke, Navigation und Fußzeile. Mediathek und Englisch sind gemeinsame Werkzeuge. Export und Neuladen liegen am Seitenende.
+- `app/admin/sections.mjs` legt aktive Textfelder, Listenreihenfolge und Vorschauziele fest. Bei neuen Bereichen die deutsche Bearbeitung und die englische Textauswahl zusammen prüfen. Das Ausblenden historischer Felder darf die gespeicherten Werte nicht löschen.
 
 ### Premium-Galerie
 

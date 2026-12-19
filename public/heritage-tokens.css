@@ -78,8 +78,8 @@
   --color-success-surface: #E8F2ED;
 }
 
-/* Public pages only. Keep the administration palette and status messages independent. */
-:root[data-wbm-theme="quartz"] {
+/* The editorial workspace and visitor pages share the approved palette. */
+:root[data-wbm-theme="quartz"], :root:has(.cms) {
   --palette-gallery: #F8F6F1;
   --palette-mineral: #E4E0DA;
   --palette-white: #FDFCF9;
