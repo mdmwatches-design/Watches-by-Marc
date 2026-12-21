@@ -1,0 +1,30 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {renderHeader} from '../public/header-brand.mjs';
+
+const options={page:'journal',language:'de',preview:false,switcher:'',alternateURL:'/journal?lang=en'};
+test('masthead has one navigation, the existing wordmark, no search and real destinations',()=>{
+ const html=renderHeader({},options);
+ assert.equal((html.match(/<nav /g)||[]).length,1);
+ assert.equal((html.match(/class="maison-wordmark-name"/g)||[]).length,2);
+ assert.match(html,/aria-controls="primary-navigation" aria-expanded="false" hidden/);
+ assert.match(html,/id="primary-navigation"/);
+ assert.doesNotMatch(html,/<input|role="search"/);
+ for(const target of ['/#uhren','/about','/journal','/anfragen'])assert(html.includes('href="'+target+'"'));
+ assert.match(html,/href="\/journal" aria-current="page"/);
+});
+test('draft navigation and mobile language link retain their destinations and escape CMS copy',()=>{
+ const html=renderHeader({pageCopy:{navJournal:'A & B <test>'}},{...options,language:'en',preview:true,alternateURL:'/journal?preview=1&lang=de'});
+ for(const target of ['/?preview=1#uhren','/about?preview=1','/journal?preview=1','/anfragen?preview=1'])assert(html.includes('href="'+target+'"'));
+ assert(html.includes('A &amp; B &lt;test&gt;'));
+ assert.match(html,/data-language="de" href="\/journal\?preview=1&amp;lang=de"[^>]+>EN<\/a>/);
+});
+test('mobile language target is exempt from rewriting ordinary same-language links',()=>{
+ for(const language of ['de','en']){
+  const next=language==='de'?'en':'de';
+  const html=renderHeader({},{...options,language,alternateURL:'/journal?lang='+next});
+  const mobile=html.match(/<a class="mobile-language"[^>]+>/)[0];
+  assert(mobile.includes('href="/journal?lang='+next+'"'));
+  assert(mobile.includes('data-no-translate'));
+ }
+});

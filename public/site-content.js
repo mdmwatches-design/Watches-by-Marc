@@ -2,7 +2,7 @@ import {mountCinematicHero} from './cinematic-hero.mjs';
 import {startLanguage} from './i18n/browser.mjs';
 startLanguage();
 import {mountInquiries} from './inquiries.mjs';
-import {headerBrand} from './header-brand.mjs';
+import {mountHeaderMenu} from './header-menu.mjs?v=2';
 import {siteCopy} from './site-copy.mjs';
 import {mountCabinetPortrait} from './cabinet.mjs';
 import {enhanceArticle} from '/article.mjs';
@@ -15,9 +15,7 @@ import {mountCollectibles} from '/collectibles.mjs';
 'use strict';const {content:c,preview,page='home',productId,articleId,cabinetId}=JSON.parse(document.getElementById('site-data').textContent);const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));const paragraphs=t=>String(t).split(/\n\s*\n/).filter(Boolean).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('');const image=(p,cls='')=>p?`<img class="${cls}" src="${esc(p.url)}" alt="${esc(p.alt)}" loading="lazy">`:'';const $=s=>document.querySelector(s);
 const copy=siteCopy(c.settings);
 document.title=c.settings.brand+' — Uhren & andere Obsessionen';document.querySelectorAll('body>footer .logo').forEach(el=>{el.textContent=c.settings.brand;el.href='/'+(preview?'?preview=1':'')});$('body>footer p').textContent=c.settings.footerNote;$('body>footer').insertAdjacentHTML('beforeend','<a class="admin-link" href="/admin">Verwaltung ↗</a>');
-const headerLogo=$('body>header .logo');if(headerLogo)headerLogo.outerHTML=headerBrand(c.settings,preview);
-const homeURL='/'+(preview?'?preview=1':'');const boutiqueURL=homeURL+'#uhren';document.querySelectorAll('header nav a').forEach(a=>{const target=a.getAttribute('href');if(target==='#quartett'){a.remove();return;}if(target==='#uhren'||target===homeURL+'#uhren'){a.href=boutiqueURL;a.textContent=copy.navBoutique;if(page==='home'||page==='boutique')a.setAttribute('aria-current','page')}else if(target==='#journal'){a.href='/journal'+(preview?'?preview=1':'');a.textContent=copy.navJournal;if(page==='journal'||page==='article')a.setAttribute('aria-current','page')}else if(target?.startsWith('#')){a.href=homeURL+target;if(target==='#quartett')a.textContent=copy.navCabinet}});
-$('.header-note').textContent=copy.headerNote;
+mountHeaderMenu(document.querySelector('body > header.tapisserie-header'));
 if(page==='inquiries'){document.title=copy.navInquiries+' — '+c.settings.brand;mountInquiries(preview);return}
 if(page==='about'){document.title=copy.aboutPageTitle+' — '+c.settings.brand;if(preview)document.body.insertAdjacentHTML('afterbegin','<aside class="preview-banner">Entwurfsvorschau · <a href="/admin">Zur Verwaltung</a></aside>');return}
 if(page==='cabinet'){const e=c.objects.find(e=>e.id===cabinetId);if(e){document.title=[e.brand,e.model].filter(Boolean).join(' ')+' — Das Uhrenkabinett';const controller=mountCabinetPortrait(e);window.addEventListener('pagehide',ev=>{if(!ev.persisted)controller.destroy()},{once:true})}return}

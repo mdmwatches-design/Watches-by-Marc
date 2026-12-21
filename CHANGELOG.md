@@ -1,5 +1,15 @@
 # Entwicklung von Watches by Marc
 
+## 21. Dezember 2026 · Version 132 · Schwebender Header mit Original-Logo
+
+Die private Website verwendet den schwebenden Header in Quarzgrau mit Tapisserie, der zweizeiligen DM-Sans-Wortmarke, Kupferlinie und einer feinen Kontur für die Anfrage. Auf der Startseite liegt er über dem Hero, auf Unterseiten behält er seinen eigenen Platz. Die Bühne berücksichtigt die bisherige Höhe des Seitenkopfs. Die Bildpositionen bleiben im CMS. Kein Suchfeld im Header. Suche und Filter der Boutique bleiben erhalten.
+
+Die Quellbäume der Versionen 127 bis 129 waren identisch. Version 130 führte den Header mit gemeinsamer Navigation ein. Version 131 schützte das mobile Sprachziel vor dem Umschreiben durch die Seitensprache. In Version 132 steuert CSS die Sichtbarkeit der Menütaste unmittelbar beim Größenwechsel. Auf kleinen Bildschirmen zeigt sie die vier Navigationsziele an. Ohne JavaScript bleiben die Links sichtbar. Keine Änderung an Zugang, CMS-Daten, Fotos oder Abhängigkeiten.
+
+152 Einzeltests, 199 CMS-Integrationsprüfungen, Typprüfung und Produktionsbuild bestanden. Zwölf Seiten je Sprache mit den gebauten Dateien geprüft. Im Browser wurden Menü, Escape, Sprachwechsel in beide Richtungen und die Navigation geprüft. Die abschließende Layoutprüfung der privaten Website in Chrome meldete auf zehn Seiten bei jeweils 25 simulierten Fenstergrößen von 320 bis 1920 px keine Auffälligkeiten. Kein Test auf physischen Mobilgeräten.
+
+Privater Sites-Commit `971da4719adcab0d25e8273c59542c46cfdd94c6`.
+
 ## 19. Dezember 2026 · Version 127 · iPhone-Safari-Randflächen
 
 Die Änderungen aus GitHub `67eebd5` an `app/site-response.ts` und `public/safari-edge.css` wurden unverändert privat aktiviert. Die Seiten setzen `viewport-fit=cover` und die Browserfarbe `#49433F`. Auf schmalen WebKit-Ansichten bis 760 CSS-Pixeln sind die Randflächen quarzgrau und der Hauptbereich bleibt hell. Keine Änderungen an CMS-Daten oder Zugriffsrechten.

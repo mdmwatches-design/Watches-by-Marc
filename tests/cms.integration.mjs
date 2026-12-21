@@ -68,6 +68,16 @@ try{
  for(const lang of ['de','en']){
   const html=await (await expectStatus(hit('/about?lang='+lang+'&q=Omega'),200)).text();
   assert(html.includes('href="/about-tapisserie.css?v=compact-language-1"'));checks++;
+  const header=html.match(/<header class="tapisserie-header">([\s\S]*?)<\/header>/)[1];
+  assert(html.includes('href="/masthead.css?v=2"'));checks++;
+  assert.equal((header.match(/class="maison-wordmark-name"/g)||[]).length,2);checks++;
+  assert(!header.includes('<input'));checks++;
+  assert(header.includes('aria-controls="primary-navigation"'));checks++;
+  const mobile=header.match(/class="mobile-language" data-language="(de|en)" href="([^"]+)"/);
+  assert.equal(mobile[1],lang==='de'?'en':'de');checks++;
+  const destination=new URL(mobile[2].replaceAll('&amp;','&'),'https://site.test');
+  assert.equal(destination.searchParams.get('q'),'Omega');checks++;
+  assert.equal(destination.searchParams.get('lang'),mobile[1]);checks++;
   const switcher=html.match(/<div class="language-switch"[^>]*>(.*?)<\/div>/s)[1];
   const links=[...switcher.matchAll(/<a ([^>]+)>(DE|EN)<\/a>/g)];
   assert.equal(links.length,2);checks++;
