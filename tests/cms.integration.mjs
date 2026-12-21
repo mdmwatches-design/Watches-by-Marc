@@ -69,7 +69,7 @@ try{
   const html=await (await expectStatus(hit('/about?lang='+lang+'&q=Omega'),200)).text();
   assert(html.includes('href="/about-tapisserie.css?v=compact-language-1"'));checks++;
   const header=html.match(/<header class="tapisserie-header">([\s\S]*?)<\/header>/)[1];
-  assert(html.includes('href="/masthead.css?v=2"'));checks++;
+  assert(html.includes('href="/masthead.css?v=full-width-1"'));checks++;
   assert.equal((header.match(/class="maison-wordmark-name"/g)||[]).length,2);checks++;
   assert(!header.includes('<input'));checks++;
   assert(header.includes('aria-controls="primary-navigation"'));checks++;
@@ -142,5 +142,14 @@ try{
  const heroPreview=await (await hit('/?preview=1',{headers:owner})).text();assert(heroPreview.includes('Hero Verwaltungscheck'));assert(heroPreview.includes('Eigenes Hero-Motiv'));checks+=2;
  assert(!(await (await hit('/')).text()).includes('Hero Verwaltungscheck'));checks++;
  await expectStatus(write(heroDraft,heroSaved.revision,'publish'),200);assert((await (await hit('/')).text()).includes('Hero Verwaltungscheck'));checks++;await expectStatus(hit(derivative.url),200);const originalAfter=await expectStatus(hit(upload.url,{headers:owner}),200);assert.deepEqual(Buffer.from(await originalAfter.arrayBuffer()),png);checks++;
+ // The same versioned, full-width masthead serves every visitor route in both languages.
+ for(const lang of ['de','en'])for(const page of ['/','/journal','/about','/anfragen','/journal/original-essay','/uhren/fresh-watch']){
+  const html=await (await expectStatus(hit(page+'?lang='+lang),200)).text();
+  assert.match(html,/href="\/masthead\.css\?v=full-width-1"/);
+  assert.equal((html.match(/<header class="tapisserie-header">/g)||[]).length,1);
+  assert.match(html,/<\/header>\s*<main(?:\s[^>]*)?>/);
+  assert.match(html,new RegExp('<html lang="'+lang+'"'));
+  checks+=4;
+ }
  console.log('PASS: '+checks+' integration checks (owner access, CSRF, drafts, publishing, conflicts, uploads, private images, safe rendering, admin route).');
 }finally{await mf.dispose()}

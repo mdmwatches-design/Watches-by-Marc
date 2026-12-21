@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 21. Dezember 2026 · Version 133 · Durchgehender Header
+
+Der gemeinsame Header läuft auf Startseite, Journal, About, Anfragen sowie Detailseiten über die gesamte Breite im normalen Seitenfluss. Außenabstand, Rahmen, Rundungen, Schatten und die Überlagerung des Hero entfallen; der Hero erhält seine ursprünglichen Mindesthöhen zurück. Das mobile Menü schließt über die gesamte Breite an, sichere Bildschirmränder sind Teil der Kopfzeile. Das bestehende Quarzgrau/Kupfer-Konzept mit zweizeiliger Wortmarke bleibt bestehen. Tapisserie-Deckkraft 20 %, bis 760 px 14,4 %. Unveränderte Navigation, Sprachlogik, CMS-Daten, Fotos, Abhängigkeiten und Zugriffsrechte.
+
+153 Einzeltests, 259 CMS-Integrationsprüfungen, Typprüfung und Produktionsbuild bestanden. Sechs Besucherrouten in Deutsch und Englisch auf die gemeinsame Kopfzeile geprüft. Die aktive private Website in Chrome bei 1348 px Inhaltsbreite visuell geprüft: Startseite und Journal ohne Lücke am Header, Hero beginnt direkt unter der 96 px hohen Kopfzeile, kein horizontaler Überlauf. Die lokale Browser-Vorschau war wegen fehlender Preview-Infrastruktur nicht verfügbar; neue mobile und Tablet-Sichtprüfungen sowie iPhone-Safari auf einem physischen Gerät stehen aus.
+
+Privater Sites-Commit `807f24f3c875627c98ada820cf1826c527705a71`.
+
 ## 21. Dezember 2026 · Version 132 · Schwebender Header mit Original-Logo
 
 Die private Website verwendet den schwebenden Header in Quarzgrau mit Tapisserie, der zweizeiligen DM-Sans-Wortmarke, Kupferlinie und einer feinen Kontur für die Anfrage. Auf der Startseite liegt er über dem Hero, auf Unterseiten behält er seinen eigenen Platz. Die Bühne berücksichtigt die bisherige Höhe des Seitenkopfs. Die Bildpositionen bleiben im CMS. Kein Suchfeld im Header. Suche und Filter der Boutique bleiben erhalten.
