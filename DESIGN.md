@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 133
+# Watches by Marc · Gestaltung der Version 135
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -99,6 +99,15 @@ Der neueste Beitrag steht links mit großem Foto und rechts mit Rubrik, Übersch
 Die Artikelseite verwendet eine zentrierte Überschrift, die Bildvorgaben des CMS und eine Initiale am Textanfang. Lesegröße, Fortschrittsanzeige, Verweise und Beispielkennzeichnung bleiben erhalten. Die Leseliste speichert Artikelkennungen lokal unter `wbm-reading-list-v1` und bleibt von der Merkliste der Uhren getrennt.
 
 Die zusätzliche Datei `reading-room.css` folgt nur auf den Journal- und Artikelrouten nach `collection.css`. Im Browser bei 320, 390, 768, 1024, 1440 und 1920 px sowie mit vergrößerter Schrift prüfen. Besonders auf lange Titel und Rubriken, fehlende Fotos, Bildwechsel, Fokus, Lesezeichen und den Rücksprung zur Suche achten.
+
+### Responsive Listenansicht
+
+Filter, Ansichtswechsel, Uhren und Hinweis bilden in der Liste eine gemeinsame Spalte mit maximal 70 rem Breite. Die Galerie behält ihr eigenes Raster. Das quadratische Foto bleibt links, das Lesezeichen rechts oben neben der Marke. Die Geschichte öffnet sich unter der Uhr.
+
+- Ab 43 rem verfügbarer Katalogbreite steht die Bildsteuerung rechts unter den Daten. Das Foto nimmt die Höhe beider Zeilen ein, bis 224 px Seitenlänge.
+- Bei weniger Platz läuft die Bedienzeile unter Foto und Daten über die volle Kartenbreite.
+- Unter 30 rem Kartenbreite stehen Marke und Status untereinander. Pfeile und Bildzähler ersetzen die einzelnen Bildmarkierungen. Die Wischgeste bleibt erhalten.
+- Unter 17 rem Katalogbreite folgen die Daten unter dem Foto. Bei sehr schmalen Karten bleibt das Buchsymbol mit zugänglicher Beschriftung erhalten.
 
 ## Kaskade der öffentlichen Seiten
 

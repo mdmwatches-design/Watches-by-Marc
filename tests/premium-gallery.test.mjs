@@ -73,3 +73,12 @@ test('gallery rows use the full card height and reserve square photos before dec
  assert.match(css,/\[data-view=gallery\]\[data-folio-layout=side\]>.folio-card.is-open \.folio-visual\s*\{[^}]*display:grid/);
  assert.match(css,/\[data-view=list\]>.folio-card.watch-card\s*\{[^}]*display:grid/);
 });
+
+test('collection strip translates CMS labels including trailing spaces and respects editorial overrides',()=>{
+ const t=createTranslator();
+ assert.equal(t('Versicherter Versand ').trim(),'Insured shipping');
+ assert.match(t('Einzelangebote. Bei Interesse einfach per E-Mail, Telefon oder Anfrageseite ein unverbindliches Angebot einholen.'),/^Each watch is offered individually.*enquiry page\.$/);
+ const region='Frankfurt am Main und Umgebung';
+ assert.equal(t(region),'Frankfurt am Main and the surrounding area');
+ assert.equal(createTranslator([{source:region,text:'Frankfurt area'}])(region),'Frankfurt area');
+});

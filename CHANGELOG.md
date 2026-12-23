@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 23. Dezember 2026 · Versionen 134 und 135 · Responsive Uhrenliste
+
+Filter, Merkliste, Ansichtswechsel, Uhren und Angebotshinweis sind in der Liste an gemeinsamen Außenkanten ausgerichtet. Breite Karten zeigen die Bedienzeile direkt unter den Uhrendaten. Auf schmalen Karten reicht sie über die ganze Breite. Version 135 vereinheitlicht die Position des Status unter dem Markennamen auf kleinen Bildschirmen, zeigt dort alle drei Hinweise und ergänzt die englische Übersetzung des Angebotshinweises. Keine Änderungen an CMS-Daten, Fotos, Berechtigungen oder Abhängigkeiten.
+
+154 Einzeltests, 259 CMS-Integrationsprüfungen, Typprüfung, Produktionsbuild und Prüfung der ausgelieferten Dateien bestanden. Startseite, fünf Uhrendetails, About, Anfragen, Journal und drei Artikel in Deutsch und Englisch im lokalen Testbestand geprüft. Der lokale Vorschau-Dienst war nicht verfügbar. Auf der privaten Website wurden in Chrome je 25 Fenstergrößen von 320 bis 1920 px in beiden Sprachen geprüft. Jeweils fünf Karten, kein horizontaler Seitenüberlauf und keine gemeldeten Kartenfehler. Bildwechsel und Geschichte in V134, Tastaturwechsel zwischen Liste und Galerie sowie mobile Statuszeilen in V135 geprüft. Bei bereits geöffneten Seiten war der aktualisierte englische Hinweis teilweise erst nach einem erneuten Sprachwechsel sichtbar. Keine physischen Geräte oder Safari geprüft.
+
+Privat aktiviert. Sites-Commit V134 `c2e21248604f4b10e1b340432b8fc92c662afd90`. Aktive V135 `31979a84a327645260bc8ff4e509d30a7ef2eb5e`.
+
 ## 21. Dezember 2026 · Version 133 · Durchgehender Header
 
 Der gemeinsame Header läuft auf Startseite, Journal, About, Anfragen sowie Detailseiten über die gesamte Breite im normalen Seitenfluss. Außenabstand, Rahmen, Rundungen, Schatten und die Überlagerung des Hero entfallen; der Hero erhält seine ursprünglichen Mindesthöhen zurück. Das mobile Menü schließt über die gesamte Breite an, sichere Bildschirmränder sind Teil der Kopfzeile. Das bestehende Quarzgrau/Kupfer-Konzept mit zweizeiliger Wortmarke bleibt bestehen. Tapisserie-Deckkraft 20 %, bis 760 px 14,4 %. Unveränderte Navigation, Sprachlogik, CMS-Daten, Fotos, Abhängigkeiten und Zugriffsrechte.
