@@ -4,7 +4,6 @@
 export const HEADING_ACCENTS = Object.freeze({
  heroTitle:['Charakters.','character.'],
  aboutTitle:['Zeit','time'],
- journalFeature:['vernünftigste.','most sensible choice.'],
  aboutStoryTitle:['Geschichte.','story.'],
  aboutSelectionTitle:['Auswahl.','selection.'],
  aboutMotivationTitle:['Motivation.','motivation.'],

@@ -1,5 +1,5 @@
 /* iPhone Safari / iOS WebKit: harmonize exposed browser-edge canvas
-   with the approved Frankfurt header and footer. Browser toolbars remain native.
+   with the approved black header and footer. Browser toolbars remain native.
    This intentionally uses no fixed overlay or scroll listener. */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 760px) {

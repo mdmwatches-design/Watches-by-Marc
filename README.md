@@ -1,6 +1,6 @@
 # Watches by Marc
 
-**Version 136 · Frankfurter Zeit · privat aktiviert am 24. Dezember 2026**
+**Version 137 · privat aktiviert am 24. Dezember 2026 · Aufbau von Version 135 mit der Farbpalette „Frankfurter Zeit“**
 
 Die Gestaltungsänderung ist in [DESIGN.md](DESIGN.md) dokumentiert. Die CMS-Sicherung und die historischen Prüfsummen gehören weiterhin zum [ursprünglichen Export V104](https://github.com/mdmwatches-design/Watches-by-Marc/tree/fba190f50f59eece32789bab586d99c7e98fb2a8).
 
@@ -38,15 +38,13 @@ Für die Entwicklung den laufenden Server zuerst stoppen und `pnpm dev` verwende
 | migration/ | Getrennte lokale Import- und Prüfhilfen. Keine automatische Veröffentlichung |
 | docs/original/ | Unveränderte frühere README und Git-Ignore-Regeln sowie SHA-256 aller 273 Quelldateien |
 | docs/versionen.tsv | Zuordnung der ersten 104 gespeicherten Versionen zu Commits und geänderten Dateien |
-| design-reviews/, weitere ältere Markdown-Dateien | Historische Entwürfe und Prüfberichte. Maßgeblich sind Version 136 und DESIGN.md |
+| design-reviews/, weitere ältere Markdown-Dateien | Historische Entwürfe und Prüfberichte. Maßgeblich sind Version 137 und DESIGN.md |
 
 Die Laufzeit verwendet React 19.2.6, Vinext 1.0.0-beta.5, Next 16.3.4 als Abhängigkeit, Vite 8.0.13, TypeScript, Drizzle und Wrangler 4.92.0. Alle aufgelösten Paketversionen stehen in pnpm-lock.yaml. Die npm-Bezeichnung des ursprünglichen Starters bleibt erhalten.
 
 ## Routen und Daten
 
-- `/` zeigt die Frankfurter Ortszeit, die Kollektion, den neuesten veröffentlichten Journalbeitrag und einen Auszug aus der About-Geschichte. `/boutique` leitet mit Status 307 auf `/#uhren` weiter. Parameter bleiben erhalten.
-- Die Kollektion beginnt mit einer alphabetisch sortierten Textliste. `/?view=gallery#uhren` öffnet die Fotogalerie, `/?saved=1#uhren` die lokale Merkliste. Die Produktbilder werden erst mit der Galerie oder der Detailansicht geladen.
-- `public/frankfurt-template.mjs`, `public/frankfurt-clock.mjs` und `public/frankfurt.css` bilden den Einstieg. Die Uhr verwendet die Browserzeit und die Zeitzone `Europe/Berlin`. Die öffentlichen Seiten laden die Schriften samt Schnitten aus `public/fonts/`. Dort liegen auch die Lizenzen.
+- `/` zeigt Hero, Katalog und einen kurzen Auszug aus der About-Geschichte. Den ganzen Text im CMS unter About pflegen. Die Startseite übernimmt den Einstieg automatisch. `/boutique` leitet mit Status 307 auf `/#uhren` weiter. Parameter bleiben erhalten.
 - `/uhren/:id` und `/boutique/:slug` öffnen die Produktansicht. `/journal`, `/journal/:slug`, `/about` und `/anfragen` sind eigene Seiten. `/kabinett/:slug` benötigt ein als Kabinettporträt markiertes Objekt.
 - Die Sprache folgt `?lang=de` bzw. `?lang=en` und dem Cookie `mdm_language`. Der englische Stand entsteht aus Wörterbuch, CMS und Übersetzungslogik.
 - `/media/:id` liefert Bilder aus BUCKET. `/admin`, die Prüfseiten und die Admin-API setzen die passende Anmeldung voraus. `?preview=1` ist geschützt.
@@ -55,9 +53,7 @@ Die Laufzeit verwendet React 19.2.6, Vinext 1.0.0-beta.5, Next 16.3.4 als Abhän
 
 ## Inhalte pflegen
 
-Unter `/admin` den Einstieg „Frankfurter Zeit“, eine Uhr oder einen Artikel auf der Übersicht anklicken. Alle Einträge einschließlich Entwürfen sind über Boutique und „If you would ask me“ erreichbar. Die jeweilige Seite enthält auch ihre Such- und Einführungstexte. FAQ und Kontakt befinden sich unter About. Die Mediathek zeigt hochgeladene Bilder. Fest mitgelieferte Fotos sind beim jeweiligen Eintrag zu finden.
-
-Im Bereich „Startseite“ lassen sich Ortsangabe, beide Titelzeilen, Einführung und Linktext ändern. Die Ortsangabe erscheint auch im Kontaktbereich. „Kopf & Fuß“ enthält die Kontaktüberschrift und den Linktext zum Anfrageformular. Historische Titelbilder und Folientexte bleiben im CMS erhalten. Das Zifferblatt läuft unabhängig von diesen Feldern.
+Unter `/admin` das Titelbild, eine Uhr oder einen Artikel auf der Übersicht anklicken. Alle Einträge einschließlich Entwürfen sind über Boutique und „If you would ask me“ erreichbar. Die jeweilige Seite enthält auch ihre Such- und Einführungstexte. FAQ und Kontakt befinden sich unter About. Die Mediathek zeigt hochgeladene Bilder. Fest mitgelieferte Fotos sind beim jeweiligen Eintrag zu finden.
 
 „Entwurf speichern“ sichert den gesamten Bearbeitungsstand. Die Vorschau öffnet die zuletzt gespeicherte Fassung für den gewählten Bereich. Bei Uhren ist die Detailvorschau erst möglich, wenn „Auf der Website anzeigen“ im gespeicherten Entwurf gesetzt ist. Ein gespeicherter Artikel lässt sich auch als Entwurf einzeln prüfen. „Website aktualisieren“ übernimmt nach Bestätigung alle vorgemerkten Änderungen gemeinsam. Die Zugriffsrechte der Website bleiben dabei erhalten.
 
@@ -78,4 +74,4 @@ pnpm build
 node tests/cms.integration.mjs
 ```
 
-Der zusätzliche Befehl `node migration/verify.mjs` ist für die unveränderte Exportversion 104 vorgesehen. Er prüft auch den damaligen Quellcode und meldet in Version 136 erwartungsgemäß Änderungen am Quellcode und der Startseite. Die historischen Prüfsummen bleiben erhalten. Für eine geplante Migration [Betriebsanleitung](docs/BETRIEB.md), [Exportprotokoll](docs/EXPORT.md), [Design](DESIGN.md), [Regeln für KI](AGENTS.md) und [Historie](CHANGELOG.md) beachten.
+Der zusätzliche Befehl `node migration/verify.mjs` ist für die unveränderte Exportversion 104 vorgesehen. Er prüft auch den damaligen Quellcode und meldet in Version 137 erwartungsgemäß Änderungen am Quellcode und der Startseite. Die historischen Prüfsummen bleiben erhalten. Für eine geplante Migration [Betriebsanleitung](docs/BETRIEB.md), [Exportprotokoll](docs/EXPORT.md), [Design](DESIGN.md), [Regeln für KI](AGENTS.md) und [Historie](CHANGELOG.md) beachten.

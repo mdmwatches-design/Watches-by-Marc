@@ -69,7 +69,7 @@ try{
   const html=await (await expectStatus(hit('/about?lang='+lang+'&q=Omega'),200)).text();
   assert(html.includes('href="/about-tapisserie.css?v=compact-language-1"'));checks++;
   const header=html.match(/<header class="tapisserie-header">([\s\S]*?)<\/header>/)[1];
-  assert(html.includes('href="/masthead.css?v=frankfurt-1"'));checks++;
+  assert(html.includes('href="/masthead.css?v=full-width-1"'));checks++;
   assert.equal((header.match(/class="maison-wordmark-name"/g)||[]).length,2);checks++;
   assert(!header.includes('<input'));checks++;
   assert(header.includes('aria-controls="primary-navigation"'));checks++;
@@ -89,15 +89,10 @@ try{
   }
  }
  // Shared showroom, catalog routes and immutable first-publication dates.
- const oldBoutique=await expectStatus(hit('/boutique?lang=en&q=Omega',{redirect:'manual'}),307);assert.equal(oldBoutique.headers.get('location'),'https://site.test/?lang=en&q=Omega#uhren');checks++;const homeHTML=await (await expectStatus(hit('/'),200)).text();assert(!homeHTML.includes('id="journal"'));assert(homeHTML.includes('data-wbm-theme="frankfurt"'));checks++;
- for(const name of ['heritage-tokens','heritage','ivory-noir','inquiries','refinement']){
-  assert(homeHTML.includes('href="/'+name+'.css?v=frankfurt-1"'));checks++;
+ const oldBoutique=await expectStatus(hit('/boutique?lang=en&q=Omega',{redirect:'manual'}),307);assert.equal(oldBoutique.headers.get('location'),'https://site.test/?lang=en&q=Omega#uhren');checks++;const homeHTML=await (await expectStatus(hit('/'),200)).text();assert(!homeHTML.includes('id="journal"'));assert(homeHTML.includes('data-wbm-theme="quartz"'));checks++;
+ for(const name of ['heritage-tokens','heritage','ivory-noir','inquiries','cinematic-hero']){
+  assert(homeHTML.includes('href="/'+name+'.css?v=bronze-137"'));checks++;
  }
- assert.match(homeHTML,/<meta name="theme-color" content="#111214">/);
- assert(homeHTML.includes('class="fz-intro"')&&homeHTML.includes('id="fz-hands"')&&!homeHTML.includes('class="cinematic-hero"'));
- assert(homeHTML.includes('class="fz-footer"')&&homeHTML.includes('href="/frankfurt.css?v=1"'));
- assert(homeHTML.includes('data-saved-link')&&homeHTML.includes('href="#uhren"'));
- assert(!homeHTML.includes('src="https://fonts.googleapis.com'));checks+=5;
  assert(homeHTML.includes('<header class="tapisserie-header">'));checks+=2;await expectStatus(hit('/boutique/'+watch.id),200);await expectStatus(hit('/boutique/not-found'),404);await expectStatus(hit('/boutique?preview=1',{redirect:'manual'}),307);await expectStatus(hit('/?preview=1'),403);
  assert(resaved.content.watches.every(e=>!e.publishedAt&&e.publicationDateMissing));checks++;
  const next=structuredClone(resaved.content);const newWatch={...next.watches[0],id:'fresh-watch',slug:'fresh-model',model:'Testmodell',brand:'Testmarke',published:true,publishedAt:'1900-01-01T00:00:00.000Z',publicationDateMissing:false};next.watches.push(newWatch);
@@ -136,7 +131,7 @@ try{
  const derivative=await (await expectStatus(hit('/api/admin/media',{method:'POST',headers:{...owner,Origin:'https://site.test','Content-Type':'image/png','X-File-Name':'view.png'},body:png}),201)).json();await expectStatus(hit(derivative.url),404);
  heroPhoto.framing={heroMobile:{fit:'cover',x:85,y:35},card:{fit:'contain',x:50,y:50}};heroPhoto.variants=[{url:derivative.url,width:640,height:480}];
  heroDraft.settings.heroImages=[heroPhoto,null,heroPhoto];
- heroDraft.settings.pageCopy={...heroDraft.settings.pageCopy,heroSlide1Title:'Hero Verwaltungscheck',heroSlide3Text:'Dritter Kurztext',dialTitle:'Frankfurt Test',dialAccent:'Beispiel <Text>'};
+ heroDraft.settings.pageCopy={...heroDraft.settings.pageCopy,heroSlide1Title:'Hero Verwaltungscheck',heroSlide3Text:'Dritter Kurztext'};
  const heroUnknown=structuredClone(heroDraft);heroUnknown.settings.heroImages[0].url='/media/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';await expectStatus(write(heroUnknown,heroState.revision,'save'),400);
  const badFocus=structuredClone(heroDraft);badFocus.settings.heroImages[0].framing.card.x=101;await expectStatus(write(badFocus,heroState.revision,'save'),400);
  const unknownVariant=structuredClone(heroDraft);unknownVariant.settings.heroImages[0].variants[0].url='/media/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';await expectStatus(write(unknownVariant,heroState.revision,'save'),400);
@@ -144,16 +139,16 @@ try{
  const heroNoAlt=structuredClone(heroDraft);heroNoAlt.settings.heroImages[0].alt='';await expectStatus(write(heroNoAlt,heroState.revision,'publish'),400);
  const heroSaved=await (await expectStatus(write(heroDraft,heroState.revision,'save'),200)).json();
  const heroReloaded=await (await hit('/api/admin/content',{headers:owner})).json();assert.deepEqual(heroReloaded.draft.settings.heroImages,heroDraft.settings.heroImages);assert.equal(heroReloaded.draft.settings.pageCopy.heroSlide3Text,'Dritter Kurztext');checks+=2;
- const heroPreview=await (await hit('/?preview=1',{headers:owner})).text();assert.match(heroPreview,/<h1>Frankfurt Test <em>Beispiel &lt;Text&gt;<\/em><\/h1>/);
- assert.doesNotMatch(heroPreview,/<img[^>]*alt="Eigenes Hero-Motiv"/);
- assert(!(await (await hit('/')).text()).includes('Frankfurt Test'));checks+=3;
- assert(heroPreview.includes('Hero Verwaltungscheck'));assert(heroPreview.includes('Eigenes Hero-Motiv'));checks+=2;
+ const heroPreview=await (await hit('/?preview=1',{headers:owner})).text();assert(heroPreview.includes('Hero Verwaltungscheck'));assert(heroPreview.includes('Eigenes Hero-Motiv'));checks+=2;
  assert(!(await (await hit('/')).text()).includes('Hero Verwaltungscheck'));checks++;
  await expectStatus(write(heroDraft,heroSaved.revision,'publish'),200);assert((await (await hit('/')).text()).includes('Hero Verwaltungscheck'));checks++;await expectStatus(hit(derivative.url),200);const originalAfter=await expectStatus(hit(upload.url,{headers:owner}),200);assert.deepEqual(Buffer.from(await originalAfter.arrayBuffer()),png);checks++;
  // The same versioned, full-width masthead serves every visitor route in both languages.
  for(const lang of ['de','en'])for(const page of ['/','/journal','/about','/anfragen','/journal/original-essay','/uhren/fresh-watch']){
   const html=await (await expectStatus(hit(page+'?lang='+lang),200)).text();
-  assert.match(html,/href="\/masthead\.css\?v=frankfurt-1"/);
+  assert.match(html,/href="\/masthead\.css\?v=full-width-1"/);
+  assert(html.includes('<meta name="theme-color" content="#111214">'));
+  assert(html.includes('href="/safari-edge.css?v=bronze-edge-137"'));
+  checks+=2;
   assert.equal((html.match(/<header class="tapisserie-header">/g)||[]).length,1);
   assert.match(html,/<\/header>\s*<main(?:\s[^>]*)?>/);
   assert.match(html,new RegExp('<html lang="'+lang+'"'));

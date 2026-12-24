@@ -8,8 +8,8 @@ test('admin copy corresponds to the current visitor routes',()=>{
  const keys=Object.values(copyKeys).flat();
  for(const key of keys)assert(Object.hasOwn(COPY_DEFAULTS,key),key);
  assert.equal(keys.length,new Set(keys).size);
- for(const key of ['navCabinet','heroSlide3Title','stripThree','journalMotto','journalAll','heroFoot','heroVertical','boutiqueKicker','boutiqueIntro'])assert(!keys.includes(key));
- for(const key of ['navAbout','navJournal','dialTitle','dialAction','dialAccent','contactButton','boutiqueTitle','journalRead','faqTitle','inquiryPrivacyURL'])assert(keys.includes(key));
+ for(const key of ['navCabinet','journalMotto','journalAll','heroFoot','heroVertical','boutiqueKicker','boutiqueIntro'])assert(!keys.includes(key));
+ for(const key of ['navAbout','navJournal','stripThree','heroSlide3Title','boutiqueTitle','journalRead','faqTitle','inquiryPrivacyURL'])assert(keys.includes(key));
 });
 test('translations omit retired sections and overwritten defaults without touching stored content',()=>{
  const data={settings:{heroTitle:'Alt',collectionNote:'Früher',pageCopy:{journalTitle:'Lesesaal',navCabinet:'Alt',arrivalsTitle:'Alt',inquiryPrivacyURL:'https://example.test'},faqItems:[{question:'Frage',answer:'Antwort'}]},objects:[{title:'Archiv'}],articles:[{text:'Beitrag'}],watches:[{title:'Uhr'}]};

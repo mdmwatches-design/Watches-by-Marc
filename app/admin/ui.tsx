@@ -6,6 +6,7 @@ import {suggestions,unitNumber,formatUnit} from '../../public/watch-entry-helper
 import JournalEditor from './journal-editor';
 import TranslationEditor from './translation-editor';
 import SiteTextEditor from './site-text-editor';
+import HeroEditor from './hero-editor';
 import Overview,{entryName} from './overview';
 import {pages as labels,previewLink,orderedEntries} from './sections.mjs';
 import {portrait} from '../../public/collection-data.mjs';
@@ -92,9 +93,9 @@ export default function Admin(){
   {message&&<div role="status" className="notice success">{message}</div>}
   {!content?<div className="panel empty"><h2>{busy?'Deine Inhalte werden geladen …':'Inhalte konnten nicht geladen werden.'}</h2>{!busy&&<button onClick={reload}>Erneut versuchen</button>}</div>:<fieldset disabled={busy||uploading} className="editor-fieldset">
   {section==='overview'&&<Overview content={content} open={open} create={newEntry}/>}
-  {(section==='hero'||section==='settings'||section==='about'||section==='inquiries')&&<SiteTextEditor key={section} area={section} settings={content.settings} onChange={saveSettings}/>}
+  {(section==='settings'||section==='about'||section==='inquiries')&&<SiteTextEditor key={section} area={section} settings={content.settings} onChange={saveSettings}/>}
  {section==='translations'&&<TranslationEditor content={content} onChange={settings=>update(c=>({...c,settings}))}/>}
-
+ {section==='hero'&&<HeroEditor content={content} onChange={settings=>update(c=>({...c,settings}))} onUpload={index=>openUpload({group:'hero',index})} onPick={index=>setPicker({group:'hero',index})}/>}
  {group&&<div key={group} className={'entry-layout'+(entry?' editing':'')}>
   <section className="entry-list">
    <div className="list-top"><h2>{isWatch?'Uhren':'Artikel'} ({rows.length})</h2><button className="primary" onClick={()=>newEntry(group)}>+ {isWatch?'Uhr':'Artikel'}</button></div>

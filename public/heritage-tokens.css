@@ -14,7 +14,7 @@
   --card-media-ratio: 1 / 1;
   --detail-media-ratio: 4 / 3;
   --palette-ink: #242323;
-  --palette-frankfurt: #111214;
+  --palette-quartz: #111214;
   --palette-gallery: #FAFAF8;
   --palette-mineral: #E7E9E8;
   --palette-white: #FFFFFF;
@@ -59,8 +59,8 @@
   --color-surface-arrivals: var(--color-surface-boutique);
   --color-dark-control: #293F4A;
   --color-dark-control-hover: #344D59;
-  --color-header-background: var(--palette-frankfurt);
-  --color-footer-background: var(--palette-frankfurt);
+  --color-header-background: var(--palette-quartz);
+  --color-footer-background: var(--palette-quartz);
   --color-header-text: #F9F6EF;
   --color-on-dark-muted: #D2DADD;
   --color-border-on-dark: #8B9BA3;
@@ -79,7 +79,7 @@
 }
 
 /* The editorial workspace and visitor pages share the approved palette. */
-:root[data-wbm-theme="frankfurt"], :root:has(.cms) {
+:root[data-wbm-theme="quartz"], :root:has(.cms) {
   --palette-gallery: #F7F6F2;
   --palette-mineral: #EAE7DF;
   --palette-white: #FDFCF9;

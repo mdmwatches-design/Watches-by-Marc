@@ -6,17 +6,17 @@ import {copyKeys} from './sections.mjs';
 import type {Content} from '../../lib/cms/model';
 
 type Settings=Content['settings'];
-type Area='hero'|'settings'|'about'|'inquiries'|'watches'|'articles';
-type Block=keyof typeof copyKeys;
-const areas:Record<Area,Block[]>={hero:['hero'],settings:['global','footer'],about:['about','faq'],inquiries:['inquiries'],watches:['boutique'],articles:['journal']};
+type Area='settings'|'about'|'inquiries'|'watches'|'articles';
+type Block=Exclude<keyof typeof copyKeys,'hero'>;
+const areas:Record<Area,Block[]>={settings:['global','footer'],about:['about','faq'],inquiries:['inquiries'],watches:['boutique'],articles:['journal']};
 const titles={
- hero:'Frankfurter Zeit · Zifferblatt und Einstieg',global:'Logo und Navigation',footer:'Fußzeile',about:'Meine Geschichte',faq:'Häufige Fragen',
+ global:'Logo und Navigation',footer:'Fußzeile',about:'Meine Geschichte',faq:'Häufige Fragen',
  inquiries:'Anfrageformular',boutique:'Suche, Filter und Hinweis unter den Uhren',journal:'Überschrift, Einleitung und Artikelsuche'
 };
 const names:Record<string,string>={
- boutiqueTitle:'Überschrift der Kollektion',aboutSelectionText:'Text zur Auswahl',
+ boutiqueTitle:'Überschrift für Screenreader',aboutSelectionText:'Text zur Auswahl',
  aboutLink:'Link unter dem Startseitenauszug',journalRead:'Link zum Leitartikel',contactAction:'Text des E-Mail-Links',
- navJournal:'Navigation · Journal',inquiryPrivacyURL:'Link zum Datenschutz'
+ navJournal:'Navigation · If you would ask me',inquiryPrivacyURL:'Link zum Datenschutz'
 };
 const labels=new Map((COPY_GROUPS as [string,string,string,string[][]][]).flatMap(g=>g[3].map(([key,title])=>[key,title] as const)));
 function Delivery(){
@@ -40,7 +40,6 @@ export default function SiteTextEditor({settings,onChange,area}:{settings:Settin
   <details key={id} className="panel copy-group" open={i===0&&area!=='watches'&&area!=='articles'||undefined}>
    <summary><span><strong>{titles[id]}</strong></span><span aria-hidden="true">+</span></summary>
    <div className="copy-fields">
-    {id==='hero'&&<p>Das Zifferblatt zeigt die Ortszeit von Frankfurt am Main. Die Zeiger wechseln automatisch zwischen Sommer- und Winterzeit. Die Ortsangabe erscheint auch im Kontaktbereich.</p>}
     {id==='footer'&&<>{field('brand','Name in Fußzeile und Browsertitel')}{field('footerNote','Text der Fußzeile',2)}</>}
     {id==='about'?<>
      {field('aboutTitle','Leitsatz auf Startseite und About')}

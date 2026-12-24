@@ -1,5 +1,15 @@
 # Entwicklung von Watches by Marc
 
+## 24. Dezember 2026 · Version 137 · Nur die Farbpalette
+
+Die Website verwendet wieder den Aufbau von Version 135, einschließlich der ursprünglichen Navigation, der Startseite mit Bildwechsel, der Uhrenkarten und der responsiven Liste. Typografie, Texte, Bilddateien, Funktionen und Verwaltungsoberfläche entsprechen diesem Stand. Die zusätzlichen Elemente von Version 136 wurden zurückgenommen. CMS-Daten und dynamische Medien blieben unverändert.
+
+Aus Version 136 bleiben die Farben erhalten. Kopf- und Fußzeile verwenden Tiefschwarz, die hellen Flächen Papierweiß und Leinen. Die Akzentwörter und die Linie unter dem Logo verwenden die zum Hintergrund passende Bronze. Auch die Farbangabe für den Browser und die CSS-Versionen wurden aktualisiert.
+
+TypeScript und Produktionsbuild waren erfolgreich. 154 Einzeltests und 283 CMS-Prüfungen bestanden. Im lokalen Vergleich von zwölf Seiten auf Deutsch und Englisch stimmten alle 24 HTML-Antworten bis auf die Browserfarbe und die Versionsangaben der Stylesheets mit Version 135 überein. Die simulierten Interaktionen umfassten die fünf Uhren, Ansichtswechsel, Filter, Merkliste und 48 Tipp- und Wischgesten. Eine visuelle Kontrolle im Vorschau-Browser war wegen eines Verbindungsfehlers nicht möglich.
+
+Privat aktivierte Version 137 mit Sites-Commit `b3e7f250c0ce13cc7a8fbc79abe1e588e6c11605`. Der Abgleich mit GitHub baut auf `fe8faa64ca21d7e464bc06ae300a03696598a5cf` auf.
+
 ## 24. Dezember 2026 · Version 136 · Frankfurter Zeit
 
 Die private Website verwendet ein gezeichnetes Zifferblatt mit Frankfurter Ortszeit, eine mittige Wortmarke und Bronzeakzente. Die alphabetische Uhrenliste öffnet auf Wunsch die Fotogalerie. Merkliste, Bildposition, Filter und Rückkehr zur gewählten Ansicht sind berücksichtigt. Der Journalumschlag, die persönliche Kurzvorstellung und die Fußzeile funktionieren unabhängig von den Produktfotos. Die Texte des Einstiegs und der Kontaktaufruf sind im CMS editierbar. Der neue Auftritt verwendet lokal gelieferte Schriften. Die bestehenden CMS-Daten, Uhrenbilder, Zugriffsrechte und Abhängigkeiten blieben unverändert.

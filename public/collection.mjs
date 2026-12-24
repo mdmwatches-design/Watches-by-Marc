@@ -3,7 +3,7 @@ import {productPath,productName} from './catalog-data.mjs';
 import {cardImageAttributes,cardPhotoFrame} from './card-images.mjs';
 import {photoSources} from './photo-presentation.mjs';
 import {escapeHTML as esc} from './article-template.mjs';
-import {viewIcon,savedIds,storeSaved} from './catalog-view.mjs?v=frankfurt';
+import {viewIcon,savedIds,storeSaved} from './catalog-view.mjs';
 
 const paths={back:'m15 6-6 6 6 6',next:'m9 6 6 6-6 6'};
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
