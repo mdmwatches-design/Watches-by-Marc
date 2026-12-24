@@ -1,20 +1,22 @@
-import {mountCinematicHero} from './cinematic-hero.mjs';
+import {mountClock} from './frankfurt-clock.mjs';
+import {mountSavedLink} from './catalog-view.mjs?v=frankfurt';
 import {startLanguage} from './i18n/browser.mjs';
 startLanguage();
 import {mountInquiries} from './inquiries.mjs';
 import {mountHeaderMenu} from './header-menu.mjs?v=2';
-import {siteCopy} from './site-copy.mjs';
+import {siteCopy} from './site-copy.mjs?v=frankfurt';
 import {mountCabinetPortrait} from './cabinet.mjs';
 import {enhanceArticle} from '/article.mjs';
 import {mountJournal} from '/journal.mjs';
-import {productDetail} from '/boutique.mjs';
-import {mountCatalog} from '/catalog-ui.mjs';
+import {productDetail} from '/boutique.mjs?v=frankfurt';
+import {mountCatalog} from '/catalog-ui.mjs?v=frankfurt';
 import {productName} from '/catalog-data.mjs';
 import {mountCollectibles} from '/collectibles.mjs';
 (()=>{
 'use strict';const {content:c,preview,page='home',productId,articleId,cabinetId}=JSON.parse(document.getElementById('site-data').textContent);const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));const paragraphs=t=>String(t).split(/\n\s*\n/).filter(Boolean).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('');const image=(p,cls='')=>p?`<img class="${cls}" src="${esc(p.url)}" alt="${esc(p.alt)}" loading="lazy">`:'';const $=s=>document.querySelector(s);
 const copy=siteCopy(c.settings);
-document.title=c.settings.brand+' — Uhren & andere Obsessionen';document.querySelectorAll('body>footer .logo').forEach(el=>{el.textContent=c.settings.brand;el.href='/'+(preview?'?preview=1':'')});$('body>footer p').textContent=c.settings.footerNote;$('body>footer').insertAdjacentHTML('beforeend','<a class="admin-link" href="/admin">Verwaltung ↗</a>');
+document.title=c.settings.brand+' — Uhren & andere Obsessionen';
+mountSavedLink(c.watches);
 mountHeaderMenu(document.querySelector('body > header.tapisserie-header'));
 if(page==='inquiries'){document.title=copy.navInquiries+' — '+c.settings.brand;mountInquiries(preview);return}
 if(page==='about'){document.title=copy.aboutPageTitle+' — '+c.settings.brand;if(preview)document.body.insertAdjacentHTML('afterbegin','<aside class="preview-banner">Entwurfsvorschau · <a href="/admin">Zur Verwaltung</a></aside>');return}
@@ -24,14 +26,11 @@ if(productId){const product=c.watches.find(e=>e.id===productId);if(product){cons
 if(page==='article'){const article=c.articles.find(e=>e.id===articleId);if(article)document.title=article.title+' — '+c.settings.brand;const controller=enhanceArticle();if(preview)document.body.insertAdjacentHTML('afterbegin','<aside class="preview-banner">Entwurfsvorschau · <a href="/admin">Zur Verwaltung</a></aside>');window.addEventListener('pagehide',e=>{if(!e.persisted)controller.destroy()},{once:true});return}
 let showroom,collectibles;
 if(page==='home'){
-const disposeHero=mountCinematicHero($('.cinematic-hero'));window.addEventListener('pagehide',e=>{if(!e.persisted)disposeHero()},{once:true});
-$('#uhren .demo').textContent=c.settings.watchNote;
+mountClock();
 if(preview){document.body.insertAdjacentHTML('afterbegin','<aside class="preview-banner">Entwurfsvorschau · Sichtbare Einträge aus dem gespeicherten Entwurf <a href="/admin">Zur Verwaltung ↗</a></aside>')}
 
-document.querySelectorAll('.strip>span').forEach((el,i)=>{el.textContent='0'+(i+1)+' / '+copy[['stripOne','stripTwo','stripThree'][i]]});
 showroom=mountCatalog({section:$('#uhren'),entries:c.watches,settings:c.settings,preview,home:true,showAll:true});
-$('#journal')?.remove();
-$('#quartett')?.remove();
+
 }
 if(page==='journal'){document.title='If you would ask me — '+c.settings.brand;if(preview)document.body.insertAdjacentHTML('afterbegin','<aside class="preview-banner">Entwurfsvorschau · <a href="/admin">Zur Verwaltung ↗</a></aside>')}
 const journal=page==='journal'?mountJournal({section:$('#journal'),entries:c.articles,archive:true,preview,settings:c.settings}):null;

@@ -1,67 +1,70 @@
-# Watches by Marc · Gestaltung der Version 135
+# Watches by Marc · Frankfurter Zeit · Version 136
 
-Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
+Die Gestaltung beruht auf einer eigenen Zifferblattzeichnung, der zweizeiligen Wortmarke, zurückhaltenden Bronzeakzenten und hellen Leseflächen. Ein Austausch des Uhrenbestands erfordert keine Änderung der Markenfarben, des Einstiegs oder des Journalumschlags.
 
 ## Marke und Schrift
 
-Die Wortmarke ist HTML-Text aus `public/header-brand.mjs` und `public/site-copy.mjs`. Oben steht WATCHES, darunter BY MARC. Die feine Kupferlinie bleibt erhalten. Der leere Zusatz belegt mobil keinen Platz. Die Zeilen bilden gemeinsam einen Link zur Startseite. Die Markenzeichen von IWC, Omega und Rolex liegen unverändert unter `public/brand-logos/`. Das Favicon existiert in SVG und ICO.
+Die Wortmarke ist HTML-Text aus `public/header-brand.mjs` und `public/site-copy.mjs`. Oben steht WATCHES, darunter BY MARC. Die feine Bronzelinie bleibt erhalten. Der leere Zusatz belegt mobil keinen Platz. Die Zeilen bilden gemeinsam einen Link zur Startseite. Die Markenzeichen von IWC, Omega und Rolex liegen unverändert unter `public/brand-logos/`. Das Favicon existiert in SVG und ICO.
 
 | Rolle | Ausführung |
 | --- | --- |
 | Lauftext, Navigation, Bedienelemente | DM Sans 400, 500, 600 mit Arial und sans-serif als Ersatz |
 | Redaktionelle Überschriften | Libre Caslon Display 400, danach Georgia und serif |
-| Große Wortmarke | DM Sans 400, 18 px, Zeilenhöhe 1,15, Laufweite 0,24 em, 8 px Zeilenabstand, Linie 38 × 1 px |
-| Mobile Wortmarke bis 760 px | 0,875 rem, Zeilenhöhe 1,15, Laufweite 0,2 em, Abstand 4 px, Linie 28 × 1 px |
+| Hervorgehobene Wörter und Signatur | Cormorant Garamond Italic 400 |
+| Große Wortmarke | DM Sans 400, 17 px, Zeilenhöhe 1,36, Laufweite 0,262 em, Linie 36 × 1,5 px |
+| Mobile Wortmarke bis 760 px | 0,875 rem, Zeilenhöhe 1,36, Laufweite 0,262 em, Linie 30 × 1,5 px |
 | Lange Texte | Lesemaß 68 ch als gemeinsamer Wert. About-Fließtext 1,125 rem bei Zeilenhöhe 1,85, bis 600 px 1 rem |
 | About und Anfrage-Titel | About clamp(2,5 rem, 5,5 vw, 6 rem), Anfrage clamp(2,5 rem, 5 vw, 5,5 rem), Zeilenhöhe 1,08 |
 
-In CSS gilt der Punkt als Dezimalzeichen. Die genauen Einzelregeln, darunter abweichende Schriftgrößen im Adminbereich, bleiben erhalten. Google Fonts wird in `public/refinement.css` und `app/admin/admin.css` eingebunden.
+Die Besucherseiten verwenden lokale WOFF-Dateien aus `public/fonts/`. Die Lizenzen von DM Sans, Libre Caslon Display und Cormorant Garamond liegen jeweils daneben. `public/refinement.css` definiert die fünf Schriftschnitte.
 
 ## Farbrollen und Oberflächen
 
-Die Website verwendet das Farbkonzept „Quarzgrau und Kupfer“. Das Attribut `data-wbm-theme="quartz"` auf dem HTML-Element aktiviert die Farben in `public/heritage-tokens.css`. Die Verwaltungsansicht verwendet über `:root:has(.cms)` dieselbe Palette. Die öffentlichen Seiten verwenden dieselben Farbrollen in beiden Sprachen.
+Die Farbrollen stehen in `public/heritage-tokens.css`. Auf Besucherseiten aktiviert `data-wbm-theme="frankfurt"` die Palette, im CMS `:root:has(.cms)`. Beim Wechsel der Sprache bleiben die Farben erhalten.
 
 | Verwendung | Wert |
 | --- | --- |
-| Kopf- und Fußzeile | Quarzgrau #49433F |
-| Boutique, Neuheiten, Zwischenleisten, About und Anfrage-Einstieg | Kaschmirgrau #E4E0DA |
-| Seitenhintergrund, Reading Room, Text im Seitenkopf | Papierweiß #F8F6F1 |
+| Kopf- und Fußzeile, Zifferblattgrund | Tiefschwarz #111214 |
+| Journalvorschau, About-Intro, Anfrage-Einstieg | Leinen #EAE7DF |
+| Kollektion und Leseflächen | Papierweiß #F7F6F2 |
+| Schrift auf Schwarz | Elfenbein #F9F6EF |
 | Karten, Galeriebedienung, Suchfläche und Eingabefelder | Porzellan #FDFCF9 |
-| Überschriften, Modellnamen, primäre Aktion | Midnight Ink #192A33 |
-| Akzente auf hellen Flächen | Dunkles Kupfer #7D503A |
-| Akzente auf dunklen Flächen, Logo im Footer | Helles Kupfer #D8AD94 |
-| Referenzen, Lesedauer und Sekundärtexte | Graubraun #605B55 |
-| Dekorative Trennlinien | Kiesel #D1CBC2 |
+| Überschriften, Modellnamen, primäre Aktion | Anthrazit #242323 |
+| Akzente auf hellen Flächen | Dunkle Bronze #824E30 |
+| Akzente auf dunklen Flächen und Logo-Unterstreichung | Florentiner Bronze #E0B182 |
+| Sekundärtexte | Warmgrau #595650 |
+| Dekorative Trennlinien | Kiesel #D3D0C9 |
 | Eingaberänder | Zinn #7E776F |
-| Primäre Aktion bei Mausberührung | Tiefblau #304752 |
-| Deaktivierte Schaltfläche „Anfrage senden“ | Graubraun #605B55 auf Kaschmirgrau #E4E0DA, volle Deckkraft |
-| Fotogrund und Bildansicht | #101D24 |
-| Reserviert, Warnung, Fehler, Erfolg | #7D503A, #765321, #9B3038, #28604D |
+| Primäre Aktion bei Mausberührung | Dunkelbraun #42362E |
+| Deaktivierte Schaltfläche „Anfrage senden“ | Warmgrau #595650 auf Leinen #EAE7DF |
+| Fotogrund und Bildansicht | #111214 |
+| Reserviert, Warnung, Fehler, Erfolg | #824E30, #765321, #9B3038, #28604D |
 
-Auf hellen Flächen markiert dunkles Kupfer einzelne Wörter, Links und aktive Bildpositionen. Die helle Kupfervariante ist für dunkle Flächen vorgesehen. Merkmale wie eine Unterstreichung oder ein Fokusrahmen ergänzen die Farbsignale. Der mobile Filter verwendet dieselben Rollen wie die Suche. Keine Farbfilter auf Uhrenfotos.
+Die helle Bronze erreicht auf Schwarz einen rechnerischen Kontrast von 9,62 zu 1. Die dunkle Bronze erreicht auf Papier 6,30 zu 1 und auf Leinen 5,51 zu 1. Interaktive Zustände zusätzlich durch Linien, Form oder Beschriftung markieren.
 
-Der Header verwendet `public/ornaments/micro-quartz.svg` bei 20 % Deckkraft, bis 760 px Breite 14,4 %. Der Footer bleibt einfarbig mit hellem Tastaturfokus. Auf About verläuft die helle Tapisserie aus `public/ornaments/micro-stone.svg` von transparent links zu sichtbar rechts. Die Deckkraft beträgt 51 %, bis 760 px Breite 26 %. „Watches“ und „Marc“ stehen in dunklem Kupfer auf Kaschmirgrau. Im Modus erzwungener Farben entfällt die Dekoration. Die CSS-Versionskennungen in `app/site-response.ts` bei Änderungen gemeinsam aktualisieren.
+Der Kopf der Startseite geht in das Zifferblatt über. Auf den übrigen Seiten behält er das feine Tapisserie-Relief. Das Muster kehrt dezent in der Fußzeile wieder. Für die laufende Seite ist die Florentiner Bronze fest eingestellt. Die Farbwahl war Teil des Entwurfs.
 
 ## Aufbau und Interaktionen
 
-- **Flächen** laufen über die verfügbare Breite. Die gemeinsame Randvariable beträgt `clamp(20px,4%,96px)`. Der redaktionelle Abschnittsabstand beträgt `clamp(40px,6vw,104px)`. Komponenten können lokal abweichen. Die Breite des Inhaltscontainers entscheidet über die Anzahl der Uhrenkarten.
-- **Header** in Quarzgrau mit dezenter Tapisserie und zweizeiliger Wortmarke. Auf allen Besucherseiten durchgehend über die volle verfügbare Breite im normalen Seitenfluss, ohne Außenabstand, Rahmen, Eckenradius oder Schatten. Der Hero beginnt direkt unter dem Header. Die Mindesthöhe beträgt 96 px, bis 940 px Breite 82 px und bis 760 px Breite 72 px; der obere sichere Bildschirmrand kommt hinzu. Sichere seitliche Bildschirmränder werden in den Innenabständen berücksichtigt. Das geöffnete mobile Menü führt die Quarzgrau-Fläche über die volle Breite fort. Kein Suchfeld im Header. Suche und Filter bleiben in der Boutique. Die Hauptnavigation sitzt am Desktop mittig, die Anfrage rechts mit Kupferkontur. Bis 940 px öffnet die Menütaste die vier Links. Escape, Fokuswechsel aus dem Header und Tippen außerhalb schließen die Liste. Ohne JavaScript bleiben die Links sichtbar.
-- **DE/EN** verwendet eine kupferfarbene Linie unter der aktiven Sprache. Die Bedienflächen messen mindestens 44 × 44 px. Bis 650 px Breite erscheint nur das aktuelle Kürzel, ein Tipp wechselt die Sprache. Die Ziele der Sprachlinks müssen von der allgemeinen Sprachanpassung ausgenommen bleiben. Pfad, Suchparameter und Sprungmarke erhalten.
-- **Hero** zeigt bis zu drei Motive. Bildpositionen, Überschriften und Handlungsziele stammen aus dem CMS. Der Bildwechsel erfolgt manuell. Ein Tipp auf eine Linie wählt das zugehörige Motiv aus. Die aktive Linie schaltet zum nächsten Bild, vom letzten zurück zum ersten. Wischen und die Pfeiltasten bei fokussierter Steuerung sind ebenfalls möglich. Bei nur einem Motiv entfällt die Steuerung. Die transparente Bedienfläche sitzt 18 px vom rechten und 13 px vom unteren Rand entfernt. Pro Bild hat sie eine 27 × 44 px große Taste mit einer 19 px langen Linie und 8 px sichtbarem Abstand zur nächsten Linie. Die Grundlinien sind 1 px stark, #FAFAF8 bei 39 % Deckkraft. Die aktive Linie ist 2,5 px stark, #D8AD94 bei 72 % Deckkraft. Die Bildhöhe hat als Minimum `clamp(400px,33vw,640px)`, bis 760 px `clamp(440px,115vw,680px)`. Textverlauf und Steuerelemente liegen über dem Bild.
-- **Katalog** ist auf der Startseite bei `#uhren` eingebunden. Filter, aktive Auswahlen, Zurücksetzen, Sortierung und URL-Zustand bilden eine Einheit. Bis 640 px wechselt das Filterformular in einen Dialog. Die Markenleiste verwendet natives horizontales Scrollen.
+- **Flächen** richten sich an gemeinsamen Außenkanten aus. Die Inhaltsbreite von Kopf, Kollektion und Fußbereich ist auf etwa 1.780 px begrenzt. Die Seitenränder und die sicheren Bereiche des Bildschirms bleiben frei.
+- **Kopfzeile** mit zentraler Wortmarke, links Kollektion, Journal und Über Marc, rechts die Sprachwahl, Merkliste und Anfrage. Bis 940 px öffnet links das Menü. Die Merkliste bleibt rechts direkt zugänglich.
+- **DE/EN** mit 44 × 44 px großen Bedienflächen und Linie unter der aktiven Sprache. Mobil liegen beide Sprachen im Menü.
+- **Frankfurter Zeit** zeigt `public/ornaments/frankfurt.webp` mit WM-Monogramm und kleiner Sekunde. Die Canvas-Zeiger in `public/frankfurt-clock.mjs` zeigen `Europe/Berlin` einschließlich Sommerzeit. Klick, Antippen oder Tastatur halten die Uhr an und starten sie mit aktueller Zeit. Bei reduzierter Bewegung beginnt sie angehalten. Bis 790 px steht das Zifferblatt über der Überschrift.
+- **Kollektion** startet bei `#uhren` mit der alphabetischen Textliste. „Mit Bildern“ öffnet die Premium-Galerie. Beide verwenden dieselben Uhren, Filter und gespeicherten IDs. Bis 640 px öffnet die erweiterte Filterauswahl in einem Dialog.
 - **Produktkarte** verwendet einen randfüllenden quadratischen Bildbereich und eine getrennte Navigationsleiste. Die Galerie hat 44-px-Pfeiltasten. Die porzellanweiße Karte mit feinem silbergrauem Rand hat einen Radius von 10 px und eine Übergangsdauer von 340 ms. Bei ausreichender Breite erstreckt sich die offene Karte über zwei Spalten. Sonst stehen die Informationen untereinander. Die Bildfläche bleibt beim Öffnen unverändert.
 - **Produktdetail** zeigt eine Galerie im Format 4 zu 3. Ab 1000 px Breite und 780 px Höhe kann sie mit 24 px Abstand oben stehen bleiben. Bis 800 px gelten die kompakten Regeln. Bildwechsel, Wischgesten, Zoom, Verschieben, Tastatursteuerung und Rückkehr zum Auslöser zusammen prüfen.
 - **About-Teaser** auf der Startseite zeigt aus dem ersten Absatz höchstens zwei Sätze mit einem Richtwert von 160 Zeichen. Nach einem vollständigen Satz steht kein zusätzliches Auslassungszeichen. Ist schon der erste Satz zu lang, endet der Auszug an einer Wortgrenze mit „ …“. Der Link „Mehr über Watches by Marc“ führt zu `/about`. Für alle Bildschirmbreiten gilt derselbe Text mit natürlichem Umbruch. Der vollständige CMS-Text bleibt erhalten.
-- **Journal und About** verwenden die Überlagerungen aus ivory-noir.css. Die Regeln des Reading Room für das Journal stehen weiter unten. Das große About-Intro und die FAQ-Aufklappfelder behalten ihre Abstände. Einzelartikel haben eigene Metadaten und Links. Das Journal-Mosaik bleibt als Modul erhalten. Die Startseitenantwort von Version 104 entfernt die frühere Journal-Sektion.
+- **Journalvorschau** mit graviertem Umschlag und jüngstem veröffentlichtem Beitrag. Die Titelseite führt zum Reading Room, die Überschrift zum Beitrag. Bei leerem Bestand entfällt die Vorschau.
+- **Fußbereich** mit Kontaktzeile und Link zum bestehenden Anfrageformular. Auf der Anfrageseite entfällt die doppelte Aufforderung. Verwaltung, Navigation, Wortmarke und Fußnotentext bleiben erreichbar.
 - **Anfragen und Verwaltung** verwenden die bestehenden Formulare, Statusmeldungen, Fotoauswahl und Validierung. Die Adminansicht besitzt ein eigenes Stylesheet in `app/admin/admin.css`. Vorschau, Veröffentlichung und Entwurf bleiben getrennt.
 
 ### Verwaltung
 
-Die Übersicht unter `/admin` nutzt die CMS-Entwurfsdaten. Sie zeigt das erste Titelmotiv der Startseite, bis zu fünf Uhren und drei Artikel in der Sortierung der Website. Entwürfe sind als solche gekennzeichnet. Die Karten öffnen direkt den passenden Editor. Fotos stehen jeweils an der Oberkante, kurze und lange Titel beginnen auf derselben Höhe. Die Karten übernehmen die Preisformatierung und die Kennzeichnung der Modellporträts aus der Boutique.
+Die Übersicht unter `/admin` nutzt die CMS-Entwurfsdaten. Sie zeigt den Einstieg mit Zifferblatt, bis zu fünf Uhren und drei Artikel nach Aktualität. Entwürfe sind als solche gekennzeichnet. Die Karten öffnen direkt den passenden Editor. Fotos stehen jeweils an der Oberkante, kurze und lange Titel beginnen auf derselben Höhe. Die Karten übernehmen die Preisformatierung und die Kennzeichnung der Modellporträts aus der Boutique.
 
-Die Kopfzeile verwendet Quarzgrau mit Tapisserie-Relief und die kupferfarbene Wortmarke. Die aktive Seite ist unterstrichen. Bis 1060 px ersetzt ein Auswahlfeld die horizontale Navigation. Liste und Einzelbearbeitung haben dort eigene Ansichten. Bis 760 px stehen zwei Uhren nebeneinander, Artikel untereinander.
+Die Kopfzeile verwendet Tiefschwarz mit Tapisserie-Relief und die bronzefarbene Wortmarke. Die aktive Seite ist unterstrichen. Bis 1060 px ersetzt ein Auswahlfeld die horizontale Navigation. Liste und Einzelbearbeitung haben dort eigene Ansichten. Bis 760 px stehen zwei Uhren nebeneinander, Artikel untereinander.
 
-- Auf der Startseite wird jeweils ein Titelmotiv mit Desktop- oder Smartphone-Vorschau bearbeitet. Die Themenzeile liegt darunter.
+- „Startseite“ bündelt die Ortsangabe, beide Zeilen des Einstiegstitels, die Kurzbeschreibung und den Linktext. Der Kontaktaufruf steht unter „Kopf & Fuß“. Frühere Folieninhalte und ihre Fotos bleiben gespeichert.
 - Boutique und „If you would ask me“ enthalten Suchfelder, Sichtbarkeitsfilter und die Texte der jeweiligen Seite. Bilder, weitere Angaben und Verknüpfungen sind aufklappbar.
 - About bündelt Geschichte, Startseitenauszug, Motivation, Auswahl, Kontakt und FAQ. Anfragen zeigt die interne Empfängeradresse und den Versandstatus der aktiven Website.
 - Kopf & Fuß enthält Wortmarke, Navigation und Fußzeile. Mediathek und Englisch sind gemeinsame Werkzeuge. Export und Neuladen liegen am Seitenende.
@@ -88,11 +91,11 @@ Die Breitling Superocean 44 verwendet dieselbe Geschichtenfunktion wie die übri
 
 ### Bilder
 
-`public/photo-presentation.mjs` definiert die Vorschauformate. Hero 16 zu 9, mobil 390 zu 450. Karten 1 zu 1, Details und Kabinett 4 zu 3. Journal groß 3,6 zu 1, klein 1,75 zu 1, mobil 350 zu 440. Diese Werte beschreiben die Bildausschnitt-Vorschau. Die sichtbaren Flächen können durch responsive Mindesthöhen abweichen. Die Karte verwendet `cover`. Die mobilen Detailbilder der Modellporträts verwenden `contain` auf Schwarz. Position je Kontext aus `framing`, sonst aus der gespeicherten Ausrichtung oder der Mitte. Originaldateien bleiben unverändert. Varianten nur unter den vorgesehenen IDs und mit korrekten Breiten nutzen.
+`public/photo-presentation.mjs` definiert die Vorschauformate. Karten 1 zu 1, Details und Kabinett 4 zu 3. Journal groß 3,6 zu 1, klein 1,75 zu 1, mobil 350 zu 440. Diese Werte beschreiben die Bildausschnitt-Vorschau. Die sichtbaren Flächen können durch responsive Mindesthöhen abweichen. Die Karte verwendet `cover`. Die mobilen Detailbilder der Modellporträts verwenden `contain` auf Schwarz. Position je Kontext aus `framing`, sonst aus der gespeicherten Ausrichtung oder der Mitte. Originaldateien bleiben unverändert. Varianten nur unter den vorgesehenen IDs und mit korrekten Breiten nutzen.
 
 ### Reading Room · Variante A
 
-Für die Journalübersicht und die Einzelartikel gilt der Reading Room. Die Kopfzeile der Website und die Navigation bleiben erhalten. Die Schriftkombination aus Libre Caslon Display und DM Sans steht auf dem hellen Galeriegrund mit Midnight Ink für Text und Kupfer für Akzente. Den Wortlaut der Überschrift, Dachzeile und Einleitung bestimmt das CMS.
+Für die Journalübersicht und die Einzelartikel gilt der Reading Room. Die Kopfzeile der Website und die Navigation bleiben erhalten. Die Schriftkombination aus Libre Caslon Display und DM Sans steht auf dem hellen Galeriegrund mit Anthrazit für Text und Bronze für Akzente. Den Wortlaut der Überschrift, Dachzeile und Einleitung bestimmt das CMS.
 
 Der neueste Beitrag steht links mit großem Foto und rechts mit Rubrik, Überschrift, Einstieg und Leselink. Der Wechsel erfolgt manuell per Pfeil, Tastatur oder Wischbewegung. Die übrigen Beiträge stehen darunter. Bei aktiver Suche, Themenwahl oder Leseliste erscheinen nur Treffer ohne doppelten Leitartikel. Bei höchstens 730 px Innenbreite steht der Text unter dem Titelbild. Die weiteren Beiträge wechseln bei 950 px auf zwei, bei 510 px auf eine Spalte.
 
@@ -102,12 +105,12 @@ Die zusätzliche Datei `reading-room.css` folgt nur auf den Journal- und Artikel
 
 ### Responsive Listenansicht
 
-Filter, Ansichtswechsel, Uhren und Hinweis bilden in der Liste eine gemeinsame Spalte mit maximal 70 rem Breite. Die Galerie behält ihr eigenes Raster. Das quadratische Foto bleibt links, das Lesezeichen rechts oben neben der Marke. Die Geschichte öffnet sich unter der Uhr.
+Das Verzeichnis zeigt Marke, Modell, Durchmesser, Referenz und Lesezeichen. Reservierte Exemplare erhalten einen zusätzlichen Hinweis. Die Uhrenzeile öffnet die bestehende Produktseite. Die Merkliste bleibt im bisherigen lokalen Browserspeicher.
 
-- Ab 43 rem verfügbarer Katalogbreite steht die Bildsteuerung rechts unter den Daten. Das Foto nimmt die Höhe beider Zeilen ein, bis 224 px Seitenlänge.
-- Bei weniger Platz läuft die Bedienzeile unter Foto und Daten über die volle Kartenbreite.
-- Unter 30 rem Kartenbreite stehen Marke und Status untereinander. Pfeile und Bildzähler ersetzen die einzelnen Bildmarkierungen. Die Wischgeste bleibt erhalten.
-- Unter 17 rem Katalogbreite folgen die Daten unter dem Foto. Bei sehr schmalen Karten bleibt das Buchsymbol mit zugänglicher Beschriftung erhalten.
+- Über 860 px Katalogbreite stehen die Angaben nebeneinander.
+- Bis 860 px stehen Durchmesser und Referenz unter dem Modell. Die Marke steht links.
+- Bis 585 px stehen Marke, Modell und Spezifikationen untereinander. Das Lesezeichen bleibt rechts.
+- `view=list` und `view=gallery` steuern die Darstellung. Ohne Vorgabe startet die Liste. `sort=newest` schaltet die alphabetische Standardsortierung auf Aktualität um. Filter, Sprache, Vorschau und Merkliste bleiben beim Wechsel erhalten.
 
 ## Kaskade der öffentlichen Seiten
 
@@ -116,16 +119,17 @@ Zuerst `heritage-tokens.css` und der Inline-Stil aus `app/site-template.ts`. Es 
 1. refinement.css, cms-public.css, collectibles.css, boutique.css, showroom.css
 2. journal.css, article.css, heritage.css, cabinet.css, inquiries.css, i18n/language.css
 3. catalog-responsive.css, watch-detail.css, midnight-theme.css, editorial-frame.css, editorial-folio.css
-4. responsive-shell.css, journal-mosaic.css, auf der Startseite zusätzlich cinematic-hero.css
+4. responsive-shell.css und journal-mosaic.css
 5. ivory-noir.css, about-tapisserie.css, collection.css
 6. Im Journal und in Artikeln zusätzlich reading-room.css
 7. safari-edge.css
-8. masthead.css für die gemeinsame Navigation, das Tapisserie-Muster und den Platzbedarf im Hero. Für den Menüschalter lädt site-content.js das Modul header-menu.mjs.
+8. masthead.css für die Kopfzeile und das mobile Menü
+9. frankfurt.css für den gemeinsamen Auftritt, die Startseite, das Verzeichnis und die Fußzeile
 
-Die Besucherseiten verwenden `viewport-fit=cover` und `theme-color` in Quarzgrau (`#49433F`). Bei Unterstützung von `-webkit-touch-callout` und bis einschließlich 760 CSS-Pixeln Breite erhält der Dokumenthintergrund das Quarzgrau der Fußzeile. Der Hauptbereich bleibt hell. Kopfzeile, Fußzeile und Seitenränder berücksichtigen die sicheren Abstände des Geräts. Bei breiteren Ansichten, auch im Querformat, greift diese zusätzliche CSS-Regel nicht. Die Farbe der nativen Browserleisten kann abweichen.
+Die Besucherseiten verwenden `viewport-fit=cover` und `theme-color` in #111214. Die schmalen WebKit-Randflächen übernehmen die Farbe der Fußzeile. Die native Browserleiste kann davon abweichen.
 
 Ältere Deklarationen wie ein früheres Kartenformat werden später überschrieben. Vor Eingriffen die berechneten Stile der konkreten Komponente prüfen. Der [Regelindex](docs/CSS-INDEX.md) dokumentiert den Export V104. Für die neueren Katalogfarben gelten die aktuellen CSS-Dateien.
 
 ## Abnahme vor dem Wechsel der Domain
 
-Die alte und neue Seite mit identischer Sprache, Filterung, Schriftladung, Hero-Folie und Zoomstufe vergleichen. Ansichten mit 320, 390, 768, 1024, 1440 und 1920 px sowie die Rastergrenzen beidseitig prüfen. Tastaturfokus, Touch, 200 % Textzoom, reduzierte Bewegung und erzwungene Farben berücksichtigen. Keine horizontalen Überläufe der Gesamtseite. Gezielte Leisten dürfen scrollen. Diese Matrix ist ein Prüfplan. Ergebnisse des Exports stehen in `docs/EXPORT.md`.
+Die alte und neue Seite mit identischer Sprache, Filterung, Schriftladung, Uhrzeit und Zoomstufe vergleichen. Ansichten mit 320, 390, 768, 1024, 1440 und 1920 px sowie die Rastergrenzen beidseitig prüfen. Tastaturfokus, Touch, 200 % Textzoom, reduzierte Bewegung und erzwungene Farben berücksichtigen. Keine horizontalen Überläufe der Gesamtseite. Gezielte Leisten dürfen scrollen. Diese Matrix ist ein Prüfplan. Ergebnisse des Exports stehen in `docs/EXPORT.md`.

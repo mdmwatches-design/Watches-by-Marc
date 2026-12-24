@@ -1,6 +1,6 @@
-import {viewIcon,catalogQuery,readSelection} from './catalog-view.mjs';
-import {collectionGallery,watchNavigation} from './collection.mjs';
-import {newest,stockEntries,readFilters,filterQuery} from './catalog-data.mjs';
+import {viewIcon,catalogQuery,readSelection} from './catalog-view.mjs?v=frankfurt';
+import {collectionGallery,watchNavigation} from './collection.mjs?v=frankfurt';
+import {catalogSelection,stockEntries,readFilters,filterQuery} from './catalog-data.mjs';
 import {portrait} from './collection-data.mjs';
 import {photoFrame,photoSources} from './photo-presentation.mjs';
 import {observeGalleryIndex,relativePan} from './lightbox-state.mjs';
@@ -220,9 +220,13 @@ export function productDetail(e,settings,{preview=false,articles=[],entries=[]}=
   const from=new URL(document.referrer);
   if(from.origin===location.origin&&['/','/boutique'].includes(from.pathname))previous=from.search;
  }
- const params=catalogQuery(filterQuery(readFilters(previous),preview),readSelection(previous),new URLSearchParams(location.search).get('lang'));
+ const filters=readFilters(previous);
+ if(!new URLSearchParams(previous).has('sort'))filters.sort='brand';
+ const params=catalogQuery(filterQuery(filters,preview),readSelection(previous,true),new URLSearchParams(location.search).get('lang'),filters.sort);
  root.querySelector('.textlink').href='/'+(params?'?'+params:'')+'#uhren';
- watchNavigation(root,e,newest(stockEntries(entries)),preview);
+  const stock=stockEntries(entries);
+ const ordered=catalogSelection(stock,readFilters('?sort='+filters.sort));
+ watchNavigation(root,e,ordered,preview);
  let activeLightbox=null;
  const initial=selectedPhoto(location.search,productPhotos(e).length);
  const gallery=createGallery(e,{large:true,initial,onEnlarge:(i,button)=>{

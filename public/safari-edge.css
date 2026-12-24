@@ -1,16 +1,16 @@
 /* iPhone Safari / iOS WebKit: harmonize exposed browser-edge canvas
-   with the approved quartz header and footer. Browser toolbars remain native.
+   with the approved Frankfurt header and footer. Browser toolbars remain native.
    This intentionally uses no fixed overlay or scroll listener. */
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 760px) {
     html,
     body {
-      background-color: var(--color-footer-background, #49433F);
+      background-color: var(--color-footer-background, #111214);
     }
 
     /* Preserve the original light reading and catalogue surfaces. */
     body > main {
-      background-color: var(--color-page, #F8F6F1);
+      background-color: var(--color-page, #F7F6F2);
     }
 
     /* Safe-area padding for edge-to-edge iPhones, including landscape. */

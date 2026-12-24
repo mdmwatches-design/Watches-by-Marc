@@ -18,12 +18,15 @@ export function renderHeader(settings, {page, language, preview, switcher, alter
    <div class="page-links">
     <a href="/${suffix}#uhren"${current('home','boutique','product')}>${esc(c.navBoutique)}<svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="m2 4 4 4 4-4"/></svg></a>
     <a href="/journal${suffix}"${current('journal','article')}>${esc(c.navJournal)}</a>
-    <a href="/about${suffix}"${current('about')} aria-label="${esc(c.navAbout)}"><span class="nav-full-label">${esc(c.navAbout)}</span><span class="nav-compact-label" aria-hidden="true">About</span></a>
+    <a href="/about${suffix}"${current('about')} aria-label="${esc(c.navAbout)}"><span class="nav-full-label">${esc(c.navAbout)}</span></a>
    </div>
+   ${switcher}
    <a class="header-inquiry" href="/anfragen${suffix}"${current('inquiries')}>${esc(c.navInquiries)}<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
    <span class="header-note">${esc(c.headerNote)}</span>
   </nav>
-  ${switcher}
+  <a class="fz-saved" data-saved-link href="/?${preview?'preview=1&amp;':''}saved=1#uhren" aria-label="${english?'Saved watches':'Merkliste'}">
+   <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 3.2h14v18l-7-4.6-7 4.6Z"/></svg><span hidden></span>
+  </a>
   <a class="mobile-language" data-language="${other}" href="${esc(alternateURL)}" hreflang="${other}" data-no-translate aria-label="${english?'Switch to German':'Auf Englisch wechseln'}">${language.toUpperCase()}</a>
  </header>`;
 }

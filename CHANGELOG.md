@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 24. Dezember 2026 · Version 136 · Frankfurter Zeit
+
+Die private Website verwendet ein gezeichnetes Zifferblatt mit Frankfurter Ortszeit, eine mittige Wortmarke und Bronzeakzente. Die alphabetische Uhrenliste öffnet auf Wunsch die Fotogalerie. Merkliste, Bildposition, Filter und Rückkehr zur gewählten Ansicht sind berücksichtigt. Der Journalumschlag, die persönliche Kurzvorstellung und die Fußzeile funktionieren unabhängig von den Produktfotos. Die Texte des Einstiegs und der Kontaktaufruf sind im CMS editierbar. Der neue Auftritt verwendet lokal gelieferte Schriften. Die bestehenden CMS-Daten, Uhrenbilder, Zugriffsrechte und Abhängigkeiten blieben unverändert.
+
+160 Einzeltests, 267 CMS-Integrationsprüfungen, Typprüfung und Produktionsbuild bestanden. 26 geänderte öffentliche Dateien wurden bytegenau mit dem Build verglichen. Lokale Routenprüfung von je zwölf Seiten in Deutsch und Englisch und 48 simulierte Bildinteraktionen mit dem veröffentlichten Beispielbestand. Der Vorschaudienst war nicht erreichbar. Eine visuelle Prüfung im Browser und auf echten Endgeräten steht aus.
+
+Privat aktivierter Sites-Commit `72dd8f00eae5442ffa3ff8be0248c0cd9ea65bb9`. Der Ausgangsstand war Version 135 mit GitHub-Commit `4b172dda06c9366da47d4b6f38e2ca65f458e9b1`.
+
 ## 23. Dezember 2026 · Versionen 134 und 135 · Responsive Uhrenliste
 
 Filter, Merkliste, Ansichtswechsel, Uhren und Angebotshinweis sind in der Liste an gemeinsamen Außenkanten ausgerichtet. Breite Karten zeigen die Bedienzeile direkt unter den Uhrendaten. Auf schmalen Karten reicht sie über die ganze Breite. Version 135 vereinheitlicht die Position des Status unter dem Markennamen auf kleinen Bildschirmen, zeigt dort alle drei Hinweise und ergänzt die englische Übersetzung des Angebotshinweises. Keine Änderungen an CMS-Daten, Fotos, Berechtigungen oder Abhängigkeiten.

@@ -6,7 +6,7 @@ const tokens=Object.fromEntries([...css.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map
 function color(name){const v=tokens[name];assert(v,`Missing token ${name}`);return v.startsWith('var(')?color(v.slice(4,-1)):v}
 function luminance(hex){const rgb=hex.slice(1).match(/../g).map(n=>parseInt(n,16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722}
 function contrast(a,b){const values=[luminance(color(a)),luminance(color(b))].sort((a,b)=>b-a);return (values[0]+.05)/(values[1]+.05)}
-test('Midnight Ink semantic text pairs satisfy normal-text AA contrast',()=>{
+test('Frankfurt semantic text pairs satisfy normal-text AA contrast',()=>{
  for(const fg of ['--color-brand','--color-muted','--color-accent-text'])for(const bg of ['--color-page','--color-card','--color-stone'])assert(contrast(fg,bg)>=4.5,`${fg} on ${bg}`);
  for(const bg of ['--color-brand','--color-hover'])for(const fg of ['--color-page','--color-on-dark-muted'])assert(contrast(fg,bg)>=4.5,`${fg} on ${bg}`);
  for(const status of ['error','success','warning'])assert(contrast(`--color-${status}`,`--color-${status}-surface`)>=4.5,status);
@@ -22,7 +22,7 @@ test('Public styles no longer reference the old palette or undefined color roles
  const defined=new Set([...sheets.matchAll(/(--(?:color|palette)-[\w-]+)\s*:/g)].map(m=>m[1]));
  for(const [,name] of sheets.matchAll(/var\((--(?:color|palette)-[\w-]+)\)/g))assert(defined.has(name),name);
 });
-test('Cashmere catalogue keeps text, controls and copper indicators legible on both light surfaces',()=>{
+test('Paper catalogue keeps text, controls and bronze indicators legible on both light surfaces',()=>{
  for(const bg of ['--color-surface-boutique','--color-folio-surface']){
   for(const fg of ['--color-catalog-ink','--color-catalog-muted']) assert(contrast(fg,bg)>=4.5,fg+' on '+bg);
   for(const fg of ['--color-control-border','--color-accent']) assert(contrast(fg,bg)>=3,fg+' on '+bg);
@@ -32,7 +32,7 @@ test('Cashmere catalogue keeps text, controls and copper indicators legible on b
  assert(contrast('--color-catalog-ink','--color-catalog-line')>=4.5);
  assert(contrast('--color-page','--color-photo-dark')>=4.5);
 });
-test('About intro keeps ink and dark copper legible on cashmere',()=>{
+test('About intro keeps ink and dark bronze legible on linen',()=>{
  for (const fg of ['--color-brand','--color-muted','--color-accent-text']) {
   assert(contrast(fg,'--color-stone')>=4.5,fg);
  }
@@ -44,14 +44,14 @@ test('About intro keeps ink and dark copper legible on cashmere',()=>{
  assert.deepEqual(geometry('quartz'),geometry('stone'));
 });
 
-test('Quartz header and footer retain readable type and copper accents',()=>{
+test('Frankfurt header and footer retain readable type and bronze accents',()=>{
  for(const bg of ['--color-header-background','--color-footer-background']){
-  assert.equal(color(bg),'#49433F');
+  assert.equal(color(bg),'#111214');
   for(const fg of ['--color-header-text','--color-page','--color-heading-accent-on-dark','--color-on-dark-muted'])
    assert(contrast(fg,bg)>=4.5,fg+' on '+bg);
  }
- assert.equal(color('--color-brand'),'#192A33');
- assert.equal(color('--color-surface-boutique'),'#E4E0DA');
+ assert.equal(color('--color-brand'),'#242323');
+ assert.equal(color('--color-surface-boutique'),'#F7F6F2');
  const header=readFileSync(new URL('../public/about-tapisserie.css',import.meta.url),'utf8');
  const footer=readFileSync(new URL('../public/ivory-noir.css',import.meta.url),'utf8');
  assert.match(header,/header\.tapisserie-header\s*\{[^}]*--motif-stone:var\(--color-header-background\)[^}]*micro-quartz\.svg/);
@@ -60,10 +60,10 @@ test('Quartz header and footer retain readable type and copper accents',()=>{
 
 test('Public theme uses the approved colours for reading, catalogue, forms and controls',()=>{
  const expected={
-  '--color-page':'#F8F6F1','--color-stone':'#E4E0DA','--color-folio-surface':'#FDFCF9',
-  '--color-catalog-ink':'#192A33','--color-catalog-muted':'#605B55','--color-catalog-line':'#D1CBC2',
-  '--color-accent':'#7D503A','--color-heading-accent-on-dark':'#D8AD94','--color-control-border':'#7E776F',
-  '--color-surface-selected':'#E4E0DA','--color-on-action':'#FDFCF9','--color-hover':'#304752'
+  '--color-page':'#F7F6F2','--color-stone':'#EAE7DF','--color-folio-surface':'#FDFCF9',
+  '--color-catalog-ink':'#242323','--color-catalog-muted':'#595650','--color-catalog-line':'#D3D0C9',
+  '--color-accent':'#824E30','--color-heading-accent-on-dark':'#E0B182','--color-control-border':'#7E776F',
+  '--color-surface-selected':'#EAE7DF','--color-on-action':'#FDFCF9','--color-hover':'#42362E'
  };
  for(const [role,value] of Object.entries(expected))assert.equal(color(role),value,role);
  assert(contrast('--color-catalog-muted','--color-folio-surface')>=4.5);

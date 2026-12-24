@@ -1,14 +1,63 @@
-import {mountViews,catalogQuery} from './catalog-view.mjs';
+import {viewIcon,mountViews,catalogQuery} from './catalog-view.mjs?v=frankfurt';
+import {portrait} from './collection-data.mjs';
 import {mountFolioLayout} from './folio-layout.mjs';
-import {siteCopy} from './site-copy.mjs';
-import {createWatchCard,esc} from './boutique.mjs';
-import {FACETS,STATUS,normalize,emptyFilters,readFilters,filterQuery,matching,catalogSelection,arrivals,brandsFor,stockEntries,discoveryOptions} from './catalog-data.mjs';
+import {siteCopy} from './site-copy.mjs?v=frankfurt';
+import {createWatchCard,esc} from './boutique.mjs?v=frankfurt';
+import {FACETS,STATUS,normalize,emptyFilters,readFilters,filterQuery,matching,catalogSelection,arrivals,brandsFor,stockEntries,discoveryOptions,modelName,productName,productPath} from './catalog-data.mjs';
 const facetLabel=(key,value)=>key==='status'?(STATUS[value]||value):value;
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+// The index uses the same stock, links, bookmark IDs and filters as the gallery.
+// Do not construct gallery nodes or request photographs until a visitor asks for them.
+export function indexMarkup(e,preview=false,language=document.documentElement.lang){
+ const size=language==='en'?String(e.size||'').replace(/(\d),(\d)/,'$1.$2'):e.size;
+ const display=portrait(e)?.model||modelName(e);
+ const condition=e.status==='reserved'?'<small>Reserviert</small>':'';
+ return `<a class="wb-open fz-index-link" href="${esc(productPath(e,preview))}">
+  <span class="fz-maker">${esc(e.brand)}${condition}</span>
+  <span class="fz-model">${esc(display)}</span>
+  <span class="fz-size">${esc(size||'')}</span>
+  <span class="fz-ref">${e.reference?'Ref. '+esc(e.reference):''}</span>
+ </a><button type="button" class="fz-pin" data-save="${esc(e.id)}" aria-label="Uhr merken · ${esc(productName(e))}" aria-pressed="false">${viewIcon('bookmark')}</button>`;
+}
+
+function catalogHead(section,copy,disclosure,signal){
+ const tools=section.querySelector('.catalog-views');
+ const head=document.createElement('div');
+ head.className='fz-catalog-head';
+ const title=section.querySelector('h2');
+ title.className='fz-collection';
+ title.id='collection-heading';
+ section.setAttribute('aria-labelledby',title.id);
+ if(copy.boutiqueTitle==='Die Kollektion'||copy.boutiqueTitle==='The collection'){
+  title.innerHTML=document.documentElement.lang==='en'?'The <em>collection</em>':'Die <em>Kollektion</em>';
+  title.setAttribute('data-no-translate','');
+ }
+ const filter=document.createElement('button');
+ filter.type='button';
+ filter.className='fz-filter';
+ disclosure.id='fz-filters';
+ filter.setAttribute('aria-controls',disclosure.id);
+ filter.innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7h3m5 0h12M2 17h12m5 0h3"/><circle cx="7.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></svg><span>${esc(copy.boutiqueDiscovery||'Filter')}</span>`;
+ filter.append(disclosure.querySelector('.discovery-active'));
+ const toggle=()=>filter.setAttribute('aria-expanded',String(disclosure.open));
+ disclosure.addEventListener('toggle',toggle,{signal});
+ filter.addEventListener('click',()=>{disclosure.open=!disclosure.open;toggle()},{signal});
+ toggle();
+ tools.querySelector('[role=group]').before(disclosure.querySelector('.catalog-count'),filter);
+ disclosure.before(head);
+ head.append(title,tools);
+}
+
 export function mountCatalog({section,entries,settings={},preview=false,home=false,showAll=false}){
  const copy=siteCopy(settings);
+ const rows=new Map();
+ function currentFilters(){
+  const state=readFilters(location.search);
+  if(home&&!new URLSearchParams(location.search).has('sort'))state.sort='brand';
+  return state;
+ }
  entries=stockEntries(entries);
- const abort=new AbortController(),signal=abort.signal,cards=new Map();let f=readFilters(location.search),limit=showAll?Infinity:12,disposed=false;
+ const abort=new AbortController(),signal=abort.signal,cards=new Map();let f=currentFilters(),limit=showAll?Infinity:12,disposed=false;
  section.classList.add('catalog-page');if(home)section.classList.add('home-catalog');const heading=home?'h2':'h1';section.innerHTML=`${home?'<h2 class="visually-hidden">'+esc(copy.boutiqueTitle)+'</h2>':`<header class="catalog-heading"><p class="kicker">${esc(copy.boutiqueKicker)}</p><${heading}>${esc(copy.boutiqueTitle)}</${heading}><p class="catalog-intro">${esc(copy.boutiqueIntro)}</p></header>`}<details class="catalog-discovery"><summary class="catalog-discovery-toggle"><span class="discovery-title">${esc(copy.boutiqueDiscovery)}</span><span class="discovery-status"><span class="catalog-count" role="status" aria-live="polite"></span><span class="discovery-active"></span></span><span class="discovery-chevron" aria-hidden="true"></span></summary><div class="catalog-discovery-body"><form class="catalog-search" role="search"><label for="watch-search">${esc(copy.boutiqueSearch)}</label><div class="catalog-search-field"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="watch-search" type="search" maxlength="200" placeholder="${esc(copy.boutiquePlaceholder)}" autocomplete="off"><button type="submit">Suchen</button></div></form><div class="catalog-categories" role="group" aria-label="Angebotskategorie"><button type="button" data-condition="all">Alle Uhren</button><button type="button" data-condition="pre">Pre-owned</button><button type="button" data-condition="nos">New Old Stock</button></div><div class="catalog-toolbar"><button type="button" class="mobile-filter-open">Filter öffnen</button><label class="catalog-sort">Sortierung<select data-sort><option value="newest">Neueste Angebote</option><option value="recommended">Empfohlen</option><option value="price-asc">Preis aufsteigend</option><option value="price-desc">Preis absteigend</option><option value="brand">Marke A–Z</option><option value="small">Durchmesser aufsteigend</option><option value="large">Durchmesser absteigend</option></select></label></div><div class="catalog-filter-host" id="marken"></div><div class="catalog-chips" aria-label="Aktive Filter"></div><div class="catalog-result-line"><button type="button" class="textlink catalog-reset">Filter zurücksetzen</button></div></div></details><div id="watches" class="watch-grid catalog-grid"></div><p class="catalog-empty" hidden>${esc(copy.boutiqueEmpty)}</p>${settings.watchNote?`<p class="demo">${esc(settings.watchNote)}</p>`:""}<div class="catalog-pagination"><button type="button" class="textlink catalog-more">Weitere Uhren anzeigen</button></div>`;
  const disclosure=section.querySelector('.catalog-discovery');function revealAnchor(){if(location.hash==='#marken')disclosure.open=true}revealAnchor();window.addEventListener('hashchange',revealAnchor,{signal});
  const track=section.querySelector('#watches'),filterHost=section.querySelector('.catalog-filter-host'),form=document.createElement('div');form.className='catalog-filter-form';
@@ -35,32 +84,43 @@ export function mountCatalog({section,entries,settings={},preview=false,home=fal
  }
 
  const folios=mountFolioLayout(track,'catalog');
- const views=mountViews(track,entries,signal,render);
+ const views=mountViews(track,entries,signal,render,home);
+ if(home)catalogHead(section,copy,disclosure,signal);
  function saveURL(){
-  const q=catalogQuery(filterQuery(f,preview),views.selection,new URLSearchParams(location.search).get('lang'));
+  const q=catalogQuery(filterQuery(f,preview),views.selection,new URLSearchParams(location.search).get('lang'),home?f.sort:null);
   const url=location.pathname+(q?'?'+q:'')+(home?'#uhren':'');
   if(url!==location.pathname+location.search+location.hash)history.pushState(null,'',url);
  }
- // Reuse the current DOM on a view change, including the selected photo and open story.
+ // The index and gallery reuse their own nodes. A gallery keeps its photo and story.
  function render({reset=true,url=false,viewOnly=false}={}){
   if(disposed)return;
-  if(viewOnly){if(url)saveURL();folios.update();return}
+  if(viewOnly){reset=false}
   if(reset){limit=showAll?Infinity:12;cards.forEach(c=>c.flip(false,false))}
   if(url)saveURL();
   sync();
   const selected=views.filter(catalogSelection(entries,f)),shown=selected.slice(0,limit);
-  for(const e of shown)if(!cards.has(e.id))cards.set(e.id,createWatchCard(e,{preview,catalog:true}));
-  track.replaceChildren(...shown.map(e=>cards.get(e.id).root));
+  if(home&&views.selection.list){
+   for(const e of shown)if(!rows.has(e.id)){
+    const row=document.createElement('article');
+    row.className='fz-index-row';
+    row.innerHTML=indexMarkup(e,preview);
+    rows.set(e.id,row);
+   }
+   track.replaceChildren(...shown.map(e=>rows.get(e.id)));
+  }else{
+   for(const e of shown)if(!cards.has(e.id))cards.set(e.id,createWatchCard(e,{preview,catalog:true}));
+   track.replaceChildren(...shown.map(e=>cards.get(e.id).root));
+  }
   views.sync();
   folios.update();
  const empty=section.querySelector('.catalog-empty');
  empty.hidden=selected.length>0;
  empty.textContent=views.empty()?'Deine Merkliste ist leer.':copy.boutiqueEmpty;
  section.querySelector('.catalog-count').textContent=`${selected.length} ${selected.length===1?'Uhr':'Uhren'}${selected.length>limit?' · '+shown.length+' angezeigt':''}`;section.querySelector('.catalog-more').hidden=selected.length<=limit;
- const chips=section.querySelector('.catalog-chips');chips.replaceChildren();function chip(key,value,label){const b=document.createElement('button');b.type='button';b.className='filter-chip';b.textContent=label+' ×';b.setAttribute('aria-label',label+' entfernen');b.onclick=()=>{if(key==='q')f.q='';else if(key==='condition')f.condition='all';else if(key==='min'||key==='max')f[key]='';else f[key]=f[key].filter(v=>v!==value);render({url:true});(section.querySelector('.catalog-reset:enabled')||section.querySelector('.catalog-discovery-toggle')).focus()};chips.append(b)}
+ const chips=section.querySelector('.catalog-chips');chips.replaceChildren();function chip(key,value,label){const b=document.createElement('button');b.type='button';b.className='filter-chip';b.textContent=label+' ×';b.setAttribute('aria-label',label+' entfernen');b.onclick=()=>{if(key==='q')f.q='';else if(key==='condition')f.condition='all';else if(key==='min'||key==='max')f[key]='';else f[key]=f[key].filter(v=>v!==value);render({url:true});(section.querySelector('.catalog-reset:enabled')||section.querySelector(home?'.fz-filter':'.catalog-discovery-toggle')).focus()};chips.append(b)}
  if(f.q)chip('q',f.q,'Suche: '+f.q);if(f.condition!=='all')chip('condition',f.condition,f.condition==='pre'?'Pre-owned':'New Old Stock');for(const key of Object.keys(FACETS))for(const value of f[key])chip(key,value,FACETS[key]+': '+facetLabel(key,value));if(f.min!=='')chip('min',f.min,'Ab '+f.min+' €');if(f.max!=='')chip('max',f.max,'Bis '+f.max+' €');section.querySelector('.discovery-active').textContent=chips.children.length?chips.children.length+' aktiv':'';section.querySelector('.catalog-reset').disabled=chips.children.length===0;openButton.textContent='Filter öffnen'+(chips.children.length?' ('+chips.children.length+')':'');}
  section.querySelector('.catalog-search').addEventListener('submit',ev=>{ev.preventDefault();f.q=section.querySelector('#watch-search').value.trim();render({url:true})},{signal});section.querySelector('#watch-search').addEventListener('search',ev=>{if(!ev.target.value){f.q='';render({url:true})}},{signal});
- form.addEventListener('change',ev=>{const el=ev.target;if(el.dataset.facetKey){const key=el.dataset.facetKey;f[key]=el.checked?[...f[key],el.value]:f[key].filter(v=>normalize(v)!==normalize(el.value));render({url:true})}if(el.dataset.price){f[el.dataset.price]=el.value!==''&&Number.isFinite(Number(el.value))&&Number(el.value)>=0?el.value:'';render({url:true})}},{signal});section.querySelector('[data-sort]').addEventListener('change',ev=>{f.sort=ev.target.value;render({url:true})},{signal});section.querySelectorAll('[data-condition]').forEach(b=>b.addEventListener('click',()=>{f.condition=b.dataset.condition;render({url:true})},{signal}));section.querySelector('.catalog-reset').addEventListener('click',()=>{const sort=f.sort;f=emptyFilters();f.sort=sort;render({url:true})},{signal});section.querySelector('.catalog-more').addEventListener('click',()=>{const first=limit;limit+=12;render({reset:false});if(section.querySelector('.catalog-more').hidden)track.children[first]?.querySelector('.wb-open')?.focus()},{signal});window.addEventListener('popstate',()=>{f=readFilters(location.search);views.restore();render()},{signal});render();
+ form.addEventListener('change',ev=>{const el=ev.target;if(el.dataset.facetKey){const key=el.dataset.facetKey;f[key]=el.checked?[...f[key],el.value]:f[key].filter(v=>normalize(v)!==normalize(el.value));render({url:true})}if(el.dataset.price){f[el.dataset.price]=el.value!==''&&Number.isFinite(Number(el.value))&&Number(el.value)>=0?el.value:'';render({url:true})}},{signal});section.querySelector('[data-sort]').addEventListener('change',ev=>{f.sort=ev.target.value;render({url:true})},{signal});section.querySelectorAll('[data-condition]').forEach(b=>b.addEventListener('click',()=>{f.condition=b.dataset.condition;render({url:true})},{signal}));section.querySelector('.catalog-reset').addEventListener('click',()=>{const sort=f.sort;f=emptyFilters();f.sort=sort;render({url:true})},{signal});section.querySelector('.catalog-more').addEventListener('click',()=>{const first=limit;limit+=12;render({reset:false});if(section.querySelector('.catalog-more').hidden)track.children[first]?.querySelector('.wb-open')?.focus()},{signal});window.addEventListener('popstate',()=>{f=currentFilters();views.restore();render()},{signal});render();
  return {destroy(){disposed=true;folios.destroy();abort.abort();cards.forEach(c=>c.destroy());panel.remove();section.replaceChildren()}};
 }
 export function mountShowroom({section,entries,settings,preview=false}){
