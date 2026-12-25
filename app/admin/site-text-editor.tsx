@@ -6,15 +6,15 @@ import {copyKeys} from './sections.mjs';
 import type {Content} from '../../lib/cms/model';
 
 type Settings=Content['settings'];
-type Area='settings'|'about'|'inquiries'|'watches'|'articles';
-type Block=Exclude<keyof typeof copyKeys,'hero'>;
-const areas:Record<Area,Block[]>={settings:['global','footer'],about:['about','faq'],inquiries:['inquiries'],watches:['boutique'],articles:['journal']};
+type Area='hero'|'settings'|'about'|'inquiries'|'watches'|'articles';
+type Block=keyof typeof copyKeys;
+const areas:Record<Area,Block[]>={hero:['hero'],settings:['global','footer'],about:['about','faq'],inquiries:['inquiries'],watches:['boutique'],articles:['journal']};
 const titles={
- global:'Logo und Navigation',footer:'Fußzeile',about:'Meine Geschichte',faq:'Häufige Fragen',
+ hero:'Überschrift und Themenzeile',global:'Logo und Navigation',footer:'Fußzeile',about:'Meine Geschichte',faq:'Häufige Fragen',
  inquiries:'Anfrageformular',boutique:'Suche, Filter und Hinweis unter den Uhren',journal:'Überschrift, Einleitung und Artikelsuche'
 };
 const names:Record<string,string>={
- boutiqueTitle:'Überschrift für Screenreader',aboutSelectionText:'Text zur Auswahl',
+ boutiqueTitle:'Überschrift der Boutique',aboutSelectionText:'Text zur Auswahl',
  aboutLink:'Link unter dem Startseitenauszug',journalRead:'Link zum Leitartikel',contactAction:'Text des E-Mail-Links',
  navJournal:'Navigation · If you would ask me',inquiryPrivacyURL:'Link zum Datenschutz'
 };

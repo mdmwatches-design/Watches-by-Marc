@@ -22,7 +22,7 @@ test('Public styles no longer reference the old palette or undefined color roles
  const defined=new Set([...sheets.matchAll(/(--(?:color|palette)-[\w-]+)\s*:/g)].map(m=>m[1]));
  for(const [,name] of sheets.matchAll(/var\((--(?:color|palette)-[\w-]+)\)/g))assert(defined.has(name),name);
 });
-test('Paper catalogue keeps text, controls and bronze indicators legible on both light surfaces',()=>{
+test('Paper catalogue keeps text, controls and platinum indicators legible on both light surfaces',()=>{
  for(const bg of ['--color-surface-boutique','--color-folio-surface']){
   for(const fg of ['--color-catalog-ink','--color-catalog-muted']) assert(contrast(fg,bg)>=4.5,fg+' on '+bg);
   for(const fg of ['--color-control-border','--color-accent']) assert(contrast(fg,bg)>=3,fg+' on '+bg);
@@ -32,7 +32,7 @@ test('Paper catalogue keeps text, controls and bronze indicators legible on both
  assert(contrast('--color-catalog-ink','--color-catalog-line')>=4.5);
  assert(contrast('--color-page','--color-photo-dark')>=4.5);
 });
-test('About intro keeps ink and dark bronze legible on linen',()=>{
+test('About intro keeps ink and graphite legible on mineral grey',()=>{
  for (const fg of ['--color-brand','--color-muted','--color-accent-text']) {
   assert(contrast(fg,'--color-stone')>=4.5,fg);
  }
@@ -44,7 +44,7 @@ test('About intro keeps ink and dark bronze legible on linen',()=>{
  assert.deepEqual(geometry('quartz'),geometry('stone'));
 });
 
-test('Frankfurt header and footer retain readable type and bronze accents',()=>{
+test('Frankfurt header and footer retain readable type and platinum accents',()=>{
  for(const bg of ['--color-header-background','--color-footer-background']){
   assert.equal(color(bg),'#111214');
   for(const fg of ['--color-header-text','--color-page','--color-heading-accent-on-dark','--color-on-dark-muted'])
@@ -60,10 +60,11 @@ test('Frankfurt header and footer retain readable type and bronze accents',()=>{
 
 test('Public theme uses the approved colours for reading, catalogue, forms and controls',()=>{
  const expected={
-  '--color-page':'#F7F6F2','--color-stone':'#EAE7DF','--color-folio-surface':'#FDFCF9',
+  '--color-page':'#F7F6F2','--color-stone':'#E7E9E8','--color-folio-surface':'#FDFCF9',
   '--color-catalog-ink':'#242323','--color-catalog-muted':'#595650','--color-catalog-line':'#D3D0C9',
-  '--color-accent':'#824E30','--color-heading-accent-on-dark':'#E0B182','--color-control-border':'#7E776F',
-  '--color-surface-selected':'#EAE7DF','--color-on-action':'#FDFCF9','--color-hover':'#42362E'
+  '--color-accent':'#55565B','--color-heading-accent-on-dark':'#D2D1CF','--color-control-border':'#7E776F',
+  '--color-surface-selected':'#E7E9E8','--color-on-action':'#FDFCF9','--color-hover':'#393A3E',
+  '--color-header-text':'#F9F6EF','--color-on-dark-muted':'#E7E6DB'
  };
  for(const [role,value] of Object.entries(expected))assert.equal(color(role),value,role);
  assert(contrast('--color-catalog-muted','--color-folio-surface')>=4.5);

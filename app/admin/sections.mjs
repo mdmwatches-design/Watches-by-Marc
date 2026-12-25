@@ -10,8 +10,8 @@ export const pages={
 };
 export const copyKeys={
  global:['logoFirstLine','logoSecondLine','logoDescriptor','headerNote','navBoutique','navJournal','navAbout','navInquiries'],
- hero:[1,2,3].flatMap(n=>['Title','Text','Action'].map(k=>'heroSlide'+n+k)).concat(['heroPhotoLabel','heroPhotoTitle','heroAction','stripOne','stripTwo','stripThree']),
- boutique:['boutiqueDiscovery','boutiqueSearch','boutiquePlaceholder','boutiqueEmpty','boutiqueTitle'],
+ hero:['boutiqueTitle','stripOne','stripTwo','stripThree'],
+ boutique:['boutiqueDiscovery','boutiqueSearch','boutiquePlaceholder','boutiqueEmpty'],
  journal:['journalKicker','journalTitle','journalIntro','journalRead','journalSearch','journalPlaceholder','journalEmpty','journalNoResults'],
  about:['aboutKicker','aboutPageTitle','aboutLink','aboutStoryTitle','aboutMotivationTitle','aboutMotivationText','aboutSelectionTitle','aboutSelectionText','contactAction'],
  faq:['faqTitle','faqIntro'],
@@ -21,8 +21,8 @@ export const copyKeys={
 export function activeTranslations({settings,watches,articles}){
  const copy=siteCopy(settings);
  const pageCopy=Object.fromEntries(Object.values(copyKeys).flat().filter(k=>k!=='inquiryPrivacyURL').map(k=>[k,copy[k]]));
- const {aboutTitle,aboutText,watchNote,footerNote,faqItems,heroImage,heroImages}=settings;
- return translationSources({settings:{aboutTitle,aboutText,watchNote,footerNote,faqItems,heroImage,heroImages,pageCopy},watches,articles});
+ const {aboutTitle,aboutText,watchNote,footerNote,faqItems}=settings;
+ return translationSources({settings:{aboutTitle,aboutText,watchNote,footerNote,faqItems,pageCopy},watches,articles});
 }
 export function orderedEntries(group,entries){
  return group==='articles'?newestArticles(entries):newest(entries);

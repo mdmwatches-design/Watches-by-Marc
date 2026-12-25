@@ -18,10 +18,10 @@
   --palette-gallery: #FAFAF8;
   --palette-mineral: #E7E9E8;
   --palette-white: #FFFFFF;
-  --palette-copper: #926249;
-  --palette-light-copper: #E0B182;
-  --color-heading-accent: var(--palette-copper);
-  --color-heading-accent-on-dark: var(--palette-light-copper);
+  --palette-graphite: #55565B;
+  --palette-platinum: #D2D1CF;
+  --color-heading-accent: var(--palette-graphite);
+  --color-heading-accent-on-dark: var(--palette-platinum);
   --text-reading-measure: 68ch;
   --space-editorial-section: clamp(40px,6vw,104px);
   --palette-slate: #4F5C63;
@@ -35,9 +35,9 @@
   --color-border: var(--palette-border);
   /* Stronger than decorative dividers: form boundaries and focus indicators. */
   --color-control-border: #738087;
-  --color-accent: var(--palette-copper);
-  --color-accent-text: #824E30;
-  --color-hover: #42362E;
+  --color-accent: var(--palette-graphite);
+  --color-accent-text: var(--palette-graphite);
+  --color-hover: #393A3E;
   --color-focus: var(--palette-ink);
   --color-disabled: var(--palette-slate);
   --color-surface-disabled: var(--palette-mineral);
@@ -57,14 +57,14 @@
   --color-surface-cabinet: var(--palette-mineral);
   --color-surface-discovery: var(--color-folio-surface);
   --color-surface-arrivals: var(--color-surface-boutique);
-  --color-dark-control: #293F4A;
-  --color-dark-control-hover: #344D59;
+  --color-dark-control: #2B2C30;
+  --color-dark-control-hover: #393A3E;
   --color-header-background: var(--palette-quartz);
   --color-footer-background: var(--palette-quartz);
   --color-header-text: #F9F6EF;
-  --color-on-dark-muted: #D2DADD;
-  --color-border-on-dark: #8B9BA3;
-  --color-track-on-dark: #3E505A;
+  --color-on-dark-muted: #E7E6DB;
+  --color-border-on-dark: #929398;
+  --color-track-on-dark: #434449;
   --color-photo-dark: #111214;
   --color-overlay: #111214EB;
   --color-shadow: color-mix(in srgb, var(--palette-ink) 10%, transparent);
@@ -81,11 +81,9 @@
 /* The editorial workspace and visitor pages share the approved palette. */
 :root[data-wbm-theme="quartz"], :root:has(.cms) {
   --palette-gallery: #F7F6F2;
-  --palette-mineral: #EAE7DF;
   --palette-white: #FDFCF9;
   --palette-slate: #595650;
   --palette-border: #D3D0C9;
-  --palette-copper: var(--color-accent-text);
   --color-control-border: #7E776F;
   --color-folio-surface: var(--color-card);
   --color-surface-boutique: var(--color-page);
@@ -93,5 +91,4 @@
   --color-catalog-muted: var(--color-muted);
   --color-catalog-line: var(--color-border);
   --color-surface-selected: var(--color-stone);
-  --color-on-dark-muted: var(--color-stone);
 }

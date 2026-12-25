@@ -1,5 +1,15 @@
 # Entwicklung von Watches by Marc
 
+## 25. Dezember 2026 · Version 138 · Frankfurter Zeit in Tiefschwarz und Platin
+
+Die Boutique beginnt unmittelbar unter der Navigation. Die sichtbare Überschrift und bis zu drei Hinweise kommen aus dem CMS. Die frühere Hero-Bildfolge samt Steuerung entfällt auf der Website und in der Entwurfsvorschau. Die Verwaltung bietet stattdessen die Texte des Einstiegs an. Bilddateien, Ausschnitte, CMS-Inhalte, Galerien und Zugriffsrechte blieben erhalten.
+
+Das Guilloché „Horizont“ hinterlegt den About-Teaser und die Journalüberschrift. Die Mikro-Tapisserie erscheint in der Kopf- und Fußzeile und im hellen About-Seitenkopf. Das Journal öffnet jetzt die Leseliste, ohne zusätzlich den älteren Dialog für gruppierte Einträge auszulösen.
+
+Typprüfung und Produktionsbuild waren erfolgreich. 157 Einzeltests und 336 CMS-Integrationsprüfungen bestanden. Die lokale Prüfung mit der vorhandenen Inhaltskopie umfasste zwölf Routen je Sprache. Simuliert wurden unter anderem die Leseliste, Menü und Fokus, Filter, Listen- und Kartenansicht sowie 48 Detailfälle mit Tipp- und Wischgesten. Für 16 Breiten von 320 bis 2560 px wurden die Gravur und die Kartenmaße rechnerisch geprüft, das Raster zusätzlich mit bis zu 200 % Schriftgröße. Die Browser-Vorschau war nicht erreichbar. Eine visuelle Abnahme auf realen Endgeräten steht aus.
+
+Privat aktiviert mit Sites-Commit `d3a10a0a8e65ea58574be88fee88ab2a8c7dead5`. Der GitHub-Abgleich baut auf `599a94911455e43c23bb4ac16aad049f61ea4c5e` auf. Die ursprüngliche Sicherung von Version 104 bleibt unverändert.
+
 ## 24. Dezember 2026 · Version 137 · Nur die Farbpalette
 
 Die Website verwendet wieder den Aufbau von Version 135, einschließlich der ursprünglichen Navigation, der Startseite mit Bildwechsel, der Uhrenkarten und der responsiven Liste. Typografie, Texte, Bilddateien, Funktionen und Verwaltungsoberfläche entsprechen diesem Stand. Die zusätzlichen Elemente von Version 136 wurden zurückgenommen. CMS-Daten und dynamische Medien blieben unverändert.

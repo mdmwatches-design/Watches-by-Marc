@@ -1,6 +1,5 @@
 'use client';
 import type {Content,Entry} from '../../lib/cms/model';
-import {heroSlides} from '../../public/cinematic-hero.mjs';
 import {photoFrame} from '../../public/photo-presentation.mjs';
 import {siteCopy} from '../../public/site-copy.mjs';
 import {formatPrice} from '../../public/watch-entry-helpers.mjs';
@@ -12,14 +11,11 @@ export function entryName(e:Entry,watch:boolean){
 }
 export default function Overview({content,open,create}:{content:Content;open:(s:keyof typeof pages,id?:string)=>void;create:(s:'watches'|'articles')=>void}){
  const copy=siteCopy(content.settings);
- const first=heroSlides(content.settings,content.watches)[0];
- const image=first?.image;
  const watches:Entry[]=orderedEntries('watches',content.watches);
  const articles:Entry[]=orderedEntries('articles',content.articles);
  return <div className="desk">
-  <button className="cover" onClick={()=>open('hero')} aria-label="Titelbilder und Themenzeile bearbeiten">
-   {image&&<img src={image.url} alt="" style={{objectPosition:photoFrame(image,'hero').position,objectFit:photoFrame(image,'hero').fit as 'cover'|'contain'}}/>}
-   <span><small>Startseite</small><strong>{first?.title||'Titelbilder'}</strong><span className="edit-link">Titelbilder bearbeiten</span></span>
+  <button className="cover" onClick={()=>open('hero')}>
+   <span><small>Startseite</small><strong>{copy.boutiqueTitle.trim()||copy.navBoutique||content.settings.brand}</strong><span className="edit-link">Überschrift und Themenzeile bearbeiten</span></span>
   </button>
   <div className="desk-head"><h2>{copy.navBoutique||'Boutique'}</h2><button className="text-button" onClick={()=>open('watches')}>Alle Uhren ({watches.length})</button><button onClick={()=>create('watches')}>+ Uhr anlegen</button></div>
   <div className="desk-watches">{watches.slice(0,5).map(e=><button key={e.id} className="desk-watch" onClick={()=>open('watches',e.id)}>

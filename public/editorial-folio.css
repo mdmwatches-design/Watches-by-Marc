@@ -209,13 +209,6 @@
 }
 body>main:has(.home-catalog>.catalog-grid[data-view=list])>.strip {
  padding-inline:max(var(--layout-gutter),calc((100% - 70rem)/2));
- display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px
-}
-@media (max-width:48rem){
- body>main:has(.home-catalog>.catalog-grid[data-view=list])>.strip{
-  flex-direction:column;align-items:flex-start;text-align:left;padding-block:16px;overflow-wrap:anywhere
- }
- body>main:has(.home-catalog>.catalog-grid[data-view=list])>.strip>span{display:block;max-width:100%}
 }
 .catalog-page .catalog-grid[data-view=list]{grid-template-columns:minmax(0,1fr);row-gap:clamp(12px,1.6cqi,20px)}
 .catalog-grid[data-view=list]>.folio-card.watch-card{

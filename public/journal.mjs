@@ -15,7 +15,8 @@ function mountJournal({section,entries,archive=false,preview=false,settings={}})
   const resetState=()=>({q:'',topic:'',saved:false,lead:''});
   let state=resetState(),view,origin=null,blockClick=0;
   section.classList.add('journal','journal-page','reading-room');
-  section.innerHTML=`<div class="rr-wrap">
+  section.innerHTML=`<div class="rr-titleband"><div class="rr-wrap"><div class="rr-mast"><h1>${accentHeading(copy.journalTitle,'journalTitle')}</h1><p>${esc(copy.journalIntro)}</p></div></div></div>
+  <div class="rr-wrap">
     <div class="rr-toolbar">
       <span class="rr-kicker">${esc(copy.journalKicker)}</span>
       <div class="rr-tools">
@@ -28,7 +29,6 @@ function mountJournal({section,entries,archive=false,preview=false,settings={}})
       <div><input id="article-search" name="q" type="search" autocomplete="off" placeholder="${esc(copy.journalPlaceholder)}" aria-controls="article-results">
       <button type="button" data-clear-search aria-label="${w.clear}">${icon('close')}</button></div>
     </form>
-    <div class="rr-mast"><h1>${accentHeading(copy.journalTitle,'journalTitle')}</h1><p>${esc(copy.journalIntro)}</p></div>
     <div class="rr-feature"></div>
     <div class="rr-section">
       <h2 id="rr-heading"></h2>
