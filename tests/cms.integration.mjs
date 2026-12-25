@@ -90,7 +90,7 @@ try{
  }
  // Shared showroom, catalog routes and immutable first-publication dates.
  const oldBoutique=await expectStatus(hit('/boutique?lang=en&q=Omega',{redirect:'manual'}),307);assert.equal(oldBoutique.headers.get('location'),'https://site.test/?lang=en&q=Omega#uhren');checks++;const homeHTML=await (await expectStatus(hit('/'),200)).text();assert(!homeHTML.includes('id="journal"'));assert(homeHTML.includes('data-wbm-theme="quartz"'));checks++;
- for(const name of ['heritage-tokens','heritage','ivory-noir','inquiries']){
+ for(const name of ['heritage-tokens','heritage','inquiries']){
   assert(homeHTML.includes('href="/'+name+'.css?v=platin-1"'));checks++;
  }
  assert(homeHTML.includes('<header class="tapisserie-header">'));checks+=2;await expectStatus(hit('/boutique/'+watch.id),200);await expectStatus(hit('/boutique/not-found'),404);await expectStatus(hit('/boutique?preview=1',{redirect:'manual'}),307);await expectStatus(hit('/?preview=1'),403);
@@ -115,9 +115,10 @@ try{
  faqDraft.settings.aboutText='Zeit bleibt. Uhren erzählen.\n\nFortsetzung auf der About-Seite.';
  const faqSaved=await (await expectStatus(write(faqDraft,journalSaved.revision,'save'),200)).json();assert.deepEqual(faqSaved.content.settings.faqItems,faqDraft.settings.faqItems);checks++;
  const faqPreview=await (await expectStatus(hit('/about?preview=1',{headers:owner}),200)).text();assert(faqPreview.includes('<span>Testfrage</span>'));assert(!faqPreview.includes('<span>Private Frage</span>'));checks+=2;
- const teaserPreview=await (await expectStatus(hit('/?preview=1',{headers:owner}),200)).text();
- assert.match(teaserPreview,/<p>Zeit bleibt\. Uhren erzählen\.<\/p><a class="textlink mdm-about-home-link" href="\/about\?preview=1">/);
- assert(!teaserPreview.includes('Fortsetzung auf der About-Seite.'));
+ const homePreview=await (await expectStatus(hit('/?preview=1',{headers:owner}),200)).text();
+ assert.doesNotMatch(homePreview,/id="sammler"|mdm-about-home-link|Zeit bleibt\. Uhren erzählen\.|Fortsetzung auf der About-Seite\./);
+ assert.match(homePreview,/<a href="\/about\?preview=1"/);
+ assert(faqPreview.includes('<p>Zeit bleibt. Uhren erzählen.</p>'));checks++;
  assert(faqPreview.includes('<p>Fortsetzung auf der About-Seite.</p>'));checks+=3;
  const faqLiveBefore=await (await hit('/about')).text();assert(!faqLiveBefore.includes('<span>Testfrage</span>'));checks++;
  const duplicateFAQ=structuredClone(faqDraft);duplicateFAQ.settings.faqItems.push(duplicateFAQ.settings.faqItems[0]);await expectStatus(write(duplicateFAQ,faqSaved.revision,'save'),400);
@@ -151,12 +152,18 @@ try{
   const settings=JSON.parse(html.match(/<script id="site-data" type="application\/json">(.*?)<\/script>/s)[1]).content.settings;
   assert(!Object.keys({...settings,...settings.pageCopy}).some(k=>k.startsWith('hero')));
   assert.equal(html.includes('href="/reading-room.css?v=platin-1"'),page.startsWith('/journal'));
-  assert(html.includes('src="/site-content.js?v=platin-1"'));checks+=4;
+  assert(html.includes('src="/site-content.js?v=platin-2"'));checks+=4;
+  assert(html.includes('href="/responsive-shell.css?v=platin-2"'));
+  assert(html.includes('href="/ivory-noir.css?v=platin-2"'));checks+=2;
   if(page==='/'){
    assert.match(html,/<main><div class="strip collection-intro"><h1 id="collection-title">[^<]+<\/h1>/);
    assert.equal((html.match(/<h1\b/g)||[]).length,1);
-   assert.match(html,/<section id="uhren" aria-labelledby="collection-title"><\/section><section class="about" id="sammler">/);
-   checks+=3;
+   assert.match(html,/<section id="uhren" aria-labelledby="collection-title"><\/section><\/main>\s*<footer>/);
+   assert.doesNotMatch(html,/id="sammler"|mdm-about-home-link/);
+   assert(!('aboutTitle' in settings||'aboutText' in settings||'aboutLink' in settings.pageCopy));
+   assert.match(html,/<a href="\/about"/);
+   assert.match(html,/<a href="\/journal"/);
+   checks+=7;
   }
   assert.match(html,/href="\/masthead\.css\?v=full-width-1"/);
   assert(html.includes('<meta name="theme-color" content="#111214">'));

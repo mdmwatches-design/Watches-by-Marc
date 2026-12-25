@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 25. Dezember 2026 · Version 139 · Abschluss der Startseite
+
+Unter den Uhren entfällt der dunkle About-Teaser mit Textauszug, Guilloché und Links. Die Fußzeile schließt direkt an die Boutique an. Die vollständige Geschichte auf der About-Seite, die Menüpunkte und das Journal mit seiner Gravur bleiben erhalten. Die Verwaltung blendet das frühere Linkfeld und den Hinweis zum Auszug aus. Gespeicherte CMS-Inhalte und Medien blieben unverändert.
+
+Typprüfung, Produktionsbuild, 157 Einzeltests und 368 CMS-Integrationsprüfungen bestanden. Die lokale Prüfung umfasste zwölf Routen je Sprache sowie die simulierte Bedienung von Startseite und Journal bei sechs Breiten von 320 bis 1920 px. Das mobile Menü, die Leseliste und 48 Detailfälle der Uhrengalerie bestanden die Funktionsprüfungen. Die Browser-Vorschau war nicht erreichbar.
+
+Privat aktiviert mit Sites-Commit `8e8b7881a05cd02eb019672b6053f5bf93d11f49`. Der GitHub-Abgleich baut auf `6ad13dc2efadf7cdd563e92d41576d01cf7299da` auf.
+
 ## 25. Dezember 2026 · Version 138 · Frankfurter Zeit in Tiefschwarz und Platin
 
 Die Boutique beginnt unmittelbar unter der Navigation. Die sichtbare Überschrift und bis zu drei Hinweise kommen aus dem CMS. Die frühere Hero-Bildfolge samt Steuerung entfällt auf der Website und in der Entwurfsvorschau. Die Verwaltung bietet stattdessen die Texte des Einstiegs an. Bilddateien, Ausschnitte, CMS-Inhalte, Galerien und Zugriffsrechte blieben erhalten.

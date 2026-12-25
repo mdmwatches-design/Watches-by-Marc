@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 138
+# Watches by Marc · Gestaltung der Version 139
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -23,7 +23,7 @@ Die Farbrollen von „Frankfurter Zeit“ stehen in `public/heritage-tokens.css`
 
 | Verwendung | Wert |
 | --- | --- |
-| Kopfzeile, Fußzeile, About-Teaser und Journaltitel | Tiefschwarz #111214 |
+| Kopfzeile, Fußzeile und Journaltitel | Tiefschwarz #111214 |
 | Unterzeile auf Tiefschwarz | #E7E6DB |
 | Schrift auf Schwarz | Elfenbein #F9F6EF |
 | About-Seitenkopf, Anfrage-Einstieg und Auswahlflächen | Mineralgrau #E7E9E8 |
@@ -44,7 +44,7 @@ Platin auf Tiefschwarz erreicht rechnerisch 12,28 zu 1. Graphit auf Papier errei
 
 ### Guilloché „Horizont“
 
-Der About-Teaser der Startseite und die Überschrift des Journals tragen die Gravur. Der Bogen kommt ausschließlich von oben. Je Ring folgen 64 gewölbte Facetten aufeinander. Benachbarte Ringe sind um eine halbe Facette versetzt. Der Mittelpunkt liegt bei 49 % der Breite und 24 % der Höhe über dem oberen Rand. Die Mustergröße beträgt 87 %, die Deckkraft maximal 57,6 %, die Weichheit 59 %. Der Bogen läuft über 64 % der Höhe aus, bis 790 px Abschnittsbreite über rund 55 %.
+Die Gravur erscheint ausschließlich hinter der Überschrift des Journals. Der Bogen kommt ausschließlich von oben. Je Ring folgen 64 gewölbte Facetten aufeinander. Benachbarte Ringe sind um eine halbe Facette versetzt. Der Mittelpunkt liegt bei 49 % der Breite und 24 % der Höhe über dem oberen Rand. Die Mustergröße beträgt 87 %, die Deckkraft maximal 57,6 %, die Weichheit 59 %. Der Bogen läuft über 64 % der Höhe aus, bis 790 px Abschnittsbreite über rund 55 %.
 
 `public/guilloche.mjs` zeichnet das Relief in kurzen Schritten auf ein dekoratives Canvas. Es berücksichtigt die Größe des Abschnitts und nimmt die Helligkeit ab der ersten Textzeile weiter zurück. Beim Wechsel der Breite wird neu gezeichnet. Die Gravur bleibt statisch. Der Text behält seinen Platz, auch wenn Canvas nicht verfügbar ist.
 
@@ -69,7 +69,7 @@ Beide Muster liegen hinter dem Inhalt. Sie nehmen keine Klicks an und verschwind
 - **Katalog** ist auf der Startseite bei `#uhren` eingebunden. Filter, aktive Auswahlen, Zurücksetzen, Sortierung und URL-Zustand bilden eine Einheit. Bis 640 px wechselt das Filterformular in einen Dialog. Die Markenleiste verwendet natives horizontales Scrollen.
 - **Produktkarte** verwendet einen randfüllenden quadratischen Bildbereich und eine getrennte Navigationsleiste. Die Galerie hat 44-px-Pfeiltasten. Die porzellanweiße Karte mit feinem silbergrauem Rand hat einen Radius von 10 px und eine Übergangsdauer von 340 ms. Bei ausreichender Breite erstreckt sich die offene Karte über zwei Spalten. Sonst stehen die Informationen untereinander. Die Bildfläche bleibt beim Öffnen unverändert.
 - **Produktdetail** zeigt eine Galerie im Format 4 zu 3. Ab 1000 px Breite und 780 px Höhe kann sie mit 24 px Abstand oben stehen bleiben. Bis 800 px gelten die kompakten Regeln. Bildwechsel, Wischgesten, Zoom, Verschieben, Tastatursteuerung und Rückkehr zum Auslöser zusammen prüfen.
-- **About-Teaser** auf der Startseite zeigt aus dem ersten Absatz höchstens zwei Sätze mit einem Richtwert von 160 Zeichen. Nach einem vollständigen Satz steht kein zusätzliches Auslassungszeichen. Ist schon der erste Satz zu lang, endet der Auszug an einer Wortgrenze mit „ …“. Der Link „Mehr über Watches by Marc“ führt zu `/about`. Für alle Bildschirmbreiten gilt derselbe Text mit natürlichem Umbruch. Der vollständige CMS-Text bleibt erhalten.
+- **Abschluss der Startseite** Nach der Boutique mit dem Angebotshinweis folgt direkt die Fußzeile mit Mikro-Tapisserie. Im Menü bleiben About und Journal erreichbar. Der vollständige Text von Marc steht auf der About-Seite.
 - **Journal und About** verwenden die Überlagerungen aus ivory-noir.css. Die Regeln des Reading Room für das Journal stehen weiter unten. Das große About-Intro und die FAQ-Aufklappfelder behalten ihre Abstände. Einzelartikel haben eigene Metadaten und Links. Das Journal-Mosaik bleibt als Modul erhalten. Die Startseitenantwort von Version 104 entfernt die frühere Journal-Sektion.
 - **Anfragen und Verwaltung** verwenden die bestehenden Formulare, Statusmeldungen, Fotoauswahl und Validierung. Die Adminansicht besitzt ein eigenes Stylesheet in `app/admin/admin.css`. Vorschau, Veröffentlichung und Entwurf bleiben getrennt.
 
@@ -81,7 +81,7 @@ Die Kopfzeile verwendet Tiefschwarz mit Tapisserie-Relief und die platinfarbene 
 
 - Unter „Startseite“ lassen sich die sichtbare Hauptüberschrift sowie die drei Hinweise bearbeiten. Die früheren Bildfelder und Folientexte bleiben im Datenmodell und im Export. Die Verwaltung blendet sie aus.
 - Boutique und „If you would ask me“ enthalten Suchfelder, Sichtbarkeitsfilter und die Texte der jeweiligen Seite. Bilder, weitere Angaben und Verknüpfungen sind aufklappbar.
-- About bündelt Geschichte, Startseitenauszug, Motivation, Auswahl, Kontakt und FAQ. Anfragen zeigt die interne Empfängeradresse und den Versandstatus der aktiven Website.
+- About bündelt Geschichte, Motivation, Auswahl, Kontakt und FAQ. Anfragen zeigt die interne Empfängeradresse und den Versandstatus der aktiven Website.
 - Kopf & Fuß enthält Wortmarke, Navigation und Fußzeile. Mediathek und Englisch sind gemeinsame Werkzeuge. Export und Neuladen liegen am Seitenende.
 - `app/admin/sections.mjs` legt aktive Textfelder, Listenreihenfolge und Vorschauziele fest. Bei neuen Bereichen die deutsche Bearbeitung und die englische Textauswahl zusammen prüfen. Das Ausblenden historischer Felder darf die gespeicherten Werte nicht löschen.
 

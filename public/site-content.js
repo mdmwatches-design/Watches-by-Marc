@@ -29,7 +29,7 @@ showroom=mountCatalog({section:$('#uhren'),entries:c.watches,settings:c.settings
 }
 if(page==='journal'){document.title='If you would ask me — '+c.settings.brand;if(preview)document.body.insertAdjacentHTML('afterbegin','<aside class="preview-banner">Entwurfsvorschau · <a href="/admin">Zur Verwaltung ↗</a></aside>')}
 const journal=page==='journal'?mountJournal({section:$('#journal'),entries:c.articles,archive:true,preview,settings:c.settings}):null;
-const dial=page==='home'?$('#sammler'):$('.rr-titleband');
+const dial=journal?$('.rr-titleband'):null;
 if(dial){
  const controller=new AbortController();
  window.addEventListener('pagehide',event=>{if(!event.persisted)controller.abort()});

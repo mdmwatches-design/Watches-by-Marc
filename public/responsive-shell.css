@@ -79,27 +79,6 @@ body>footer>* {min-width:0;overflow-wrap:anywhere}
 body>main>:is(.article-related,.article-products) {padding-inline:var(--layout-gutter)}
 body>main .article-related-grid {max-width:none}
 
-/* Home About teaser: heading and prose share a grid row, regardless of copy length. */
-body>main>.about#sammler {
- grid-template-columns:minmax(0,1fr) minmax(0,1fr);
- column-gap:clamp(32px,5vw,96px);row-gap:20px;align-items:start;
-}
-.about#sammler>div:first-child {display:contents}
-.about#sammler .tiny {grid-column:1;grid-row:1;margin:0;line-height:1.6}
-.about#sammler h2 {grid-column:1;grid-row:2;margin:0;line-height:1.12;text-wrap:balance;overflow-wrap:break-word}
-.about#sammler>div:last-child {grid-column:2;grid-row:2;min-width:0;max-width:72ch;align-self:start}
-.about#sammler>div:last-child p {margin:0 0 18px;font-size:16px;line-height:1.8;text-wrap:pretty;overflow-wrap:break-word}
-.about#sammler>div:last-child p:last-of-type {margin-bottom:0}
-.about#sammler>div:last-child .textlink {
- display:inline-flex;align-items:center;min-height:44px;margin:20px 24px 0 0;padding:0;
-}
-@media(max-width:800px){
- body>main>.about#sammler {grid-template-columns:minmax(0,1fr);gap:18px}
- .about#sammler .tiny {grid-column:1;grid-row:1}
- .about#sammler h2 {grid-column:1;grid-row:2}
- .about#sammler>div:last-child {grid-column:1;grid-row:3;max-width:72ch}
-}
-
 /* Footer signature: restrained Oxide Copper on the gallery surface. */
 body>footer .logo {color:var(--color-accent)}
 body>footer .logo:hover {color:var(--color-accent-text)}

@@ -1,33 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {aboutTeaser,renderHomeAbout} from '../public/about-template.mjs';
+import {renderAbout} from '../public/about-template.mjs';
 import {createTranslator,localizeContent} from '../public/i18n/core.mjs';
+import {renderHeader} from '../public/header-brand.mjs';
 
 const intro='Es gibt einfach manche Dinge die über Generationen hinweg nicht an Relevanz verlieren. So ist es auch mit Uhren.';
-test('A complete opening paragraph needs no ellipsis',()=>{
- assert.equal(aboutTeaser('  '+intro+' \r\n \r\nWeitere Gedanken.'),intro);
- assert.equal(aboutTeaser('Ein Satz. Noch einer. Und ein dritter.'),'Ein Satz. Noch einer.');
- assert.equal(aboutTeaser(''), '');
+const settings={aboutTitle:'Die Zeit',aboutText:intro+'\n\nWeiterlesen & entdecken.',pageCopy:{aboutLink:'Ehemaliger Teaserlink'}};
+test('The dedicated About page still shows the entire story, including later paragraphs',()=>{
+ const html=renderAbout(settings);
+ assert(html.includes('<p>'+intro+'</p><p>Weiterlesen &amp; entdecken.</p>'));
+ assert(html.includes('<p class="mdm-about-lead">Die Zeit</p>'));
+ assert(!html.includes(settings.pageCopy.aboutLink));
 });
-
-test('A long opening prefers a sentence end, then a word boundary',()=>{
- const long='Jede Uhr erzählt '+ 'eine besondere Geschichte '.repeat(9)+'aus dem Leben.';
- assert.equal(aboutTeaser('Ein Moment. '+long),'Ein Moment.');
- const excerpt=aboutTeaser(long);
- assert.ok(excerpt.length<=162);
- assert.ok(excerpt.endsWith(' …'));
- assert.ok(long.startsWith(excerpt.slice(0,-1)));
+test('The full English story is independent of the removed home excerpt',()=>{
+ const en=localizeContent({settings},createTranslator());
+ const html=renderAbout(en.settings,false,createTranslator());
+ assert(html.includes('Some things never lose their relevance, generation after generation. Watches are one of them.'));
+ assert(html.includes('Weiterlesen &amp; entdecken.'));
+ assert(settings.aboutText.startsWith(intro));
 });
-
-test('The localized introduction is shortened after translation',()=>{
- const content={settings:{aboutText:intro+'\n\nMehr.'}};
- const en=localizeContent(content,createTranslator());
- assert.equal(aboutTeaser(en.settings.aboutText,'en'),'Some things never lose their relevance, generation after generation. Watches are one of them.');
- assert.equal(content.settings.aboutText,intro+'\n\nMehr.');
+test('The navigation keeps both independent destinations on home and preview',()=>{
+ for(const language of ['de','en'])for(const preview of [true,false]){
+  const header=renderHeader(settings,{page:'home',language,preview,switcher:'',alternateURL:'/'});
+  for(const path of ['/journal','/about'])assert(header.includes('href="'+path+(preview?'?preview=1':'')+'"'));
+  assert(!header.includes('#sammler'));
+ }
 });
-
-test('The preview preserves the link, the title accent and escaped CMS copy',()=>{
- const html=renderHomeAbout({aboutTitle:'Die Zeit',aboutText:'<b>Text</b> & mehr.'},true);
- assert.match(html,/<span class="editorial-accent">Zeit<\/span>/);
- assert.match(html,/&lt;b&gt;Text&lt;\/b&gt; &amp; mehr\.<\/p><a class="textlink mdm-about-home-link" href="\/about\?preview=1">Mehr über Watches by Marc<\/a>/);
+test('Contact and journal links stay on the About page in preview',()=>{
+ const html=renderAbout({...settings,contactEmail:'test@example.test',aboutText:'<b>Text</b> & mehr.'},true);
+ assert(html.includes('<p>&lt;b&gt;Text&lt;/b&gt; &amp; mehr.</p>'));
+ assert(html.includes('href="/journal?preview=1"'));
+ assert(html.includes('href="mailto:test@example.test"'));
 });

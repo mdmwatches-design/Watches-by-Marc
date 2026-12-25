@@ -13,7 +13,7 @@ export const copyKeys={
  hero:['boutiqueTitle','stripOne','stripTwo','stripThree'],
  boutique:['boutiqueDiscovery','boutiqueSearch','boutiquePlaceholder','boutiqueEmpty'],
  journal:['journalKicker','journalTitle','journalIntro','journalRead','journalSearch','journalPlaceholder','journalEmpty','journalNoResults'],
- about:['aboutKicker','aboutPageTitle','aboutLink','aboutStoryTitle','aboutMotivationTitle','aboutMotivationText','aboutSelectionTitle','aboutSelectionText','contactAction'],
+ about:['aboutKicker','aboutPageTitle','aboutStoryTitle','aboutMotivationTitle','aboutMotivationText','aboutSelectionTitle','aboutSelectionText','contactAction'],
  faq:['faqTitle','faqIntro'],
  inquiries:['inquiryTitle','inquiryIntro','inquiryProcess','inquiryPrivacyNote','inquiryPrivacyURL'],
  footer:[]

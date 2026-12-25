@@ -2,7 +2,7 @@ import {withSuperoceanStory} from '../lib/cms/collection';
 import {createTranslator,localizeContent,languageFor,languageURL} from '../public/i18n/core.mjs';
 import {translateHTML} from '../public/i18n/html.mjs';
 import {renderInquiries} from '../public/inquiries-template.mjs';
-import {aboutTeaser,renderHomeAbout,renderAbout} from '../public/about-template.mjs';
+import {renderAbout} from '../public/about-template.mjs';
 import {siteCopy} from '../public/site-copy.mjs';
 import {renderHeader} from '../public/header-brand.mjs';
 import {cabinetPortrait} from '../public/cabinet-template.mjs';
@@ -19,9 +19,10 @@ export async function renderSite(req:Request,page:'home'|'boutique'|'product'|'j
  const cabinet=page==='cabinet'?content.objects.find(e=>e.cabinet&&(e.id===key||e.slug===key)):undefined;if(page==='cabinet'&&!cabinet)return new Response(language==='en'?'This portrait is not available.':'Dieses Porträt ist nicht verfügbar.',{status:404});
  const article=page==='article'?content.articles.find(e=>e.id===key||e.slug===key):undefined;if(page==='article'&&!article)return new Response(language==='en'?'This article is not available.':'Dieser Artikel ist nicht verfügbar.',{status:404});
  const settings={...content.settings,inquiryEmail:undefined};
- if(page==='home')settings.aboutText=aboutTeaser(settings.aboutText,language);
- // Hero settings remain in the CMS and its exports, outside the visitor payload.
- const publicFields=(fields:Record<string,unknown>)=>Object.fromEntries(Object.entries(fields).filter(([key])=>!key.startsWith('hero')));
+ // Keep historical fields in the CMS. The home page no longer needs the About story.
+ const publicFields=(fields:Record<string,unknown>)=>Object.fromEntries(Object.entries(fields).filter(([key])=>
+  !key.startsWith('hero')&&key!=='aboutLink'&&(page!=='home'||(key!=='aboutTitle'&&key!=='aboutText'))
+ ));
  const visitorSettings={...publicFields(settings),pageCopy:publicFields(settings.pageCopy||{})};
  const data=JSON.stringify({content:{...content,settings:visitorSettings},language,preview,page,productId:product?.id,articleId:article?.id,cabinetId:cabinet?.id}).replace(/</g,'\\u003c');
  const copy=siteCopy(content.settings);
@@ -31,19 +32,19 @@ export async function renderSite(req:Request,page:'home'|'boutique'|'product'|'j
   const title=copy.boutiqueTitle.trim()||copy.navBoutique.trim()||settings.brand;
   const intro='<div class="strip collection-intro"><h1 id="collection-title">'+escapeHTML(title)+'</h1>'+
    (notes.length?'<div class="collection-notes">'+notes.map(label=>'<span>'+escapeHTML(label.trim())+'</span>').join('')+'</div>':'')+'</div>';
-  html=html.replace(/<main>[\s\S]*?<\/main>/,()=>'<main>'+intro+'<section id="uhren" aria-labelledby="collection-title"></section>'+renderHomeAbout(settings,preview)+'</main>');
+  html=html.replace(/<main>[\s\S]*?<\/main>/,()=>'<main>'+intro+'<section id="uhren" aria-labelledby="collection-title"></section></main>');
  }else html=html.replace(/<main>[\s\S]*?<\/main>/,()=>page==='inquiries'?'<main>'+renderInquiries(content,preview,new URL(req.url).searchParams.get('watch')||'',new URL(req.url).searchParams.get('type')||'buy')+'</main>':page==='about'?'<main>'+renderAbout(content.settings,preview,language==='en'?translate:undefined)+'</main>':page==='boutique'?'<main><section id="uhren"></section></main>':page==='journal'?'<main><section id="journal"></section></main>':cabinet?'<main>'+cabinetPortrait(cabinet,content,{preview})+'</main>':article?'<main>'+renderArticle(article,content,{preview,language})+'</main>':'<main></main>');
  if(page==='about')html=html.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+escapeHTML(copy.aboutPageTitle+' — '+content.settings.brand)+'</title>');
  const switcher=`<div class="language-switch" role="group" aria-label="${language==='en'?'Language':'Sprache'}">${(['de','en'] as const).map(lang=>`<a data-language="${lang}" href="${escapeHTML(languageURL(new URL(req.url).pathname+new URL(req.url).search,lang,new URL(req.url).origin))}" lang="${lang}" hreflang="${lang}" aria-label="${lang==='de'?'Deutsch':'English'}"${language===lang?' aria-current="true"':''}>${lang.toUpperCase()}</a>`).join('')}</div>`;
  const url=new URL(req.url);
  const alternateURL=languageURL(url.pathname+url.search,language==='de'?'en':'de',url.origin);
  html=html.replace(/<header>[\s\S]*?<\/header>/,()=>renderHeader(content.settings,{page,language,preview,switcher,alternateURL}));
- html=html.replace('</head>','<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="stylesheet" href="/cms-public.css"><link rel="stylesheet" href="/collectibles.css"><link rel="stylesheet" href="/boutique.css"><link rel="stylesheet" href="/showroom.css"><link rel="stylesheet" href="/journal.css"><link rel="stylesheet" href="/article.css"><link rel="stylesheet" href="/heritage.css"><link rel="stylesheet" href="/cabinet.css"><link rel="stylesheet" href="/inquiries.css"><link rel="stylesheet" href="/i18n/language.css"><link rel="stylesheet" href="/catalog-responsive.css"><link rel="stylesheet" href="/watch-detail.css"><link rel="stylesheet" href="/midnight-theme.css"><link rel="stylesheet" href="/editorial-frame.css"><link rel="stylesheet" href="/editorial-folio.css?v=platin-1"><link rel="stylesheet" href="/responsive-shell.css"><link rel="stylesheet" href="/journal-mosaic.css"></head>').replace(/<script>[\s\S]*?<\/script>/,'').replace('<script src="interactions.js"></script>',()=>'<script id="site-data" type="application/json">'+data+'</script><script type="module" src="/site-content.js?v=platin-1"></script>');
- html=html.replace('</head>','<link rel="stylesheet" href="/ivory-noir.css"></head>');
+ html=html.replace('</head>','<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico"><link rel="stylesheet" href="/cms-public.css"><link rel="stylesheet" href="/collectibles.css"><link rel="stylesheet" href="/boutique.css"><link rel="stylesheet" href="/showroom.css"><link rel="stylesheet" href="/journal.css"><link rel="stylesheet" href="/article.css"><link rel="stylesheet" href="/heritage.css"><link rel="stylesheet" href="/cabinet.css"><link rel="stylesheet" href="/inquiries.css"><link rel="stylesheet" href="/i18n/language.css"><link rel="stylesheet" href="/catalog-responsive.css"><link rel="stylesheet" href="/watch-detail.css"><link rel="stylesheet" href="/midnight-theme.css"><link rel="stylesheet" href="/editorial-frame.css"><link rel="stylesheet" href="/editorial-folio.css?v=platin-1"><link rel="stylesheet" href="/responsive-shell.css?v=platin-2"><link rel="stylesheet" href="/journal-mosaic.css"></head>').replace(/<script>[\s\S]*?<\/script>/,'').replace('<script src="interactions.js"></script>',()=>'<script id="site-data" type="application/json">'+data+'</script><script type="module" src="/site-content.js?v=platin-2"></script>');
+ html=html.replace('</head>','<link rel="stylesheet" href="/ivory-noir.css?v=platin-2"></head>');
  html=html.replace('</head>','<link rel="stylesheet" href="/about-tapisserie.css?v=compact-language-1"><link rel="stylesheet" href="/collection.css"></head>');
  if(page==='journal'||page==='article')html=html.replace('</head>','<link rel="stylesheet" href="/reading-room.css"></head>');
  // Apply the approved palette to visitor pages only. Version the corresponding styles together.
- html=html.replace(/href="\/(heritage-tokens|heritage|ivory-noir|reading-room|inquiries)\.css"/g,'href="/$1.css?v=platin-1"');
+ html=html.replace(/href="\/(heritage-tokens|heritage|reading-room|inquiries)\.css"/g,'href="/$1.css?v=platin-1"');
  // Safari: use the approved black header/footer palette for browser UI hints.
  // On iOS 26+ the actual toolbar tint is browser-controlled; see safari-edge.css.
  html=html.replace('content="width=device-width,initial-scale=1"','content="width=device-width,initial-scale=1,viewport-fit=cover"');

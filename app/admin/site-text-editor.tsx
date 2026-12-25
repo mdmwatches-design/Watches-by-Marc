@@ -15,7 +15,7 @@ const titles={
 };
 const names:Record<string,string>={
  boutiqueTitle:'Überschrift der Boutique',aboutSelectionText:'Text zur Auswahl',
- aboutLink:'Link unter dem Startseitenauszug',journalRead:'Link zum Leitartikel',contactAction:'Text des E-Mail-Links',
+ journalRead:'Link zum Leitartikel',contactAction:'Text des E-Mail-Links',
  navJournal:'Navigation · If you would ask me',inquiryPrivacyURL:'Link zum Datenschutz'
 };
 const labels=new Map((COPY_GROUPS as [string,string,string,string[][]][]).flatMap(g=>g[3].map(([key,title])=>[key,title] as const)));
@@ -42,11 +42,10 @@ export default function SiteTextEditor({settings,onChange,area}:{settings:Settin
    <div className="copy-fields">
     {id==='footer'&&<>{field('brand','Name in Fußzeile und Browsertitel')}{field('footerNote','Text der Fußzeile',2)}</>}
     {id==='about'?<>
-     {field('aboutTitle','Leitsatz auf Startseite und About')}
+     {field('aboutTitle','Leitsatz auf der About-Seite')}
      {field('aboutText','Meine Geschichte',9)}
-     <p>Die Startseite übernimmt automatisch einen kurzen Auszug aus dem ersten Absatz.</p>
-     <details className="extras"><summary>Seitentitel und Startseitenlink</summary>{copyKeys.about.slice(0,4).map(line)}</details>
-     <details className="extras"><summary>Motivation und Auswahl</summary>{copyKeys.about.slice(4,8).map(line)}</details>
+     <details className="extras"><summary>Überschriften</summary>{copyKeys.about.slice(0,3).map(line)}</details>
+     <details className="extras"><summary>Motivation und Auswahl</summary>{copyKeys.about.slice(3,7).map(line)}</details>
      <details className="extras"><summary>Kontakt</summary>{field('contactEmail','Öffentliche E-Mail-Adresse')}{line('contactAction')}</details>
     </>:copyKeys[id].map(line)}
     {id==='boutique'&&field('watchNote','Hinweis unter den Uhren',2)}
