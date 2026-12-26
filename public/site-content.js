@@ -6,8 +6,8 @@ import {siteCopy} from './site-copy.mjs';
 import {mountCabinetPortrait} from './cabinet.mjs';
 import {enhanceArticle} from '/article.mjs';
 import {mountJournal} from '/journal.mjs?v=platin-1';
-import {productDetail} from '/boutique.mjs?v=phone-grid-1';
-import {mountCatalog} from '/catalog-ui.mjs?v=phone-grid-1';
+import {productDetail} from '/boutique.mjs?v=phone-rail-1';
+import {mountCatalog} from '/catalog-ui.mjs?v=phone-rail-1';
 import {productName} from '/catalog-data.mjs?v=offer-1';
 import {mountCollectibles} from '/collectibles.mjs';
 (()=>{

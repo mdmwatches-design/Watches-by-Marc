@@ -80,3 +80,7 @@ Tablet-Detailseiten zeigen das aktuelle Leitfoto und die übrigen Aufnahmen in e
 ## 26. Dezember 2026 · Editorial Phone Contact Sheet
 
 Smartphone-Detailseite: 4:5-Leitfoto mit wischbarer Bildfolge und 44-px-Bedienflächen für dezente Linien; kompakter Abstand zu Marke, Modell, Preis und Anfrage. Danach das gleiche 2-spaltige 4:5-Detailraster wie auf Tablets, ohne Wiederholung des Leitbildes. Bestehende Navigation, Originalansicht, Fokus, Produktdaten sowie Tablet-/Desktop-Layout bleiben erhalten.
+
+## Version 155 · Klassische Smartphone-Galerie
+
+Die kompakte 4:5-Vorschaubildreihe liegt direkt unter dem Hauptbild (5 px Abstand, mindestens 44 px große Bedienelemente, dezente aktive Unterstreichung). Alle Fotos bleiben in ihrer Reihenfolge und der Bildzähler ist nur assistiv sichtbar. Auswahl wechselt das Hauptbild, welches weiterhin die Originalansicht öffnet. Tablet-Raster und Desktop unverändert; die nach dem Angebot platzierte mobile Sondergalerie entfällt.

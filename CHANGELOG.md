@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 26. Dezember 2026 · Version 155 · Klassische Smartphone-Galerie
+
+Unterhalb des 4:5-Leitbilds und vor den Produktinformationen steht eine kompakte, mittige Reihe aller 4:5-Vorschaubilder (5 px Abstand, mindestens 44 px Bedienfläche, maximal 76 px Breite). Die aktive Auswahl ist dezent unterstrichen; Antippen wechselt das Hauptbild, Swipe und Originalansicht bleiben erhalten. Der Bildzähler ist nur assistiv sichtbar. Bei mehr Bildern ist die Leiste horizontal scrollbar. Tablet und Desktop bleiben unverändert, ebenso Produktdaten, Medien, CMS und Zugriffsrechte.
+
+168 Modultests, 368 CMS-Integrationsprüfungen, Typprüfung, Build und lokale DOM-/Routing-Prüfungen beider Sprachen bestanden. Live: Daytona bei 320, 390, 430, 844 × 390, 820 × 1180 und 1440 × 900 ohne horizontale Überbreite; Breitling mit vier Bildern, Bildwechsel und Vollbild (3/5), englische Galerie-Beschriftung geprüft. Kein physisches iPhone/Safari getestet.
+
+Privat aktiviert mit Sites-Commit `d8fb61f737b2f9accac63dc093f34a4578be6dc3`. GitHub-Abgleich auf Basis `f1023700dc50b2a9e8447e735fb29fc7612b1999`.
+
 ## 26. Dezember 2026 · Version 154 · Editorial Smartphone Contact Sheet
 
 Auf Smartphone-Produktseiten bleibt das 4:5-Leitbild mit Wischfunktion erhalten; eine mittige Linienpagination mit 44 px großen Bedienzielen ersetzt die kleine Bildreihe. Modell, Preis und Anfrage erscheinen vor dem zweispaltigen Detailraster (4:5, 8 px Abstand). Das aktive Leitbild wird nicht wiederholt; weitere Fotos öffnen die Originalansicht direkt, beim Schließen bleibt die Auswahl und der Fokus erhalten. Tablet- und Desktop-Layouts, Produktdaten, CMS und Zugriffsrechte bleiben unverändert.

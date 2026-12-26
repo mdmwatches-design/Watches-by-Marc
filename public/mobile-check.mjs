@@ -113,15 +113,18 @@ async function measure(){
    if(rail){
     const tiles=[...rail.querySelectorAll('button')],visible=tiles.filter(b=>win.getComputedStyle(b).display!=='none');
     const boxes=visible.map(b=>b.getBoundingClientRect());
-    if(visible.length!==tiles.length-1||visible.some(b=>b.getAttribute('aria-pressed')==='true'))issues.add('Detailraster: Fotorauswahl fehlerhaft');
-    if(boxes.some(b=>Math.abs(b.width-(rail.clientWidth-8)/2)>2||Math.abs(b.width-b.height*.8)>1||b.width<44))issues.add('Detailraster: Fotoraster fehlerhaft');
-    if(!phone&&boxes.some(b=>b.left<photo.left-1||b.right>photo.right+1||b.top<photo.bottom-1))issues.add('Tablet: Foto außerhalb des Rasters');
     if(phone){
-     const offer=detail.querySelector('.detail-enquiry-note,.detail-offer')?.getBoundingClientRect();
-     const slot=detail.querySelector('.detail-phone-photos');
-     const pager=detail.querySelector('.detail-phone-pager');
-     if(!slot?.contains(rail)||slot.hidden||!pager||pager.hidden||offer&&nav.top<offer.bottom-1)issues.add('Handy: Reihenfolge der Bilder und Produktdaten');
-     if(pager&&[...pager.querySelectorAll('button')].some(b=>b.clientWidth<44||b.clientHeight<44))issues.add('Handy: Bildauswahl zu klein');
+     const heading=detail.querySelector('.watch-detail-heading')?.getBoundingClientRect();
+     const navEl=rail.closest('.watch-gallery-nav');
+     const selected=tiles.filter(b=>b.getAttribute('aria-pressed')==='true');
+     if(!detail.querySelector('.detail-gallery-slot')?.contains(rail)||visible.length!==tiles.length||selected.length!==1||heading&&nav.bottom>heading.top+1)issues.add('Handy: Reihenfolge der Bilder und Produktdaten');
+     if(boxes.some(b=>b.width<44||b.height<44)||visible.some(b=>b.hasAttribute('aria-haspopup')))issues.add('Handy: Bildauswahl fehlerhaft');
+     if(boxes.some(b=>Math.abs(b.top-boxes[0].top)>1)||visible.some(b=>{const r=b.querySelector('img')?.getBoundingClientRect();return r&&Math.abs(r.width-r.height*.8)>1}))issues.add('Handy: Vorschaubilder nicht bündig');
+     if(navEl&&win.getComputedStyle(navEl.querySelector('.watch-counter')).clipPath==='none')issues.add('Handy: Bildzähler sichtbar');
+    }else{
+     if(visible.length!==tiles.length-1||visible.some(b=>b.getAttribute('aria-pressed')==='true'))issues.add('Detailraster: Fotorauswahl fehlerhaft');
+     if(boxes.some(b=>Math.abs(b.width-(rail.clientWidth-8)/2)>2||Math.abs(b.width-b.height*.8)>1||b.width<44))issues.add('Detailraster: Fotoraster fehlerhaft');
+     if(boxes.some(b=>b.left<photo.left-1||b.right>photo.right+1||b.top<photo.bottom-1))issues.add('Tablet: Foto außerhalb des Rasters');
     }
    }
   }

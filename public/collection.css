@@ -192,7 +192,7 @@
 /* Responsive contact sheet: the current lead photograph is not repeated in the
    grid. Alternate photos keep their natural ordering and open the original
    directly; an odd last tile stays centered, never stretched. */
-@media(min-width:720px) and (max-width:1199px) and (min-height:600px), (min-width:1200px) and (max-width:1439px) and (min-height:600px) and (hover:none) and (pointer:coarse), (max-width:719px), (max-width:999px) and (max-height:599px){
+@media(min-width:720px) and (max-width:1199px) and (min-height:600px), (min-width:1200px) and (max-width:1439px) and (min-height:600px) and (hover:none) and (pointer:coarse){
  .watch-detail.wb-portrait .detail-gallery-slot{position:static;top:auto}
  .watch-detail.wb-portrait .detail-contact-sheet{display:block;position:relative;margin:8px 0 0;padding:0}
  .watch-detail.wb-portrait .watch-gallery-nav.detail-contact-sheet .watch-dots{
@@ -213,38 +213,47 @@
  .watch-detail.wb-portrait .watch-gallery-nav.detail-contact-sheet .watch-dots button:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
 }
 
-/* Mobile editorial portrait: the lead carousel, then offer, then close-up
-   photography. The same contact sheet moves between the two layouts. */
-.watch-detail.wb-portrait .detail-phone-pager{display:none}
-.watch-detail.wb-portrait .detail-phone-photos[hidden],
-.watch-detail.wb-portrait .detail-phone-pager[hidden]{display:none!important}
+/* Phone portrait: a classic compact rail immediately below the lead photo.
+   All photos retain their order; the selected one has a fine underline. */
 @media(max-width:719px), (max-width:999px) and (max-height:599px){
  .watch-detail.wb-portrait{padding-top:16px}
  .watch-detail.wb-portrait .wb-browse{margin-bottom:12px}
- .watch-detail.wb-portrait .watch-detail-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:'gallery' 'content';gap:12px}
+ .watch-detail.wb-portrait .watch-detail-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:'gallery' 'content';gap:24px}
  .watch-detail.wb-portrait .detail-content-column{width:100%;max-width:36rem;min-width:0;justify-self:center}
  .watch-detail.wb-portrait .watch-detail-heading h1{font-size:clamp(2rem,7.7vw,2.7rem);line-height:1.1;margin:8px 0 10px;text-wrap:pretty}
  .watch-detail.wb-portrait .detail-reference{margin-bottom:0}
  .watch-detail.wb-portrait .detail-offer{margin-top:14px;padding-top:14px}
  .watch-detail.wb-portrait .detail-actions{margin-top:16px}
  .watch-detail.wb-portrait .detail-actions .action{max-width:100%;min-height:48px;white-space:normal;text-align:center}
- .watch-detail.wb-portrait .detail-phone-pager:not([hidden]){
-  display:flex;justify-content:safe center;align-items:center;gap:0;max-width:100%;
-  min-height:44px;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;
+ .watch-detail.wb-portrait .watch-gallery.large .watch-gallery-nav.detail-contact-sheet{
+  display:block;margin:10px 0 0;padding:0;min-width:0;
  }
- .watch-detail.wb-portrait .detail-phone-pager button{
-  display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;
-  padding:0;margin:0;border:0;border-radius:0;background:none;color:var(--color-brand);touch-action:manipulation;
+ .watch-detail.wb-portrait .watch-gallery.large .detail-contact-sheet .watch-dots{
+  display:flex;flex-flow:row nowrap;justify-content:safe center;align-items:start;
+  width:100%;max-width:100%;gap:5px;padding:2px 2px 4px;margin:0;
+  overflow-x:auto;scrollbar-width:none;scroll-padding:2px;
  }
- .watch-detail.wb-portrait .detail-phone-pager button span{width:18px;height:1px;background:var(--color-control-border)}
- .watch-detail.wb-portrait .detail-phone-pager button[aria-pressed=true] span{height:2px;background:var(--color-catalog-ink)}
- .watch-detail.wb-portrait .detail-phone-pager button:focus-visible{outline:2px solid var(--color-brand);outline-offset:-3px}
- .watch-detail.wb-portrait .detail-phone-photos{margin:24px 0 28px}
- .watch-detail.wb-portrait .detail-phone-photos .detail-contact-sheet{margin:0}
+ .watch-detail.wb-portrait .watch-gallery.large .detail-contact-sheet .watch-dots button{
+  display:grid;place-items:center;flex:0 0 clamp(44px,calc((100% - 20px)/5),76px);
+  min-width:44px;min-height:44px;width:auto;padding:0 0 4px;margin:0;
+  border:0;border-bottom:2px solid transparent;border-radius:0;cursor:pointer;
+ }
+ .watch-detail.wb-portrait .watch-gallery.large .detail-contact-sheet .watch-dots button[aria-pressed=true]{
+  border-bottom-color:var(--color-catalog-ink);
+ }
+ .watch-detail.wb-portrait .watch-gallery.large .detail-contact-sheet .watch-dots img{
+  width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;
+  object-position:var(--detail-thumb-focus,center);
+ }
+ .watch-detail.wb-portrait .detail-contact-sheet .watch-counter{
+  position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+ }
+ .watch-detail.wb-portrait .detail-contact-sheet .watch-dots button:focus-visible{
+  outline:2px solid var(--color-brand);outline-offset:-2px;
+ }
 }
 @media(forced-colors:active){
- .watch-detail.wb-portrait .detail-phone-pager button span{background:ButtonText;forced-color-adjust:none}
- .watch-detail.wb-portrait .detail-phone-pager button[aria-pressed=true] span{background:Highlight}
+ .watch-detail.wb-portrait .watch-gallery.large .detail-contact-sheet .watch-dots button[aria-pressed=true]{border-bottom-color:Highlight}
 }
 
 /* The entire slide opens in one tap; the round corner icon is only a cue. */
