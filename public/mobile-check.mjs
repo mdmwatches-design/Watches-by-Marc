@@ -94,6 +94,14 @@ async function measure(){
   }
  }
 
+ const detail=doc.querySelector('.watch-detail.wb-portrait');
+ if(detail){
+  const photo=detail.querySelector('.watch-slides')?.getBoundingClientRect();
+  const nav=detail.querySelector('.watch-gallery-nav')?.getBoundingClientRect();
+  if(!photo||!photo.width||Math.abs(photo.width-photo.height*4/5)>1)issues.add('Detailfoto nicht 4:5');
+  if(photo&&nav&&nav.top<photo.bottom-1)issues.add('Detailnavigation überlappt Foto');
+  if(photo&&photo.width>width+1)issues.add('Detailfoto zu breit');
+ }
  const scope=doc.querySelector('dialog[open]')||doc;
  for(const el of scope.querySelectorAll('a[href],button,input,textarea,select,summary')){
   const box=el.getBoundingClientRect(),style=win.getComputedStyle(el);

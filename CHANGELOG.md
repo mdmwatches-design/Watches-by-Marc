@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 26. Dezember 2026 · Version 149 · Editorial Portrait und Vollbild
+
+Die auf Version 148 eingeführte 4:5-Detailgalerie wurde nach der Sichtprüfung verfeinert. Fotos standardmäßig vollständig im 4:5-Rahmen; expliziter Detailausschnitt im CMS weiterhin möglich. Zentrierte 4:5-Vorschaubilder, Ein-Tap-Vergrößerung, Tiefschwarz-Vollbild mit Originalformat, runde Zoom- und Schließen-Bedienelemente, direkte Thumbnail-Auswahl, dunkle Zoom-Scrollleisten. Responsive Bildgröße und 44-px-Bedienflächen. Produktdaten, Kartenübersicht, CMS-Inhalte, Anfrage und Zugriffsrechte unverändert.
+
+164 Modultests, 368 CMS-Integrationsprüfungen, Typprüfung, Build und lokale DOM-Prüfung bestanden. Live: Omega-Detail bei 25 simulierten Fenstergrößen (320–1920 px), keine Überbreite; alle fünf Produktdetailgalerien bei 390 px mit Seitenverhältnis 4:5 bestätigt. Desktop-/Mobil-Vollbild, Zoomgeometrie, Bildindex-Rückkehr und AP-Querformatansicht bei 844 × 390 geprüft. Keine physischen Geräte oder Safari getestet.
+
+Privat aktiviert mit Sites-Commit `91719009103f75cd237c5f6c20a6d0ea9423d10a`. GitHub-Abgleich auf Basis `d80ffa170fde4991a3e8c3bb01063bb30ff91491`.
+
 ## 26. Dezember 2026 · Version 147 · Dezente Galerie-Bedienelemente
 
 Schwarze rechteckige Bildaktionen ersetzt durch warme, 36 px große Kreise mit 88 % Deckkraft und 44 px Bedienflächen. Mobil und bei Touch keine Pfeile; Desktop-Pfeile ausschließlich bei Hover oder Tastaturfokus mit 180 ms Übergang. Transparente, mittige 12-px-Auswahllinien direkt unter den Fotos auch am Desktop; aktive Linie 2 px, inaktive 1 px. Modelllinks nur auf Desktop bei Hover unterstrichen, Tastaturfokus erhalten. Bildformat, Raster, Typografie, gespeicherte Bilder, CMS und Geschäftslogik unverändert. Kein Eingriff in die vorhandene Swipe-Logik.

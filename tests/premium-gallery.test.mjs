@@ -94,3 +94,13 @@ test('quiet controls use transparent lines, round targets, mobile swipe and desk
  const css=readFileSync(new URL('../public/collection.css',import.meta.url),'utf8');
  for(const part of ['touch-action:pan-y pinch-zoom','padding-bottom:24px','88%,transparent) 0 17.5px,transparent 18px','width:44px;height:44px','display:none;opacity:0','@media(min-width:641px) and (hover:hover) and (pointer:fine)','transition:opacity 180ms ease','width:12px;height:1px','width:12px;height:2px','a:focus-visible{text-decoration:none}'])assert.ok(css.includes(part),part);
 });
+
+test('detail photography and fullscreen viewer preserve the crop and original independently',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const css=readFileSync(new URL('../public/collection.css',import.meta.url),'utf8');
+ const component=readFileSync(new URL('../public/boutique.mjs',import.meta.url),'utf8');
+ for(const part of ['--detail-media-ratio:4 / 5','height:100dvh;max-height:100dvh','grid-template-rows:minmax(0,1fr) auto auto','object-fit:contain;object-position:center','touch-action:pan-x pan-y pinch-zoom','inset:var(--viewer-top) var(--viewer-right) auto var(--viewer-left)'])assert.ok(css.includes(part),part);
+ assert.ok(component.includes('large:true,fill:true,initial,onEnlarge'));
+ assert.ok(component.includes('createGallery(e,{large:true,initial})'));
+ assert.ok(component.includes("zoomButton.setAttribute('aria-pressed',String(value))"));
+});

@@ -1,7 +1,7 @@
 import {viewIcon,catalogQuery,readSelection} from './catalog-view.mjs';
 import {collectionGallery,watchNavigation} from './collection.mjs?v=offer-1';
 import {newest,stockEntries,readFilters,filterQuery} from './catalog-data.mjs?v=offer-1';
-import {photoFrame,photoSources} from './photo-presentation.mjs';
+import {photoFrame,photoSources} from './photo-presentation.mjs?v=portrait-2';
 import {observeGalleryIndex,relativePan} from './lightbox-state.mjs';
 import {folioStory} from './folio-layout.mjs';
 import {slidePosition,nearestSlide,atSlideRest} from './gallery-position.mjs';
@@ -19,7 +19,7 @@ let serial=0;
 // Native horizontal scrolling provides touch momentum and allows vertical page scrolling.
 export function createGallery(e,{large=false,fill=false,onEnlarge=null,initial=0}={}){
  const photos=productPhotos(e),uid='watch-gallery-'+(++serial),root=document.createElement('div');root.className='watch-gallery'+(large?' large':'');root.dataset.gallery=uid;
- root.innerHTML=`<div class="watch-image-area"><div class="watch-slides" tabindex="0" role="region" aria-label="Bildergalerie: ${esc(productName(e))}">${photos.map((p,i)=>{const framing=large?(fill?photoFrame(p,'detail'):{fit:'contain',position:'center',scale:1}):cardPhotoFrame(p);return `<figure class="watch-slide"><img src="${esc(large?p.src:(photoSources(p)?.src||p.src))}" ${large?'':cardImageAttributes(p,esc)} alt="${esc(p.alt)}" loading="lazy" decoding="async" draggable="false" style="object-fit:${framing.fit};object-position:${framing.position};--photo-crop-scale:${framing.scale};--photo-crop-origin:${framing.position}">${large&&onEnlarge?`<button type="button" class="enlarge-image" aria-haspopup="dialog" aria-label="Bild ${i+1} vergrößern"><span aria-hidden="true">⤢</span></button>`:''}</figure>`}).join('')||'<div class="image-unavailable">Noch kein Produktbild vorhanden.</div>'}</div>${photos.length>1?'<button class="gallery-arrow previous" type="button" aria-label="Vorheriges Produktbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button class="gallery-arrow next" type="button" aria-label="Nächstes Produktbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>':''}</div>${photos.length>1?`<div class="watch-gallery-nav"><div class="watch-dots" role="group" aria-label="Produktbild auswählen">${photos.map((p,i)=>`<button type="button" data-index="${i}" aria-label="Bild ${i+1}: ${esc(p.alt)}" aria-pressed="${i===0}">${large?`<img src="${esc(p.src)}" alt="" loading="lazy" decoding="async">`:'<span></span>'}</button>`).join('')}</div><span class="watch-counter" aria-live="polite" aria-atomic="true"></span></div>`:(!large?'<div class="watch-gallery-nav" aria-hidden="true"></div>':'')}<p class="watch-image-caption" ${large?'':'hidden'}></p>`;
+ root.innerHTML=`<div class="watch-image-area"><div class="watch-slides" tabindex="0" role="region" aria-label="Bildergalerie: ${esc(productName(e))}">${photos.map((p,i)=>{const framing=large?(fill?photoFrame(p,'detail'):{fit:'contain',position:'center',scale:1}):cardPhotoFrame(p);return `<figure class="watch-slide"><img src="${esc(large?p.src:(photoSources(p)?.src||p.src))}" ${large?'':cardImageAttributes(p,esc)} alt="${esc(p.alt)}" loading="lazy" decoding="async" draggable="false" style="object-fit:${framing.fit};object-position:${framing.position};--photo-crop-scale:${framing.scale};--photo-crop-origin:${framing.position}">${large&&onEnlarge?`<button type="button" class="enlarge-image" aria-haspopup="dialog" aria-label="Bild ${i+1} vergrößern"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span></button>`:''}</figure>`}).join('')||'<div class="image-unavailable">Noch kein Produktbild vorhanden.</div>'}</div>${photos.length>1?'<button class="gallery-arrow previous" type="button" aria-label="Vorheriges Produktbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button class="gallery-arrow next" type="button" aria-label="Nächstes Produktbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>':''}</div>${photos.length>1?`<div class="watch-gallery-nav"><div class="watch-dots" role="group" aria-label="Produktbild auswählen">${photos.map((p,i)=>`<button type="button" data-index="${i}" aria-label="Bild ${i+1}: ${esc(p.alt)}" aria-pressed="${i===0}">${large?`<img src="${esc(p.src)}" alt="" loading="lazy" decoding="async">`:'<span></span>'}</button>`).join('')}</div><span class="watch-counter" aria-live="polite" aria-atomic="true"></span></div>`:(!large?'<div class="watch-gallery-nav" aria-hidden="true"></div>':'')}<p class="watch-image-caption" ${large?'':'hidden'}></p>`;
  // Keep card photography free of navigation overlays; retain the same buttons/listeners.
  if(!large&&photos.length>1){const nav=root.querySelector('.watch-gallery-nav');nav.prepend(root.querySelector('.previous'));nav.append(root.querySelector('.next'));}
  const track=root.querySelector('.watch-slides');let index=Math.min(initial,Math.max(0,photos.length-1)),frame=0,settleTimer=0,disposed=false;
@@ -50,7 +50,7 @@ export function createGallery(e,{large=false,fill=false,onEnlarge=null,initial=0
  track.addEventListener('scrollend',settle,{passive:true,signal});
  track.addEventListener('wheel',()=>{reveal();scheduleSettle()},{passive:true,signal});
  root.querySelector('.previous')?.addEventListener('click',()=>to(index-1),{signal});root.querySelector('.next')?.addEventListener('click',()=>to(index+1),{signal});
- root.querySelectorAll('[data-index]').forEach(b=>b.addEventListener('click',()=>to(Number(b.dataset.index)),{signal}));
+ root.querySelectorAll('[data-index]').forEach(b=>b.addEventListener('click',()=>to(Number(b.dataset.index),!large),{signal}));
  // Native buttons activate on release. Let the scroll container own touch
  // panning, and leave the visible slide in place throughout a stationary tap.
  let down=null,dragged=false;
@@ -83,9 +83,9 @@ export function createGallery(e,{large=false,fill=false,onEnlarge=null,initial=0
 }
 function lightbox(e,initial,returnTo,onReturn){
  const abort=new AbortController(),signal=abort.signal;
- const dialog=document.createElement('dialog');dialog.className='watch-lightbox';dialog.setAttribute('aria-label','Vergrößerte Produktbilder: '+productName(e));dialog.innerHTML='<button type="button" class="lightbox-close" aria-label="Bildansicht schließen">Schließen ×</button><div class="lightbox-zoom-surface" role="region" aria-label="Vergrößertes Bild – bewegen oder klicken zum Verkleinern" tabindex="0" hidden></div>';
+ const dialog=document.createElement('dialog');dialog.className='watch-lightbox';dialog.setAttribute('aria-label','Vergrößerte Produktbilder: '+productName(e));dialog.innerHTML=`<div class="lightbox-title">${esc(productName(e))}</div><button type="button" class="lightbox-zoom" aria-label="Bild vergrößern" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M8 10.5h5"/><path class="zoom-plus" d="M10.5 8v5"/></svg></button><button type="button" class="lightbox-close" aria-label="Bildansicht schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="lightbox-zoom-surface" role="region" aria-label="Vergrößertes Bild – bewegen oder klicken zum Verkleinern" tabindex="0" hidden></div>`;
  const gallery=createGallery(e,{large:true,initial});dialog.append(gallery.element);document.body.append(dialog);
- const surface=dialog.querySelector('.lightbox-zoom-surface'),track=gallery.element.querySelector('.watch-slides');let zoomed=false,lastPointer=null,pointerDown=null,dragged=false;
+ const zoomButton=dialog.querySelector('.lightbox-zoom'),surface=dialog.querySelector('.lightbox-zoom-surface'),track=gallery.element.querySelector('.watch-slides');let zoomed=false,lastPointer=null,pointerDown=null,dragged=false;
  const status=document.createElement('span');status.className='sr-only';status.setAttribute('role','status');dialog.append(status);
  let renderedSize='';
  function refreshZoom(){
@@ -103,7 +103,7 @@ function lightbox(e,initial,returnTo,onReturn){
  }
  function setZoom(value,point=null){
   if(value===zoomed)return;
-  zoomed=value;lastPointer=point;renderedSize='';
+  zoomed=value;lastPointer=point;renderedSize='';zoomButton.setAttribute('aria-pressed',String(value));
   status.textContent=value?'Bild vergrößert. Bewegen oder ziehen zum Erkunden. Escape verkleinert.':'Vollständiges Bild. Klicken zum Vergrößern.';
   surface.hidden=!value;dialog.classList.toggle('is-zoomed',value);gallery.element.inert=value;
   if(value){refreshZoom();if(point){surface.scrollLeft=point.left;surface.scrollTop=point.top}surface.focus({preventScroll:true})}else{surface.replaceChildren();gallery.element.querySelectorAll('.watch-slide img')[gallery.index]?.focus({preventScroll:true})}
@@ -129,6 +129,7 @@ function lightbox(e,initial,returnTo,onReturn){
  gallery.element.querySelectorAll('.watch-slide img').forEach(img=>img.addEventListener('load',refreshZoom,{signal}));
  const resize=new ResizeObserver(refreshZoom);resize.observe(track);
  dialog.addEventListener('cancel',ev=>{if(zoomed){ev.preventDefault();setZoom(false)}},{signal});
+ zoomButton.addEventListener('click',()=>{if(zoomed)setZoom(false);else images[gallery.index]?.click()},{signal});
  dialog.querySelector('.lightbox-close').addEventListener('click',()=>dialog.close(),{signal});
  dialog.addEventListener('click',ev=>{if(ev.target===dialog)dialog.close()},{signal});
  dialog.addEventListener('keydown',ev=>{
@@ -216,7 +217,7 @@ export function productDetail(e,settings,{preview=false,articles=[],entries=[]}=
  watchNavigation(root,e,newest(stockEntries(entries)),preview);
  let activeLightbox=null;
  const initial=selectedPhoto(location.search,productPhotos(e).length);
- const gallery=createGallery(e,{large:true,initial,onEnlarge:(i,button)=>{
+ const gallery=createGallery(e,{large:true,fill:true,initial,onEnlarge:(i,button)=>{
   if(activeLightbox?.open)return;
   activeLightbox=lightbox(e,i,button,last=>{
    activeLightbox=null;
