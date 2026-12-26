@@ -86,5 +86,11 @@ test('collection strip translates CMS labels including trailing spaces and respe
 test('quiet gallery uses portrait photos, overlays and responsive price alignment',async()=>{
  const {readFileSync}=await import('node:fs');
  const css=readFileSync(new URL('../public/collection.css',import.meta.url),'utf8');
- for(const part of ['--card-media-ratio:4 / 5;border:0;border-radius:0;box-shadow:none','grid-auto-rows:auto','grid-template-areas:"brand price" "model model" "reference reference" "specs specs"','position:absolute;inset:0;z-index:2;display:block','margin:auto 0 0;padding-top:18px','padding:12px 12px 0','column-gap:8px','focus-within'])assert.ok(css.includes(part),part);
+ for(const part of ['--card-media-ratio:4 / 5;border:0;border-radius:0;box-shadow:none','grid-auto-rows:auto','grid-template-areas:"brand price" "model model" "reference reference" "specs specs"','position:absolute;inset:0;z-index:2;display:block','margin:auto 0 0;padding-top:18px','padding:4px 12px 0','column-gap:8px','focus-within'])assert.ok(css.includes(part),part);
+});
+
+test('quiet controls use transparent lines, round targets, mobile swipe and desktop-only arrows',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const css=readFileSync(new URL('../public/collection.css',import.meta.url),'utf8');
+ for(const part of ['touch-action:pan-y pinch-zoom','padding-bottom:24px','88%,transparent) 0 17.5px,transparent 18px','width:44px;height:44px','display:none;opacity:0','@media(min-width:641px) and (hover:hover) and (pointer:fine)','transition:opacity 180ms ease','width:12px;height:1px','width:12px;height:2px','a:focus-visible{text-decoration:none}'])assert.ok(css.includes(part),part);
 });

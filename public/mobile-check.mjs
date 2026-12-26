@@ -65,12 +65,24 @@ async function measure(){
     const pin=card.querySelector('.wb-pin').getBoundingClientRect();
     if(pin.right>photo.right+1||pin.top<photo.top-1||pin.bottom>photo.bottom+1)issues.add('Merklisten-Overlay außerhalb des Bildes');
    }
-   if(grid.dataset.view==='gallery'&&win.innerWidth<=640){
+   if(grid.dataset.view==='gallery'){
+    const mobile=win.innerWidth<=640;
+    if(mobile&&[...card.querySelectorAll('.gallery-arrow')].some(a=>win.getComputedStyle(a).display!=='none'))issues.add('Mobile Pfeile sichtbar');
+    if(mobile&&win.getComputedStyle(card.querySelector('.product-identity h3 a')).textDecorationLine!=='none')issues.add('Mobile Modell-Unterstreichung');
+    for(const button of card.querySelectorAll('.folio-photo-header button,.watch-gallery-nav .folio-open')){
+     const r=button.getBoundingClientRect();
+     if(r.width<44||r.height<44||r.left<photo.left||r.right>photo.right||r.top<photo.top||r.bottom>photo.bottom)issues.add('Bildaktion außerhalb oder zu klein');
+    }
     const dots=card.querySelector('.watch-dots');
+    if(dots){
+     const r=dots.getBoundingClientRect();
+     if(r.top<photo.bottom-1||r.top>photo.bottom+1)issues.add('Pagination nicht direkt unter Bild');
+     if(win.getComputedStyle(dots).backgroundColor!=='rgba(0, 0, 0, 0)')issues.add('Pagination mit Hintergrund');
+    }
     if(dots&&dots.scrollWidth<=dots.clientWidth+1){
      const marks=[...dots.querySelectorAll('button span')].map(el=>el.getBoundingClientRect());
      if(marks.length&&Math.abs((marks[0].left+marks.at(-1).right)/2-(photo.left+photo.right)/2)>1.5)
-      issues.add('Galeriepunkte nicht mittig · '+card.getAttribute('aria-label'));
+      issues.add('Galerielinien nicht mittig · '+card.getAttribute('aria-label'));
     }
    }
   }

@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 26. Dezember 2026 · Version 147 · Dezente Galerie-Bedienelemente
+
+Schwarze rechteckige Bildaktionen ersetzt durch warme, 36 px große Kreise mit 88 % Deckkraft und 44 px Bedienflächen. Mobil und bei Touch keine Pfeile; Desktop-Pfeile ausschließlich bei Hover oder Tastaturfokus mit 180 ms Übergang. Transparente, mittige 12-px-Auswahllinien direkt unter den Fotos auch am Desktop; aktive Linie 2 px, inaktive 1 px. Modelllinks nur auf Desktop bei Hover unterstrichen, Tastaturfokus erhalten. Bildformat, Raster, Typografie, gespeicherte Bilder, CMS und Geschäftslogik unverändert. Kein Eingriff in die vorhandene Swipe-Logik.
+
+161 Modultests, 368 CMS-Integrationsprüfungen, Typprüfung, Build und lokale DOM-Prüfung beider Sprachen bestanden. Die aktive private Seite zeigte bei 25 simulierten Fenstergrößen von 320 bis 1920 px alle fünf Karten ohne Überbreite, Textüberlappung oder versetzte Preise; Pagination, mobile Pfeillosigkeit und Bedienflächen geprüft. Visuelle Kontrolle der Desktop- und 390-px-Ansicht, Bildwechsel durch Ziehen im Browser, Linienauswahl, Tastaturbildwahl, Scrollen, Geschichte und Merkliste erfolgreich. Kein Test auf physischen Touchgeräten oder Safari.
+
+Privat aktiviert mit Sites-Commit `a8d3fb9adf8a6788669488ff45ce02045034c352`. GitHub-Abgleich auf Basis `f95bca975dacf7601f065a2665bfa4f1267cf3ec`.
+
 ## 26. Dezember 2026 · Version 146 · Contemporary Quiet Luxury
 
 Rahmenlose Galerie mit 4:5-Fotos, maximal drei Spalten am Desktop und zwei mobil mit 8 px Lücke. Desktop Marke und Preis auf einer Grundlinie, mobil Referenz und vorhandenes Baujahr/Durchmesser vor dem zeilenweise bündigen Preis. Die bestehenden Galerie-, Story- und Merklistelemente sind als Overlays angeordnet; Tastaturfokus, Hover und mobile Bedienung bleiben möglich. Listenansicht, Produktdetails, Produktdaten, gespeicherte Bilder, CMS und Zugriffsrechte unverändert. CMS-Bildausschnitt-Vorschau bleibt quadratisch; die öffentliche Galerie verwendet den vorhandenen Ausschnitt im Hochformat.
