@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 26. Dezember 2026 · Version 151–152 · Editorial Tablet Spread
+
+Die Uhren-Detailseiten zeigen auf Tablet-Fenstern von 720–1199 CSS-Pixeln und mindestens 600 px Höhe ein Magazinlayout: 4:5-Galerie links, Produktinformationen rechts. Kompakte Thumbnails und höhenbegrenzte, sticky Galerie, responsive Überschrift und früh sichtbarer Preis/Anfrage. Version 152 verfeinert die technischen Daten mit festen 40/60-Spalten. Smartphone- und große Desktop-Layouts, Produktdaten, CMS-Inhalte, Funktionen und Zugriffsrechte bleiben unverändert.
+
+166 Modultests, 368 CMS-Integrationsprüfungen, Typprüfung, Build und lokale DOM-Prüfungen beider Sprachen bestanden (151); gezielte Galerietests und Build erneut bestanden (152). Live-Prüfung von 151: Rolex über 33 simulierte Fenstergrößen ohne horizontale Überbreite; 820 × 1180 und 1194 × 834 zweispaltig, IWC bei 744 × 1133. Bildwechsel und vollständiges Original im Vollbild geprüft. Kein physisches iPad oder Safari getestet.
+
+Privat aktiviert mit Sites-Commit `61f89aacc49e3ed3cfe7b986b1ca30babe305587`. GitHub-Abgleich auf Basis `f49e119b27b50a46fbae115cfcbd735ceacd00b3`.
+
 ## 26. Dezember 2026 · Version 150 · Randfüllende Produktdetailfotos
 
 Der 4:5-Rahmen wird auf den Produktdetailseiten und in der zugehörigen CMS-Vorschau stets proportional ausgefüllt. Der gespeicherte Fokus bleibt wirksam; ältere Contain-Vorgaben erzeugen keine freien Ränder mehr. Abweichende Originalformate werden visuell zugeschnitten; Vollbild und Zoom zeigen das Original weiterhin vollständig. Sonstige Layouts, Inhalte, Medien und Zugriffsrechte unverändert.

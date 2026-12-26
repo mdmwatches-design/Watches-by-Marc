@@ -154,6 +154,41 @@
 }
 .watch-detail.wb-portrait .watch-image-caption{font-size:.75rem!important;text-align:center;margin:6px 0 0;overflow-wrap:anywhere}
 
+/* Tablet editorial spread: use available space, not device identification.
+   Compact columns at iPad portrait widths; short phone landscape stays unchanged. */
+@media(min-width:720px) and (max-width:1199px) and (min-height:600px){
+ .watch-detail.wb-portrait{padding-top:24px}
+ .watch-detail.wb-portrait .wb-browse{max-width:66rem;margin-inline:auto;margin-bottom:20px}
+ .watch-detail.wb-portrait .watch-detail-layout{
+  max-width:66rem;margin-inline:auto;
+  grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);
+  grid-template-areas:'gallery content';gap:clamp(24px,3.8vw,44px);align-items:start;
+ }
+ .watch-detail.wb-portrait .detail-gallery-slot{
+  position:sticky;top:24px;min-width:0;width:100%;
+  max-width:min(36rem,calc((100svh - 126px)*.8));justify-self:end;align-self:start;
+ }
+ .watch-detail.wb-portrait .detail-content-column{width:100%;max-width:none;min-width:0;justify-self:stretch}
+ .watch-detail.wb-portrait .watch-detail-heading h1{
+  font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;margin:10px 0 12px;
+  overflow-wrap:anywhere;text-wrap:pretty;
+ }
+ .watch-detail.wb-portrait .detail-reference{font-size:.875rem;margin-bottom:0}
+ .watch-detail.wb-portrait .detail-offer{margin-top:16px;padding-top:14px;gap:8px 12px}
+ .watch-detail.wb-portrait .detail-availability{padding-left:12px;min-width:0;overflow-wrap:anywhere}
+ .watch-detail.wb-portrait .detail-actions{margin-top:16px;gap:12px}
+ .watch-detail.wb-portrait .detail-actions .action{max-width:100%;min-height:48px;padding-inline:20px;text-align:center;white-space:normal}
+ .watch-detail.wb-portrait .detail-content-column .watch-full-story{margin:22px 0 18px}
+ .watch-detail.wb-portrait .detail-content-column .watch-full-story h2{font-size:clamp(1.5rem,2.6vw,1.9rem);line-height:1.2}
+ .watch-detail.wb-portrait .detail-content-column .watch-full-story p{font-size:1rem;line-height:1.7}
+ .watch-detail.wb-portrait .watch-gallery-nav{gap:7px;margin-top:10px}
+ .watch-detail.wb-portrait .watch-gallery.large .watch-dots{gap:5px}
+ .watch-detail.wb-portrait .watch-gallery.large .watch-dots img{width:44px;height:55px;aspect-ratio:4 / 5}
+ .watch-detail.wb-portrait .watch-specifications dl>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px}
+ .watch-detail.wb-portrait .watch-specifications dt{overflow-wrap:normal;hyphens:auto}
+ .watch-detail.wb-portrait .watch-specifications dd{min-width:0;overflow-wrap:anywhere}
+}
+
 /* The entire slide opens in one tap; the round corner icon is only a cue. */
 .watch-detail.wb-portrait .watch-slide .enlarge-image{
  position:absolute;inset:0;width:100%;height:100%;padding:0;display:block;

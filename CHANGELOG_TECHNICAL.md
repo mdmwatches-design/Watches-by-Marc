@@ -66,3 +66,9 @@ Sichtprüfung: Querformatige Originale werden standardmäßig unbeschnitten in d
 ## 26. Dezember 2026 · Randfüllende Produktdetailfotos
 
 Produktdetailgalerie und CMS-Vorschau zeigen jedes Foto proportional randfüllend im 4:5-Rahmen. Bestehende Fokusposition bleibt erhalten; gespeicherte Contain-Vorgaben erzeugen keine freien Ränder mehr. Die Vollbildansicht zeigt weiterhin das vollständige Original. Layout, Daten und Medien werden nicht geändert.
+
+## 26. Dezember 2026 · Editorial Tablet Spread
+
+Produktdetailseiten erhalten zwischen 720 und 1199 CSS-Pixeln bei mindestens 600 px Höhe eine zweispaltige Komposition mit 4:5-Foto links und Produktinformationen rechts. Ruhigere Typografie und Abstände, kompakte Vorschaubilder mit 44 px Bedienfläche, höhenbegrenzte, sticky Galerie. Kurze Smartphone-Querformate, schmale Smartphone-Ansichten, große Desktop-Ansichten und Originalbild im Vollbild bleiben unverändert. Die interne Prüfung umfasst zusätzliche typische Tablet-Abmessungen.
+
+Tablet-Nachprüfung: feste 40/60-Spalten für technische Bezeichnungen und Werte verhindern durch lange Werte zusammengeschobene Bezeichnungen.

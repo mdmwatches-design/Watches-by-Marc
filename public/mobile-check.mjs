@@ -3,7 +3,7 @@ const frame=document.querySelector('iframe'),sizes=document.querySelector('#size
 const pages=document.querySelector('#page'),report=document.querySelector('#report');
 const audit=document.querySelector('#audit'),suite=document.querySelector('#suite');
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-const dimensions=[[320,568],[360,800],[375,667],[390,844],[430,932],[600,900],[620,900],[652,900],[653,900],[760,1024],[768,1024],[844,390],[899,768],[900,768],[1017,768],[1018,768],[1024,768],[1200,820],[1319,900],[1320,900],[1424,900],[1440,900],[1695,1000],[1696,1000],[1920,1080]];
+const dimensions=[[320,568],[360,800],[375,667],[390,844],[430,932],[600,900],[620,900],[652,900],[653,900],[719,1024],[720,1024],[744,1133],[760,1024],[768,1024],[820,1180],[834,1194],[844,390],[899,768],[900,768],[1017,768],[1018,768],[1024,768],[1180,820],[1194,834],[1199,834],[1200,820],[1319,900],[1320,900],[1424,900],[1440,900],[1695,1000],[1696,1000],[1920,1080]];
 for(const [w,h] of dimensions)sizes.add(new Option(w+' × '+h,String(w),w===390,w===390));
 let running=false;
 function resize(w){
@@ -101,6 +101,12 @@ async function measure(){
   if(!photo||!photo.width||Math.abs(photo.width-photo.height*4/5)>1)issues.add('Detailfoto nicht 4:5');
   if(photo&&nav&&nav.top<photo.bottom-1)issues.add('Detailnavigation überlappt Foto');
   if(photo&&photo.width>width+1)issues.add('Detailfoto zu breit');
+  if(win.innerWidth>=720&&win.innerWidth<=1199&&win.innerHeight>=600){
+   const content=detail.querySelector('.detail-content-column')?.getBoundingClientRect();
+   const gallery=detail.querySelector('.detail-gallery-slot')?.getBoundingClientRect();
+   if(!content||!gallery||content.left<gallery.right+16||Math.abs(content.top-gallery.top)>2)issues.add('Tablet: Foto und Text nicht nebeneinander');
+   if(content&&content.width<240)issues.add('Tablet: Textspalte zu schmal');
+  }
  }
  const scope=doc.querySelector('dialog[open]')||doc;
  for(const el of scope.querySelectorAll('a[href],button,input,textarea,select,summary')){
