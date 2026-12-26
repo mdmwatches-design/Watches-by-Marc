@@ -17,33 +17,69 @@ const reading=e=>e.articleVerified&&/^https:\/\//.test(e.articleUrl||'')?`<div c
 const note=b=>`${icon(b.type)}<div><h3>${esc(b.label)}</h3><p>${esc(b.description)}</p>${b.comment?.trim()?`<blockquote>${esc(b.comment)}</blockquote>`:''}</div>`;
 let serial=0;
 export const tabletPhotoGridQuery='(min-width:720px) and (max-width:1199px) and (min-height:600px), (min-width:1200px) and (max-width:1439px) and (min-height:600px) and (hover:none) and (pointer:coarse)';
+export const phonePhotoGridQuery='(max-width:719px), (max-width:999px) and (max-height:599px)';
+export const contactPhotoGridQuery=tabletPhotoGridQuery+', '+phonePhotoGridQuery;
 // Native horizontal scrolling provides touch momentum and allows vertical page scrolling.
-export function createGallery(e,{large=false,fill=false,onEnlarge=null,initial=0}={}){
+export function createGallery(e,{large=false,fill=false,onEnlarge=null,initial=0,phoneSlot=null}={}){
  const photos=productPhotos(e),uid='watch-gallery-'+(++serial),root=document.createElement('div');root.className='watch-gallery'+(large?' large':'');root.dataset.gallery=uid;
  root.innerHTML=`<div class="watch-image-area"><div class="watch-slides" tabindex="0" role="region" aria-label="Bildergalerie: ${esc(productName(e))}">${photos.map((p,i)=>{const framing=large?(fill?photoFrame(p,'detail'):{fit:'contain',position:'center',scale:1}):cardPhotoFrame(p);return `<figure class="watch-slide"><img src="${esc(large?p.src:(photoSources(p)?.src||p.src))}" ${large?'':cardImageAttributes(p,esc)} alt="${esc(p.alt)}" loading="lazy" decoding="async" draggable="false" style="object-fit:${framing.fit};object-position:${framing.position};--photo-crop-scale:${framing.scale};--photo-crop-origin:${framing.position}">${large&&onEnlarge?`<button type="button" class="enlarge-image" aria-haspopup="dialog" aria-label="Bild ${i+1} vergrößern"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></span></button>`:''}</figure>`}).join('')||'<div class="image-unavailable">Noch kein Produktbild vorhanden.</div>'}</div>${photos.length>1?'<button class="gallery-arrow previous" type="button" aria-label="Vorheriges Produktbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button class="gallery-arrow next" type="button" aria-label="Nächstes Produktbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>':''}</div>${photos.length>1?`<div class="watch-gallery-nav"><div class="watch-dots" role="group" aria-label="Produktbild auswählen">${photos.map((p,i)=>`<button type="button" data-index="${i}" aria-label="Bild ${i+1}: ${esc(p.alt)}" aria-pressed="${i===0}">${large?`<img src="${esc(p.src)}" alt="" loading="lazy" decoding="async">`:'<span></span>'}</button>`).join('')}</div><span class="watch-counter" aria-live="polite" aria-atomic="true"></span></div>`:(!large?'<div class="watch-gallery-nav" aria-hidden="true"></div>':'')}<p class="watch-image-caption" ${large?'':'hidden'}></p>`;
  // Keep card photography free of navigation overlays; retain the same buttons/listeners.
  if(!large&&photos.length>1){const nav=root.querySelector('.watch-gallery-nav');nav.prepend(root.querySelector('.previous'));nav.append(root.querySelector('.next'));}
  const track=root.querySelector('.watch-slides');let index=Math.min(initial,Math.max(0,photos.length-1)),frame=0,settleTimer=0,disposed=false;
  const abort=new AbortController(),signal=abort.signal;
- const tabletGrid=large&&fill&&onEnlarge?matchMedia(tabletPhotoGridQuery):null;
+ const isDetail=large&&fill&&onEnlarge;
+ const contactGrid=isDetail?matchMedia(contactPhotoGridQuery):null;
+ const phoneGrid=isDetail&&phoneSlot?matchMedia(phonePhotoGridQuery):null;
+ const nav=root.querySelector('.watch-gallery-nav'),counter=nav?.querySelector('.watch-counter');
  const thumbnailButtons=[...root.querySelectorAll('[data-index]')];
- if(tabletGrid){
-  // The tablet contact sheet reuses the existing controls and original images.
-  const syncMode=()=>thumbnailButtons.forEach(b=>{
-   if(tabletGrid.matches)b.setAttribute('aria-haspopup','dialog');else b.removeAttribute('aria-haspopup');
-  });
-  syncMode();tabletGrid.addEventListener('change',syncMode,{signal});
+ const caption=root.querySelector('.watch-image-caption');
+ let pager=null,pagerButtons=[];
+ if(phoneGrid&&nav){
+  pager=document.createElement('div');pager.className='detail-phone-pager';
+  pager.setAttribute('role','group');pager.setAttribute('aria-label','Produktbild auswählen');
+  pager.innerHTML=photos.map((p,i)=>`<button type="button" data-page-index="${i}" aria-label="Bild ${i+1}: ${esc(p.alt)}" aria-pressed="false"><span aria-hidden="true"></span></button>`).join('');
+  nav.before(pager);pagerButtons=[...pager.querySelectorAll('button')];
+ }
+ if(isDetail&&nav){
+  nav.classList.add('detail-contact-sheet');
   thumbnailButtons.forEach((b,i)=>b.querySelector('img')?.style.setProperty('--detail-thumb-focus',photoFrame(photos[i],'detail').position));
  }
- function reflect(){if(root.dataset.index!==String(index))root.dataset.index=String(index);root.querySelectorAll('[data-index]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===index)));if(large){
-  const active=root.querySelector('[data-index][aria-pressed="true"]'),rail=active?.parentElement;
-  if(rail&&rail.scrollWidth>rail.clientWidth){
-   const item=active.getBoundingClientRect(),box=rail.getBoundingClientRect();
-   if(item.left<box.left)rail.scrollLeft+=item.left-box.left;
-   else if(item.right>box.right)rail.scrollLeft+=item.right-box.right;
+ function syncMode(){
+  if(!isDetail||!nav)return;
+  const phone=!!phoneGrid?.matches,contact=!!contactGrid?.matches;
+  if(phoneGrid&&phoneSlot){
+   const active=document.activeElement,wasInNav=nav.contains(active),wasInPager=pager?.contains(active);
+   if(phone&&nav.parentElement!==phoneSlot)phoneSlot.append(nav);
+   else if(!phone&&nav.parentElement!==root)root.insertBefore(nav,caption);
+   phoneSlot.hidden=!phone;
+   if(pager)pager.hidden=!phone;
+   if(wasInNav&&active?.isConnected)active.focus({preventScroll:true});
+   if(!phone&&wasInPager)track.focus({preventScroll:true});
   }
+  thumbnailButtons.forEach(b=>{
+   if(contact)b.setAttribute('aria-haspopup','dialog');else b.removeAttribute('aria-haspopup');
+  });
  }
- const counter=root.querySelector('.watch-counter');if(counter)counter.textContent=`${index+1} / ${photos.length}`;const cap=root.querySelector('.watch-image-caption');cap.textContent=photos[index]?.caption||'';cap.hidden=!large||!cap.textContent;}
+ if(contactGrid){
+  syncMode();contactGrid.addEventListener('change',syncMode,{signal});
+  phoneGrid?.addEventListener('change',syncMode,{signal});
+  window.addEventListener('resize',syncMode,{signal,passive:true});
+ }
+ function reflect(){
+  if(root.dataset.index!==String(index))root.dataset.index=String(index);
+  for(const [i,b] of thumbnailButtons.entries())b.setAttribute('aria-pressed',String(i===index));
+  for(const [i,b] of pagerButtons.entries())b.setAttribute('aria-pressed',String(i===index));
+  if(large&&!contactGrid?.matches){
+   const active=thumbnailButtons[index],rail=active?.parentElement;
+   if(rail&&rail.scrollWidth>rail.clientWidth){
+    const item=active.getBoundingClientRect(),box=rail.getBoundingClientRect();
+    if(item.left<box.left)rail.scrollLeft+=item.left-box.left;
+    else if(item.right>box.right)rail.scrollLeft+=item.right-box.right;
+   }
+  }
+  if(counter)counter.textContent=`${index+1} / ${photos.length}`;
+  caption.textContent=photos[index]?.caption||'';caption.hidden=!large||!caption.textContent;
+ }
  // All slides share an exact layout width; 3D flip transforms must not alter scroll targets.
  const slides=[...track.querySelectorAll('.watch-slide')];
  const slideWidth=()=>slides.length?parseFloat(getComputedStyle(slides[0]).width)||0:0;
@@ -61,7 +97,8 @@ export function createGallery(e,{large=false,fill=false,onEnlarge=null,initial=0
  track.addEventListener('scrollend',settle,{passive:true,signal});
  track.addEventListener('wheel',()=>{reveal();scheduleSettle()},{passive:true,signal});
  root.querySelector('.previous')?.addEventListener('click',()=>to(index-1),{signal});root.querySelector('.next')?.addEventListener('click',()=>to(index+1),{signal});
- thumbnailButtons.forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.index);if(tabletGrid?.matches)onEnlarge(i,b);else to(i,!large)},{signal}));
+ thumbnailButtons.forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.index);if(contactGrid?.matches)onEnlarge(i,b);else to(i,!large)},{signal}));
+ pagerButtons.forEach(b=>b.addEventListener('click',()=>to(Number(b.dataset.pageIndex),false),{signal}));
  // Native buttons activate on release. Let the scroll container own touch
  // panning, and leave the visible slide in place throughout a stationary tap.
  let down=null,dragged=false;
@@ -89,7 +126,7 @@ export function createGallery(e,{large=false,fill=false,onEnlarge=null,initial=0
  },{signal});
  track.addEventListener('keydown',ev=>{if(ev.target!==track)return;if(['ArrowLeft','ArrowRight','Home','End'].includes(ev.key)){ev.preventDefault();to(ev.key==='Home'?0:ev.key==='End'?photos.length-1:index+(ev.key==='ArrowRight'?1:-1))}else if(onEnlarge&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();onEnlarge(index,track)}},{signal});
  root.querySelectorAll('.watch-slide img').forEach(img=>{const fail=()=>{img.hidden=true;const opener=img.parentNode.querySelector('.enlarge-image');if(opener){opener.disabled=true;opener.hidden=true}const p=document.createElement('span');p.className='image-unavailable';p.textContent='Bild derzeit nicht verfügbar · '+img.alt;img.parentNode.append(p)};img.addEventListener('error',fail,{once:true,signal});if(img.complete&&!img.naturalWidth)fail()});
- const resize=new ResizeObserver(()=>{if(!disposed&&track.clientWidth&&!down)to(index,false)});resize.observe(track);reflect();scheduleSettle();
+ const resize=new ResizeObserver(()=>{if(!disposed&&track.clientWidth&&!down){syncMode();to(index,false)}});resize.observe(track);reflect();scheduleSettle();
  return {element:root,to,get index(){return index},destroy(){disposed=true;abort.abort();resize.disconnect();clearTimeout(settleTimer);cancelAnimationFrame(frame)}};
 }
 function lightbox(e,initial,returnTo,onReturn){
@@ -206,6 +243,7 @@ export function detailMarkup(e,{preview=false,articles=[]}={}){
    </div>
    ${offer}${action}
    ${action?'<p class="detail-enquiry-note">Unverbindliche Anfrage · Kein Online-Kauf</p>':''}
+   <div class="detail-phone-photos" hidden></div>
    ${story?`<section class="watch-full-story" id="geschichte">${story}</section>`:''}
    ${rows?`<div class="watch-specifications"><dl>${rows}</dl></div>`:''}
    ${badges.length?`<aside class="editorial-notes"><h2>Aus der Redaktion</h2><div>${badges.map(b=>`<div class="editorial-note">${note(b)}</div>`).join('')}</div></aside>`:''}
@@ -228,13 +266,13 @@ export function productDetail(e,settings,{preview=false,articles=[],entries=[]}=
  watchNavigation(root,e,newest(stockEntries(entries)),preview);
  let activeLightbox=null;
  const initial=selectedPhoto(location.search,productPhotos(e).length);
- const gallery=createGallery(e,{large:true,fill:true,initial,onEnlarge:(i,button)=>{
+ const gallery=createGallery(e,{large:true,fill:true,initial,phoneSlot:root.querySelector('.detail-phone-photos'),onEnlarge:(i,button)=>{
   if(activeLightbox?.open)return;
   activeLightbox=lightbox(e,i,button,last=>{
    activeLightbox=null;
    if(!root.isConnected)return;
    // Keep the contact sheet stable when returning from an alternate photo.
-   if(button?.hasAttribute('data-index')&&matchMedia(tabletPhotoGridQuery).matches)return button;
+   if(button?.hasAttribute('data-index')&&matchMedia(contactPhotoGridQuery).matches)return button;
    gallery.to(last,false);
    return gallery.element.querySelectorAll('.enlarge-image')[last];
   });

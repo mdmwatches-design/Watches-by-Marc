@@ -100,7 +100,7 @@ test('detail photography and fullscreen viewer preserve the crop and original in
  const css=readFileSync(new URL('../public/collection.css',import.meta.url),'utf8');
  const component=readFileSync(new URL('../public/boutique.mjs',import.meta.url),'utf8');
  for(const part of ['--detail-media-ratio:4 / 5','height:100dvh;max-height:100dvh','grid-template-rows:minmax(0,1fr) auto auto','object-fit:contain;object-position:center','touch-action:pan-x pan-y pinch-zoom','inset:var(--viewer-top) var(--viewer-right) auto var(--viewer-left)'])assert.ok(css.includes(part),part);
- assert.ok(component.includes('large:true,fill:true,initial,onEnlarge'));
+ assert.ok(component.includes('large:true,fill:true,initial,phoneSlot:'));
  assert.ok(component.includes('createGallery(e,{large:true,initial})'));
  assert.ok(component.includes("zoomButton.setAttribute('aria-pressed',String(value))"));
 });
@@ -114,8 +114,20 @@ test('tablet contact sheet uses alternate original photos, wraps and preserves t
  const {tabletPhotoGridQuery}=await import('../public/boutique.mjs');
  const css=readFileSync(new URL('../public/collection.css',import.meta.url),'utf8');
  const component=readFileSync(new URL('../public/boutique.mjs',import.meta.url),'utf8');
- const grid=css.split('/* Tablet contact sheet:')[1].split('/* The entire slide opens')[0];
+ const grid=css.split('/* Responsive contact sheet:')[1].split('/* The entire slide opens')[0];
  assert.ok(grid.includes('@media'+tabletPhotoGridQuery));
  for(const rule of ['position:static;top:auto','flex-flow:row wrap','justify-content:center','gap:8px','calc((100% - 8px)/2)','button[aria-pressed=true]{display:none}','aspect-ratio:4 / 5','--detail-thumb-focus','clip-path:inset(50%)'])assert.ok(grid.includes(rule),rule);
- for(const rule of ['tabletGrid?.matches)onEnlarge(i,b);else to(i,!large)',"b.setAttribute('aria-haspopup','dialog')",'matchMedia(tabletPhotoGridQuery).matches)return button'])assert.ok(component.includes(rule),rule);
+ for(const rule of ['contactGrid?.matches)onEnlarge(i,b);else to(i,!large)',"b.setAttribute('aria-haspopup','dialog')",'matchMedia(contactPhotoGridQuery).matches)return button'])assert.ok(component.includes(rule),rule);
+});
+
+test('phone detail uses compact accessible pagination and existing photo grid after offer',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {phonePhotoGridQuery,contactPhotoGridQuery}=await import('../public/boutique.mjs');
+ const css=readFileSync(new URL('../public/collection.css',import.meta.url),'utf8');
+ const component=readFileSync(new URL('../public/boutique.mjs',import.meta.url),'utf8');
+ assert.ok(contactPhotoGridQuery.includes(phonePhotoGridQuery));
+ const phone=css.split('/* Mobile editorial portrait:')[1].split('/* The entire slide opens')[0];
+ for(const rule of ['@media'+phonePhotoGridQuery,'min-height:44px','width:44px;height:44px','width:18px;height:1px','height:2px','gap:12px','margin:24px 0 28px'])assert.ok(phone.includes(rule),rule);
+ for(const rule of ['phoneSlot.append(nav)','root.insertBefore(nav,caption)','pagerButtons.forEach','phoneSlot.hidden=!phone','thumbnailButtons.entries()','detail-phone-photos'])assert.ok(component.includes(rule),rule);
+ assert.ok(component.indexOf('detail-phone-photos')>component.indexOf('detail-enquiry-note'));
 });

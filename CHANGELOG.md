@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 26. Dezember 2026 · Version 154 · Editorial Smartphone Contact Sheet
+
+Auf Smartphone-Produktseiten bleibt das 4:5-Leitbild mit Wischfunktion erhalten; eine mittige Linienpagination mit 44 px großen Bedienzielen ersetzt die kleine Bildreihe. Modell, Preis und Anfrage erscheinen vor dem zweispaltigen Detailraster (4:5, 8 px Abstand). Das aktive Leitbild wird nicht wiederholt; weitere Fotos öffnen die Originalansicht direkt, beim Schließen bleibt die Auswahl und der Fokus erhalten. Tablet- und Desktop-Layouts, Produktdaten, CMS und Zugriffsrechte bleiben unverändert.
+
+168 Modultests, 368 CMS-Integrationsprüfungen, Typprüfung, Build sowie lokale DOM-/Routing-Prüfungen beider Sprachen bestanden. Live-Ansicht: 320, 390, 430, 844 × 390, 820 × 1180 und 1440 × 900 ohne horizontale Überbreite; Bildwechsel, Originalansicht (5/5), Rückkehr und Fokus geprüft. Kein physisches iPhone/Safari getestet.
+
+Privat aktiviert mit Sites-Commit `40953a1d79eaf2c715f881f10905b5779786f2c1`. GitHub-Abgleich auf Basis `c77ef4dd8ba89bf3b5e15e98a54abdcd7d2a9857`.
+
 ## 26. Dezember 2026 · Version 153 · Editorial Tablet Contact Sheet
 
 Auf Tablet-Detailseiten ersetzt ein 2-spaltiges Raster (4:5, 8 px Abstand) die kleine Vorschaubildreihe. Das Leitfoto bleibt auf voller Spaltenbreite, wird nicht wiederholt; bei ungerader Anzahl wird das letzte Detailfoto zentriert. Öffnen der Originale mit einem Tipp, Rückkehr zur selben Galerie mit Fokus auf der gewählten Aufnahme. Die Galerie scrollt mit dem Inhalt; Smartphone, große Desktop-Ansichten, Karten, CMS, Originalfotos und Zugriffsrechte unverändert. Zusätzlich gilt das Raster für 1200–1439 px breite Touch-Geräte ohne Hover mit ausreichender Fensterhöhe.

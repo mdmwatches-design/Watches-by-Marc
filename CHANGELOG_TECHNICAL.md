@@ -76,3 +76,7 @@ Tablet-Nachprüfung: feste 40/60-Spalten für technische Bezeichnungen und Werte
 ## 26. Dezember 2026 · Editorial Tablet Contact Sheet
 
 Tablet-Detailseiten zeigen das aktuelle Leitfoto und die übrigen Aufnahmen in einem zweispaltigen 4:5-Raster mit 8 px Abstand. Keine doppelte Anzeige des Leitfotos, ungerade letzte Aufnahme zentriert. Die weiteren Fotos öffnen direkt die Originalansicht; die Auswahl des Leitfotos bleibt beim Schließen erhalten. Der Hauptslider und die Smartphone-/Desktop-Leiste bleiben bestehen. Große Touch-Tablets bis 1439 px erhalten ebenfalls das Raster.
+
+## 26. Dezember 2026 · Editorial Phone Contact Sheet
+
+Smartphone-Detailseite: 4:5-Leitfoto mit wischbarer Bildfolge und 44-px-Bedienflächen für dezente Linien; kompakter Abstand zu Marke, Modell, Preis und Anfrage. Danach das gleiche 2-spaltige 4:5-Detailraster wie auf Tablets, ohne Wiederholung des Leitbildes. Bestehende Navigation, Originalansicht, Fokus, Produktdaten sowie Tablet-/Desktop-Layout bleiben erhalten.
