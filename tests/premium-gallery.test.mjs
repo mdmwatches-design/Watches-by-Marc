@@ -82,3 +82,13 @@ test('collection strip translates CMS labels including trailing spaces and respe
  assert.equal(t(region),'Frankfurt am Main and the surrounding area');
  assert.equal(createTranslator([{source:region,text:'Frankfurt area'}])(region),'Frankfurt area');
 });
+
+test('premium card typography anchors prices without fixing text or card heights',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const css=readFileSync(new URL('../public/collection.css',import.meta.url),'utf8');
+ assert.match(css,/:not\(:has\(>\.wb-card\.is-open\)\)\s*\{\s*grid-auto-rows:1fr/);
+ assert.match(css,/\.wb-card \.product-identity\s*\{\s*display:flex;flex:1 1 auto;flex-direction:column/);
+ assert.match(css,/\.wb-card \.wb-offer\s*\{\s*display:block;margin:auto 0 0;padding-top:16px/);
+ assert.match(css,/\.wb-card \.product-reference\s*\{[^}]*margin:8px 0 0/);
+ assert.match(css,/\.wb-card \.wb-offer\s*\{[^}]*font-size:\.9375rem;font-weight:600;line-height:1\.35;padding-top:12px/);
+});

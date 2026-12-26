@@ -1,5 +1,5 @@
 import {productAlt} from './editorial-badges.mjs';
-import {productPath,productName} from './catalog-data.mjs';
+import {productPath,productName} from './catalog-data.mjs?v=offer-1';
 import {cardImageAttributes,cardPhotoFrame} from './card-images.mjs';
 import {photoSources} from './photo-presentation.mjs';
 import {escapeHTML as esc} from './article-template.mjs';

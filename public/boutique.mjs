@@ -1,16 +1,14 @@
 import {viewIcon,catalogQuery,readSelection} from './catalog-view.mjs';
-import {collectionGallery,watchNavigation} from './collection.mjs';
-import {newest,stockEntries,readFilters,filterQuery} from './catalog-data.mjs';
-import {portrait} from './collection-data.mjs';
+import {collectionGallery,watchNavigation} from './collection.mjs?v=offer-1';
+import {newest,stockEntries,readFilters,filterQuery} from './catalog-data.mjs?v=offer-1';
 import {photoFrame,photoSources} from './photo-presentation.mjs';
 import {observeGalleryIndex,relativePan} from './lightbox-state.mjs';
 import {folioStory} from './folio-layout.mjs';
 import {slidePosition,nearestSlide,atSlideRest} from './gallery-position.mjs';
 import {zoomSize,zoomFocus} from './lightbox-geometry.mjs';
 import {cardImageAttributes,cardPhotoFrame} from './card-images.mjs';
-import {formatPrice} from './watch-entry-helpers.mjs';
 import {productJournalHTML} from './product-journal.mjs';
-import {modelName,productName,productPath,STATUS} from './catalog-data.mjs';
+import {modelName,productName,productPath,watchOffer} from './catalog-data.mjs?v=offer-1';
 import {BADGES,badgesFor,productPhotos} from './editorial-badges.mjs';
 export const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const paragraphs=t=>String(t||'').split(/\n\s*\n/).filter(Boolean).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
@@ -161,24 +159,19 @@ export function selectedPhoto(search,count){
  return Number.isInteger(number)&&number>0&&number<=count?number-1:0;
 }
 
-function sourceBlock(record){
- const links=record.links.map(([title,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`);
- return `<div class="wb-credit">${record.note?'<p>'+esc(record.note)+'</p>':''}<p>Modellporträt · Kein Verkaufsangebot</p><div><span>Fotografie</span> ${links[0]}</div><div><span>Modelldaten</span> ${links.slice(1).join(' ')}</div></div>`;
-}
-
 export function detailMarkup(e,{preview=false,articles=[]}={}){
- const record=portrait(e),badges=badgesFor(e);
+ const offerData=watchOffer(e),badges=badgesFor(e);
  const extra=String(e.facts||'').split('\n').filter(Boolean).map(line=>{
   const i=line.indexOf(':');
   return i>0?[line.slice(0,i),line.slice(i+1).trim()]:['Detail',line];
  });
- const condition=e.conditionDetail||(e.condition==='nos'?'New Old Stock':e.condition==='pre'?'Pre-owned':'');
+ const condition=e.conditionDetail||offerData.condition;
  const rows=[
   ['Durchmesser',e.size],['Gehäuse',e.caseMaterial],['Uhrwerk',e.movement],
   ...extra,['Armband',e.strapMaterial],['Kategorie',e.category],['Baujahr',e.year],
-  ['Zustand',record?'':condition],['Lieferumfang',e.scope],['Service & Zustand',e.service]
+  ['Zustand',condition],['Lieferumfang',e.scope],['Service & Zustand',e.service]
  ].filter(([,v])=>String(v??'').trim()).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
- const model=e.model?.trim()||e.title?.trim()||modelName(e);
+ const model=modelName(e);
  const storyTitle=e.editorialTitle||e.title;
  const subtitle=e.subtitle?.trim();
  const story=[
@@ -187,10 +180,8 @@ export function detailMarkup(e,{preview=false,articles=[]}={}){
   e.editorialSubtitle?`<p class="story-subtitle">${esc(e.editorialSubtitle)}</p>`:'',
   paragraphs(e.text),reading(e)
  ].join('');
- const offer=record?sourceBlock(record):e.demo?
-  '<p class="detail-demo">Beispielinhalt und Symbolbilder · Noch kein verbindliches Angebot.</p>':
-  `<div class="detail-offer"><p class="detail-price">${esc(formatPrice(e))}</p>${STATUS[e.status]?`<span class="detail-availability">${esc(STATUS[e.status])}</span>`:''}</div>`;
- const action=e.status==='sold'?'':`<div class="detail-actions"><a class="action action-primary" href="/anfragen?type=buy&amp;watch=${encodeURIComponent(e.id)}${preview?'&amp;preview=1':''}">${record?'Dieses Modell anfragen':'Anfrage zu dieser Uhr'}</a></div>`;
+ const offer=`<div class="detail-offer"><p class="detail-price">${esc(offerData.price)}</p>${offerData.status?`<span class="detail-availability">${esc(offerData.status)}</span>`:''}</div>`;
+ const action=e.status==='sold'?'':`<div class="detail-actions"><a class="action action-primary" href="/anfragen?type=buy&amp;watch=${encodeURIComponent(e.id)}${preview?'&amp;preview=1':''}">Anfrage zu dieser Uhr</a></div>`;
  return `<a class="textlink" href="/${preview?'?preview=1':''}#uhren">← Zur Boutique</a>
  <div class="watch-detail-layout">
   <div class="detail-gallery-slot"></div>
@@ -201,11 +192,11 @@ export function detailMarkup(e,{preview=false,articles=[]}={}){
     ${e.reference?`<p class="detail-reference">Ref. ${esc(e.reference)}</p>`:''}
     ${subtitle&&subtitle!=='Ref. '+e.reference?`<p class="detail-subtitle">${esc(subtitle)}</p>`:''}
    </div>
+   ${offer}${action}
+   ${action?'<p class="detail-enquiry-note">Unverbindliche Anfrage · Kein Online-Kauf</p>':''}
    ${story?`<section class="watch-full-story" id="geschichte">${story}</section>`:''}
    ${rows?`<div class="watch-specifications"><dl>${rows}</dl></div>`:''}
    ${badges.length?`<aside class="editorial-notes"><h2>Aus der Redaktion</h2><div>${badges.map(b=>`<div class="editorial-note">${note(b)}</div>`).join('')}</div></aside>`:''}
-   ${offer}${action}
-   ${action&&!e.demo?'<p class="detail-enquiry-note">Unverbindliche Anfrage · Kein Online-Kauf</p>':''}
   </div>
  </div>${productJournalHTML(e,articles,{preview})}`;
 }
@@ -266,20 +257,25 @@ export function createWatchCard(e,{preview=false,catalog=false}={}){
   const brand=identity.querySelector('.product-brand');
   const condition=header.querySelector('.badge');
   condition.className='folio-condition';
-  const record=portrait(e);
-  if(record)condition.textContent='Modellporträt';
-  else if(e.status==='reserved')condition.textContent='Reserviert';
+  const offerData=watchOffer(e);
+  condition.textContent=e.status==='reserved'?offerData.status:offerData.condition.toUpperCase();
+  condition.hidden=!condition.textContent;
   const model=identity.querySelector('h3 a');
-  model.textContent=record?.model||modelName(e);
+  model.textContent=modelName(e);
   const ref=identity.querySelector('.product-reference')||document.createElement('p');
   ref.className='product-reference';
-  ref.textContent=[e.size,e.reference?'Ref. '+e.reference:''].filter(Boolean).join(' · ');
-  if(ref.textContent)identity.append(ref);
-  if(!record && !e.demo){
-   const offer=document.createElement('span');
-   offer.className='wb-offer';offer.textContent=formatPrice(e);
-   if(offer.textContent)identity.append(offer);
+  ref.replaceChildren();
+  if(e.size)ref.append(document.createTextNode(e.size));
+  if(e.size&&e.reference){
+   const divider=document.createElement('span');
+   divider.className='wb-ref-divider';divider.textContent=' · ';
+   ref.append(divider);
   }
+  if(e.reference)ref.append(document.createTextNode('Ref. '+e.reference));
+  if(ref.textContent)identity.append(ref);
+  const offer=document.createElement('span');
+  offer.className='wb-offer';offer.textContent=offerData.price;
+  identity.append(offer);
   const maker=document.createElement('span');
   maker.className='wb-brand';maker.textContent=brand.textContent;
   brand.replaceChildren(maker,document.createTextNode(' '),condition);
@@ -290,7 +286,10 @@ export function createWatchCard(e,{preview=false,catalog=false}={}){
   save.setAttribute('aria-pressed','false');
   save.innerHTML=viewIcon('bookmark');
   header.append(save);
-  identity.prepend(header);
+  const heading=document.createElement('div');
+  heading.className='wb-card-heading';
+  heading.append(brand,header);
+  identity.prepend(heading);
  }
  const disposeBadge=recommendation(e,header,signal);
  let opened=false,scrollFrame=0;

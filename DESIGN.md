@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 139
+# Watches by Marc · Gestaltung der Version 145
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -75,7 +75,7 @@ Beide Muster liegen hinter dem Inhalt. Sie nehmen keine Klicks an und verschwind
 
 ### Verwaltung
 
-Die Übersicht unter `/admin` nutzt die CMS-Entwurfsdaten. Sie zeigt den Boutique-Titel der Startseite, bis zu fünf Uhren und drei Artikel in der Sortierung der Website. Entwürfe sind als solche gekennzeichnet. Die Karten öffnen direkt den passenden Editor. Fotos stehen jeweils an der Oberkante, kurze und lange Titel beginnen auf derselben Höhe. Die Karten übernehmen die Preisformatierung und die Kennzeichnung der Modellporträts aus der Boutique.
+Die Übersicht unter `/admin` nutzt die CMS-Entwurfsdaten. Sie zeigt den Boutique-Titel der Startseite, bis zu fünf Uhren und drei Artikel in der Sortierung der Website. Entwürfe sind als solche gekennzeichnet. Die Karten öffnen direkt den passenden Editor. Fotos stehen jeweils an der Oberkante, kurze und lange Titel beginnen auf derselben Höhe. Die Karten übernehmen die Preisformatierung der Boutique; nicht bestätigte historische Modellporträts werden intern als solche behandelt.
 
 Die Kopfzeile verwendet Tiefschwarz mit Tapisserie-Relief und die platinfarbene Wortmarke. Die aktive Seite ist unterstrichen. Bis 1060 px ersetzt ein Auswahlfeld die horizontale Navigation. Liste und Einzelbearbeitung haben dort eigene Ansichten. Bis 760 px stehen zwei Uhren nebeneinander, Artikel untereinander.
 
@@ -87,7 +87,11 @@ Die Kopfzeile verwendet Tiefschwarz mit Tapisserie-Relief und die platinfarbene 
 
 ### Premium-Galerie
 
-Jede Karte reserviert die quadratische Fotofläche im normalen Dokumentfluss. Bildwahl, Zähler und gegebenenfalls die Geschichte stehen darunter. Marke, Kennzeichnung, Merkliste, Modell, Durchmesser und Referenz bleiben im eigenen Inhaltsbereich. Nur echte Angebote erhalten die entsprechende Preisinformation. Die vier Modellporträts sind als solche zu kennzeichnen. Karten wachsen mit ihrem Inhalt und gleichen ihre Höhe innerhalb derselben Reihe an. Keine feste Gesamthöhe und keine verschachtelten Subgrids für die Kartenzeilen einsetzen.
+Jede Karte reserviert die quadratische Fotofläche im normalen Dokumentfluss. Bildwahl, Zähler und gegebenenfalls die Geschichte stehen darunter. Marke, Status (nur bestätigter Zustand), Merkliste, Modell, Durchmesser, Referenz und Preis liegen im eigenen Inhaltsbereich. Alle Uhren zeigen einen Betrag oder „Preis auf Anfrage“. Kein automatischer Beispiel- oder Modellporträt-Hinweis in der Besucheransicht; die Bestätigung eigener Angebote und historische Bildquellen sind intern. Preis und Anfrage stehen auf Detailseiten vor Geschichte und technischen Daten.
+
+**Premium Luxury UI – Textbereich (Version 145):** Desktop bei 16 px Grundschrift: DM Sans Marke 13 px/600, Status 11 px/400, Libre Caslon Display Modell 24–26 px/400, DM Sans Spezifikationen 13 px/400, Preis 22–23 px/500. Farbrollen und Bildgestaltung bleiben unverändert. 20–22 px Innenabstand, 16 px Abstand nach dem Kopf, 8 px vor den Spezifikationen, mindestens 16 px vor dem Preis. Flexbox mit `margin-top:auto` verankert den Preis unten. Geschlossene Galeriekarten erhalten gleich hohe, inhaltsabhängige Rasterzeilen; keine feste Gesamthöhe oder Subgrid. Lange Namen und Referenzen umbrechen ohne Abschneiden. Der Ansagetext erhält dieselbe Preisformatierung.
+
+Bis 640 px: 14 px Außenrand, 10 px Lücke, quadratische Fotos, 7 px Radius, 19 px Modell, 12 px Metadaten, 15 px Preis/600 mit mindestens 12 px Abstand darüber, 10 px seitlicher Textinnenabstand. Der reduzierte mobile Galeriestatus bleibt ausgeblendet. Die Navigationsleiste ist 30 px hoch, 4 px zentrierte Punkte, Pfeile und Buchsymbol; Wischen und zugängliche numerische Beschriftung bleiben. Keine untere Trennlinie an der mobilen Bildnavigation. Bei sehr schmalen Breiten oder vergrößerter Grundschrift darf das Raster auf eine Spalte wechseln.
 
 Beim Öffnen der Detailseite das gewählte Bild beibehalten. Ein einzelnes Antippen des Detailfotos öffnet die Großansicht. Die Prüfung umfasst auch 1424 px Fensterbreite, englische Modellnamen und die Rückkehr aus der Großansicht.
 
@@ -102,7 +106,7 @@ Die Breitling Superocean 44 verwendet dieselbe Geschichtenfunktion wie die übri
 | 936 bis unter 1560 px | 3 | 24 px |
 | ab 1560 px | 4 | 28 px |
 
-`public/folio-layout.mjs` setzt die Maße dynamisch. Die Angaben gelten für die Boutique bei 16 px Grundschrift. Größere Grundschrift reduziert die Zahl der Spalten. Die Liste bleibt einspaltig. Die Geschichte kann ab zwei Spalten und mindestens 240 px Basisbreite neben dem Foto stehen. Die Neuheitenleiste verwendet eigene Schwellen von 620, 900 und 1320 px. Einspaltige Neuheiten verwenden 88 % der verfügbaren Breite.
+Bis einschließlich 640 px Fensterbreite gilt stattdessen das kompakte mobile Raster: ab 320 px verfügbarer, schriftgrößenbereinigter Inhaltsbreite zwei Spalten, darunter eine. `public/folio-layout.mjs` setzt die Maße dynamisch. Die Angaben gelten für die Boutique bei 16 px Grundschrift. Größere Grundschrift reduziert die Zahl der Spalten. Die Liste bleibt einspaltig. Die Geschichte kann ab zwei Spalten und mindestens 240 px Basisbreite neben dem Foto stehen. Die Neuheitenleiste verwendet eigene Schwellen von 620, 900 und 1320 px. Einspaltige Neuheiten verwenden 88 % der verfügbaren Breite.
 
 ### Bilder
 

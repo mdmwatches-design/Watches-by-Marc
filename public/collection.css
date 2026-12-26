@@ -17,12 +17,80 @@
 }
 .catalog-grid[data-view] .wb-card .watch-dots{position:relative}
 .catalog-grid[data-view] .wb-card .watch-dots button{grid-template-columns:100%;touch-action:manipulation}
-.catalog-grid[data-view] .wb-card .folio-condition{font-size:.75rem;letter-spacing:.045em}
-.catalog-grid[data-view] .wb-card .wb-offer{grid-column:1/-1;font-size:.875rem;line-height:1.55;margin-top:8px}
-.catalog-grid[data-view] .wb-card .folio-open{font-size:.875rem}
+/* Premium information rail. Price anchors to the same lower edge of each
+   closed card; the longest title/reference determines the natural row height. */
+.catalog-page .catalog-grid[data-view=gallery]:not(:has(>.wb-card.is-open)){
+ grid-auto-rows:1fr;
+}
+.catalog-page .catalog-grid[data-view=gallery]>.wb-card{
+ display:flex;flex-direction:column;align-self:stretch;min-height:0;
+}
+.catalog-grid[data-view=gallery] .wb-card .folio-visual{flex:0 0 auto}
+.catalog-grid[data-view] .wb-card .folio-info{
+ display:flex;flex:1 1 auto;flex-direction:column;align-self:stretch;
+ min-width:0;min-height:0;height:auto;max-height:none;
+}
+.catalog-grid[data-view] .wb-card .folio-info-inner{
+ display:flex;flex:1 1 auto;flex-direction:column;
+ padding:20px 22px 22px;min-width:0;min-height:0;overflow-wrap:anywhere;box-sizing:border-box;
+}
+.catalog-grid[data-view] .wb-card .product-identity{
+ display:flex;flex:1 1 auto;flex-direction:column;align-items:stretch;
+ min-width:0;min-height:0;height:auto;max-height:none;
+}
+.catalog-grid[data-view] .wb-card .wb-card-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:4px 8px;
+ min-width:0;margin:0 0 16px;
+}
+.catalog-grid[data-view] .wb-card .product-brand{
+ flex:1 1 auto;display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;
+ min-width:0;margin:0;gap:3px 8px;white-space:normal;overflow-wrap:anywhere;
+ font:600 .8125rem/1.45 'DM Sans',Arial,sans-serif;letter-spacing:.085em;
+ color:var(--color-catalog-muted);
+}
 .catalog-grid[data-view] .wb-card .product-brand span{min-width:0}
-.catalog-grid[data-view] .wb-card .product-identity h3 a{min-width:0;display:block;padding-block:6px}
-.catalog-grid[data-view] .wb-card .folio-info-inner{overflow-wrap:anywhere}
+.catalog-grid[data-view] .wb-card .folio-condition{
+ font:400 .6875rem/1.4 'DM Sans',Arial,sans-serif;letter-spacing:.04em;
+}
+.catalog-grid[data-view] .wb-card .folio-condition[hidden]{display:none}
+.catalog-grid[data-view] .wb-card .folio-photo-header{
+ position:static;flex:0 0 auto;display:flex;align-items:center;justify-content:end;flex-wrap:wrap;
+ min-width:0;max-width:100%;margin:0 -8px 0 0;
+}
+.catalog-grid[data-view] .wb-card .product-identity h3{
+ font:400 1.625rem/1.2 'Libre Caslon Display',Georgia,serif;
+ letter-spacing:-.018em;margin:0;min-width:0;min-height:0;overflow-wrap:anywhere;
+}
+.catalog-grid[data-view] .wb-card .product-identity h3 a{
+ display:block;min-width:0;min-height:0;max-width:100%;padding:0;line-height:inherit;overflow-wrap:anywhere;
+}
+.catalog-grid[data-view] .wb-card .product-reference{
+ font:400 .8125rem/1.5 'DM Sans',Arial,sans-serif;letter-spacing:0;
+ margin:8px 0 0;color:var(--color-catalog-muted);min-width:0;overflow-wrap:anywhere;
+}
+.catalog-grid[data-view] .wb-card .wb-offer{
+ display:block;margin:auto 0 0;padding-top:16px;min-width:0;max-width:100%;
+ font:500 1.4375rem/1.3 'DM Sans',Arial,sans-serif;
+ font-variant-numeric:tabular-nums;color:var(--color-catalog-ink);overflow-wrap:anywhere;
+}
+.catalog-grid[data-view] .wb-card .folio-open{font-size:.875rem}
+@container watch (width < 24rem){
+ .catalog-grid[data-view=gallery] .wb-card .folio-info-inner{padding-inline:20px}
+ .catalog-grid[data-view=gallery] .wb-card .product-identity h3{font-size:1.5rem}
+ .catalog-grid[data-view=gallery] .wb-card .wb-offer{font-size:1.375rem}
+}
+@container watch (width < 19rem){
+ .catalog-grid[data-view=gallery] .wb-card .wb-card-heading{flex-wrap:wrap}
+ .catalog-grid[data-view=gallery] .wb-card .product-brand{flex:1 1 4.5rem}
+}
+@container watch (width < 30rem){
+ .catalog-grid[data-view=list] .wb-card .folio-info-inner{padding:10px 12px 14px}
+ .catalog-grid[data-view=list] .wb-card .wb-card-heading{margin-bottom:6px;flex-wrap:wrap}
+ .catalog-grid[data-view=list] .wb-card .product-brand{flex:1 1 4.5rem;font-size:.6875rem}
+ .catalog-grid[data-view=list] .wb-card .product-identity h3{font-size:1.1875rem}
+ .catalog-grid[data-view=list] .wb-card .product-reference{font-size:.75rem;margin-top:8px}
+ .catalog-grid[data-view=list] .wb-card .wb-offer{font-size:1rem;padding-top:12px}
+}
 .catalog-grid[data-view] .wb-card .watch-gallery-nav .gallery-arrow{touch-action:manipulation}
 @media (forced-colors:active){
  .catalog-grid[data-view] .wb-card .wb-open:focus-visible{outline-color:Highlight}
@@ -40,10 +108,6 @@
 .watch-detail.wb-portrait .watch-specifications dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-border);border-bottom:0}
 .watch-detail.wb-portrait dl dt,.watch-detail.wb-portrait dl dd{margin:0;font:400 .94rem/1.45 'DM Sans',Arial,sans-serif;letter-spacing:normal;text-transform:none;min-width:0;overflow-wrap:anywhere}
 .watch-detail.wb-portrait dl dd{text-align:right;font-weight:500}
-.wb-portrait .wb-credit{color:var(--color-muted);font-size:.875rem;line-height:1.55;margin-top:18px}
-.wb-credit div{display:flex;align-items:center;gap:0 12px;flex-wrap:wrap;margin:2px 0}
-.wb-credit span{min-width:6rem}
-.wb-credit a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;color:var(--color-accent-text);text-decoration:underline;text-underline-offset:4px}
 .wb-portrait .detail-actions{margin-top:24px}
 @media(min-width:961px){.watch-detail.wb-portrait .detail-gallery-slot{position:sticky;top:24px}}
 .watch-detail .wb-browse{display:flex;align-items:center;margin-bottom:24px;font-size:.92rem;color:var(--color-brand);font-variant-numeric:tabular-nums}
@@ -54,7 +118,7 @@
 .watch-detail.wb-portrait .detail-content-column .watch-full-story h2{font-size:clamp(1.6rem,2.1vw,2rem);margin:0 0 12px}
 
 .watch-detail.wb-portrait .detail-reference{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere}
-.watch-detail.wb-portrait .detail-offer{padding-top:18px;border-top:1px solid var(--color-border);margin-top:0}
+.watch-detail.wb-portrait .detail-offer{padding-top:18px;border-top:1px solid var(--color-border);margin-top:20px}
 .watch-detail.wb-portrait .detail-price{margin:0;font:500 1.25rem/1.35 'DM Sans',Arial,sans-serif}
 .watch-detail.wb-portrait .detail-availability{font-size:.9rem}
 .watch-detail.wb-portrait .watch-full-story p+p{margin-top:1em}
@@ -109,4 +173,98 @@ html:has(dialog.watch-lightbox[open]),html:has(dialog.catalog-filter-dialog[open
  .catalog-page .catalog-discovery .catalog-toolbar{flex-wrap:wrap;row-gap:14px}
  .catalog-page .catalog-discovery .catalog-sort{flex:1 1 11rem;min-width:0}
  .catalog-page .catalog-discovery .catalog-sort select{width:100%;text-overflow:ellipsis}
+}
+
+/* Mobile catalogue grid: compact study, 390px reference viewport.
+   Keep the list, arrivals, detail galleries and desktop rules intact. */
+@media(max-width:640px){
+ .catalog-page>.catalog-grid[data-view=gallery]{
+  margin-inline:calc(14px - var(--layout-gutter));gap:10px;
+ }
+ .catalog-page .catalog-grid[data-view=gallery]>.wb-card{
+  --card-media-ratio:1 / 1;border-radius:7px;
+ }
+ .catalog-page .catalog-grid[data-view=gallery]>.wb-card.is-open{grid-column:1/-1}
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav{
+  position:relative;z-index:1;display:grid;align-items:center;justify-items:center;
+  grid-template-columns:36px minmax(0,1fr) 36px;grid-template-rows:30px;
+  height:30px;min-height:30px;max-height:30px;gap:0;padding:0;border-bottom:0;
+ }
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav:empty{display:none}
+ /* Mirrored reserved space keeps the dot rail on the exact photo centre,
+    whether the optional story button exists or not. */
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav:has(>.folio-open):has(>.watch-dots){
+  grid-template-columns:28px 28px minmax(0,1fr) 28px 28px;
+ }
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav :is(.gallery-arrow,.folio-open){
+  width:36px;min-width:36px;height:44px;min-height:44px;
+  max-width:none;padding:0;display:grid;place-items:center;position:relative;inset:auto;transform:none;grid-row:1;
+  touch-action:manipulation;background:transparent;
+ }
+ .catalog-grid[data-view=gallery] .wb-card .gallery-arrow.previous{grid-column:1}
+ .catalog-grid[data-view=gallery] .wb-card .gallery-arrow.next{grid-column:3}
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav:has(>.folio-open):has(>.watch-dots) :is(.gallery-arrow,.folio-open){
+  width:28px;min-width:28px;
+ }
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav:has(>.folio-open) .folio-open{grid-column:1}
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav:has(>.folio-open) .gallery-arrow.previous{grid-column:2}
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav:has(>.folio-open) .gallery-arrow.next{grid-column:4}
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav:has(>.folio-open):not(:has(>.watch-dots)){
+  grid-template-columns:minmax(0,1fr);
+ }
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav .gallery-arrow svg{
+  width:14px;height:14px;stroke-width:1.35;
+ }
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav .folio-open svg{
+  width:15px;height:15px;
+ }
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav .folio-open span{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;display:block;
+ }
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav .watch-counter{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;white-space:nowrap;
+ }
+ .catalog-grid[data-view=gallery] .wb-card .watch-dots{
+  grid-column:2;grid-row:1;justify-self:stretch;width:100%;min-width:0;
+  justify-content:safe center;gap:0;padding:0;
+ }
+ .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav:has(>.folio-open) .watch-dots{grid-column:3}
+ .catalog-grid[data-view=gallery] .wb-card .watch-dots button{
+  flex:0 1 12px;width:12px;min-width:8px;height:30px;min-height:30px;
+  padding:0;border:0;display:grid;place-items:center;
+ }
+ .catalog-page .catalog-grid[data-view=gallery] .watch-card.folio-card.wb-card .watch-dots button span{
+  width:4px;height:4px;border-radius:50%;box-shadow:none;background:var(--color-control-border);
+ }
+ .catalog-page .catalog-grid[data-view=gallery] .watch-card.folio-card.wb-card .watch-dots button[aria-pressed=true] span{
+  width:4px;height:4px;background:var(--color-catalog-ink);
+ }
+ .catalog-grid[data-view=gallery] .wb-card .folio-info{border-top:0}
+ .catalog-grid[data-view=gallery] .wb-card .folio-info-inner{padding:7px 10px 13px}
+ .catalog-grid[data-view=gallery] .wb-card .product-identity{
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+ }
+ .catalog-grid[data-view=gallery] .wb-card .wb-card-heading{
+  margin-bottom:8px;flex-wrap:wrap;gap:4px;
+ }
+ .catalog-grid[data-view=gallery] .wb-card .product-brand{
+  flex:1 1 4.5rem;font-size:.75rem;letter-spacing:.075em;
+ }
+ .catalog-grid[data-view=gallery] .wb-card .folio-condition{display:none}
+ .catalog-grid[data-view=gallery] .wb-card .folio-photo-header{margin:0}
+ .catalog-grid[data-view=gallery] .wb-card .product-identity h3{
+  font-size:1.1875rem;line-height:1.26;
+ }
+ .catalog-grid[data-view=gallery] .wb-card .product-reference{font-size:.75rem}
+ .catalog-grid[data-view=gallery] .wb-card .wb-ref-divider{font-size:0}
+ .catalog-grid[data-view=gallery] .wb-card .wb-ref-divider::after{
+  content:" | ";font-size:.75rem;color:var(--color-catalog-muted);
+ }
+ .catalog-grid[data-view=gallery] .wb-card .wb-offer{
+  font-size:.9375rem;font-weight:600;line-height:1.35;padding-top:12px;
+ }
+}
+@media(max-width:640px) and (forced-colors:active){
+ .catalog-page .catalog-grid[data-view=gallery] .watch-card.folio-card.wb-card .watch-dots button span{border:1px solid ButtonText}
+ .catalog-page .catalog-grid[data-view=gallery] .watch-card.folio-card.wb-card .watch-dots button[aria-pressed=true] span{border:2px solid Highlight}
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {withCollection} from '../lib/cms/collection.ts';
 import {portrait} from '../public/collection-data.mjs';
-import {catalogSelection,emptyFilters} from '../public/catalog-data.mjs';
+import {catalogSelection,emptyFilters,watchOffer} from '../public/catalog-data.mjs';
 import {inquiryProduct} from '../public/inquiry-context.mjs';
 
 const original={id:'watch-daily',demo:true,title:'Der tägliche Begleiter',reference:'',images:[{url:'https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1400&q=85'}],slug:'watch-daily',price:'3.200 €',status:'available',condition:'pre'};
@@ -15,7 +15,7 @@ test('only legacy placeholders become editable portraits with five bundled photo
  assert.equal(w.reference,'116508-0013');assert.equal(w.slug,original.slug);
  assert.equal(new Set(w.images.map(p=>p.url)).size,5);
  for(const img of w.images)assert(existsSync('public'+img.url));
- assert(portrait(w));assert.equal(w.price,'');assert.equal(inquiryProduct([w],w.id).status,'Modellporträt');
+ assert(portrait(w));assert.equal(w.price,'');assert.equal(inquiryProduct([w],w.id).status,''); assert.equal(watchOffer(w).price,'Preis auf Anfrage');
  assert.deepEqual(withCollection(result),result);
  assert.deepEqual(catalogSelection([w],{...emptyFilters(),status:['available']}),[]);
  assert.deepEqual(catalogSelection([w],{...emptyFilters(),condition:'pre'}),[]);
@@ -32,14 +32,17 @@ test('every watch follows the same presentation while offer data remains specifi
  const breitling={...original,id:'stock',brand:'Breitling',model:'Superocean 44',reference:'A1739102/BA78',demo:false,price:'',title:'',size:'44 mm',scope:'Originalbox und Papiere'};
  for(const watch of [rolex,breitling]){
   const html=detailMarkup(watch);
-  const items=['detail-gallery-slot','detail-content-column','watch-detail-heading','detail-reference','watch-specifications','detail-actions'].map(k=>html.indexOf('class="'+k+'"'));
+  const items=['detail-gallery-slot','detail-content-column','watch-detail-heading','detail-reference','detail-offer','detail-actions','watch-specifications'].map(k=>html.indexOf('class="'+k+'"'));
   assert(items.every((pos,i)=>pos>=0&&(!i||pos>items[i-1])));
   assert.equal(html.split(watch.reference).length,2);
   assert(!html.includes('detail-photo-grid'));
   assert(html.includes('watch='+watch.id));
+  assert(html.includes('detail-price'));assert(html.includes('Preis auf Anfrage'));assert.doesNotMatch(html,/Modellporträt|Kein Verkaufsangebot|Beispielinhalt|Symbolbilder/);
+  const priced={...watch,price:'5.999 €',priceAmount:5999};
+  assert.match(watchOffer(priced).price,/5\.999/);assert.match(detailMarkup(priced),/5\.999/);assert.match(inquiryProduct([priced],priced.id).price,/5\.999/);
   if(watch.demo){
    assert(html.indexOf('watch-full-story')<html.indexOf('watch-specifications'));
-   assert(html.includes('Kein Verkaufsangebot'));assert(!html.includes('detail-price'));
+   assert(!html.includes('Verfügbar'));
   }else{
    assert(!html.includes('watch-full-story'));assert(!html.includes('Modellporträt'));
    for(const value of ['Preis auf Anfrage','Verfügbar','Originalbox und Papiere','Pre-owned'])assert(html.includes(value));

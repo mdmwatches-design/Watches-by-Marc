@@ -1,9 +1,16 @@
-import {portrait} from './collection-data.mjs';
+import {formatPrice} from './watch-entry-helpers.mjs';
 import {numericPrice,badgesFor} from './editorial-badges.mjs';
 export const FACETS={brand:'Marke',movement:'Uhrwerk',category:'Kategorie',conditionDetail:'Zustand',size:'Gehäusegröße',caseMaterial:'Gehäusematerial',strapMaterial:'Armbandmaterial',scope:'Lieferumfang',year:'Baujahr',status:'Verfügbarkeit'};
 export const STATUS={available:'Verfügbar',reserved:'Reserviert',sold:'Verkauft'};
+// Shared presentation for cards, detail pages and inquiries. A legacy sample
+// can have an edited price, but is not declared available until confirmed as stock.
+export function watchOffer(e){
+ const status=e.demo&&e.status==='available'?'':STATUS[e.status]||'';
+ const condition=e.demo?'':e.condition==='nos'?'New Old Stock':e.condition==='pre'?'Pre-owned':'';
+ return {price:formatPrice(e),status,condition};
+}
 export const normalize=v=>String(v||'').trim().normalize('NFC').toLocaleLowerCase('de');
-export const modelName=e=>e.model?.trim()||(e.demo?'Beispieluhr':'Modellangabe folgt');
+export const modelName=e=>e.model?.trim()||'Modellangabe folgt';
 export const productName=e=>[e.brand?.trim(),modelName(e)].filter(Boolean).join(' ');
 export const productPath=(e,preview=false)=>'/boutique/'+encodeURIComponent(e.slug||e.id)+(preview?'?preview=1':'');
 export const publicationTime=e=>e.publishedAt&&Number.isFinite(Date.parse(e.publishedAt))?Date.parse(e.publishedAt):null;
@@ -14,8 +21,8 @@ export function brandsFor(entries,priority=[]){const brands=new Map();stockEntri
 export function emptyFilters(){return {q:'',condition:'all',sort:'newest',min:'',max:'',...Object.fromEntries(Object.keys(FACETS).map(k=>[k,[]]))}}
 export function readFilters(search){const p=new URLSearchParams(search),f=emptyFilters();f.q=(p.get('q')||'').trim().slice(0,200);for(const key of Object.keys(FACETS))f[key]=[...new Set(p.getAll(key).filter(Boolean))];f.condition=['pre','nos'].includes(p.get('condition'))?p.get('condition'):'all';f.sort=['newest','recommended','price-asc','price-desc','brand','small','large'].includes(p.get('sort'))?p.get('sort'):'newest';for(const key of ['min','max']){const v=p.get(key);if(v!==null&&v.trim()!==''&&Number.isFinite(Number(v))&&Number(v)>=0)f[key]=v}return f}
 export function filterQuery(f,preview=false){const p=new URLSearchParams();if(preview)p.set('preview','1');if(f.q?.trim())p.set('q',f.q.trim());if(f.condition!=='all')p.set('condition',f.condition);if(f.sort!=='newest')p.set('sort',f.sort);for(const key of Object.keys(FACETS))for(const v of [...f[key]].sort())p.append(key,v);for(const key of ['min','max'])if(f[key]!=='')p.set(key,f[key]);return p.toString()}
-const facetValue=(e,k)=>k==='status'&&portrait(e)?'Modellporträt':e[k];
-export function matching(entries,f){return entries.filter(e=>(!f.q?.trim()||normalize(f.q).split(/\s+/).every(term=>normalize([e.brand,e.model,e.reference].filter(Boolean).join(' ')).includes(term)))&&(f.condition==='all'||(!portrait(e)&&e.condition===f.condition))&&Object.keys(FACETS).every(key=>!f[key].length||f[key].some(v=>normalize(v)===normalize(facetValue(e,key))))&&(['min','max'].every(key=>f[key]===''||(numericPrice(e)!==null&&(key==='min'?numericPrice(e)>=Number(f[key]):numericPrice(e)<=Number(f[key]))))))}
+const facetValue=(e,k)=>k==='status'&&e.demo&&e.status==='available'?'':e[k];
+export function matching(entries,f){return entries.filter(e=>(!f.q?.trim()||normalize(f.q).split(/\s+/).every(term=>normalize([e.brand,e.model,e.reference].filter(Boolean).join(' ')).includes(term)))&&(f.condition==='all'||(!e.demo&&e.condition===f.condition))&&Object.keys(FACETS).every(key=>!f[key].length||f[key].some(v=>normalize(v)===normalize(facetValue(e,key))))&&(['min','max'].every(key=>f[key]===''||(numericPrice(e)!==null&&(key==='min'?numericPrice(e)>=Number(f[key]):numericPrice(e)<=Number(f[key]))))))}
 export function catalogSelection(entries,f){const result=matching(entries,f);if(f.sort==='newest')return newest(result);
  if(f.sort==='small'||f.sort==='large'){
   const mm=e=>parseFloat(String(e.size).replace(',','.'));

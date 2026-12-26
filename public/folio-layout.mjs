@@ -1,12 +1,13 @@
 // Geometry shared by the boutique grid and the homepage rail.
-export function folioMetrics(width,context='catalog',scale=1){
+export function folioMetrics(width,context='catalog',scale=1,compact=false){
  const rail=context==='arrivals';
  const available=width/Math.max(1,scale);
- const columns=rail?(width>=1320?4:width>=900?3:width>=620?2:1)
+ const mobile=compact&&context==='catalog';
+ const columns=mobile?(available>=320?2:1):rail?(width>=1320?4:width>=900?3:width>=620?2:1)
   :context==='list'?1:available>=1560?4:available>=936?3:available>=600?2:1;
- const gap=rail?(width>=1320?28:width>=620?24:12):context==='list'?12:[0,20,20,24,28][columns];
+ const gap=mobile?10:rail?(width>=1320?28:width>=620?24:12):context==='list'?12:[0,20,20,24,28][columns];
  const base=rail&&columns===1?width*.88:(width-gap*(columns-1))/columns;
- return {columns,gap,base,expanded:Math.min(width,base*2+gap),side:columns>1&&base>=240};
+ return {columns,gap,base,expanded:Math.min(width,base*2+gap),side:!mobile&&columns>1&&base>=240};
 }
 export function folioStory(entry){
  const text=String(entry.text||'').trim()||String(entry.editorialTeaser||'').trim();
@@ -21,7 +22,8 @@ export function mountFolioLayout(track,context){
   if(disposed||!track.clientWidth)return;
   const mode=track.dataset.view==='list'?'list':context;
   const m=folioMetrics(parseFloat(getComputedStyle(track).width)||track.clientWidth,mode,
-   parseFloat(getComputedStyle(document.documentElement).fontSize)/16||1);
+   parseFloat(getComputedStyle(document.documentElement).fontSize)/16||1,
+   context==='catalog'&&matchMedia('(max-width: 640px)').matches);
   for(const [key,value] of Object.entries({'--folio-base-width':m.base+'px','--folio-expanded-width':m.expanded+'px','--folio-columns':m.columns,'--folio-gap':m.gap+'px'}))track.style.setProperty(key,String(value));
   track.dataset.folioLayout=m.side?'side':'stack';
   if(context==='catalog')return; // CSS stretches only the cards in the same row.

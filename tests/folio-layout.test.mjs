@@ -29,3 +29,17 @@ test('stories use complete existing content, never placeholder opinions',()=>{
  assert.equal(folioStory({articleUrl:'https://example.org/story',articleVerified:false}).available,false);
  assert.equal(folioStory({articleUrl:'https://example.org/story',articleVerified:true}).available,true);
 });
+
+test('compact phone catalog fits two cards at 390px and falls back at narrow or magnified widths',()=>{
+ const m=folioMetrics(390-28,'catalog',1,true);
+ assert.deepEqual(m,{columns:2,gap:10,base:176,expanded:362,side:false});
+ for(const viewport of [320,350,375,390,430,640]){
+  const width=viewport-28,metrics=folioMetrics(width,'catalog',1,true);
+  assert.equal(metrics.columns,viewport>=348?2:1);
+  assert.equal(metrics.base*metrics.columns+metrics.gap*(metrics.columns-1),width);
+  assert.equal(metrics.side,false);
+ }
+ assert.equal(folioMetrics(362,'catalog',2,true).columns,1);
+ assert.equal(folioMetrics(362,'list',1,true).columns,1);
+ assert.equal(folioMetrics(362,'arrivals',1,true).columns,1);
+});

@@ -31,6 +31,7 @@ async function measure(){
    const count=data.content.watches.filter(w=>w.published!==false&&w.status!=='sold').length;
    if(cards.length<count&&doc.querySelector('.catalog-more')?.hidden)issues.add('Es fehlen Karten');
   }
+  const priceRows=[];
   for(const card of cards){
    const b=card.getBoundingClientRect(),photo=card.querySelector('.wb-open')?.getBoundingClientRect();
    const info=card.querySelector('.folio-info')?.getBoundingClientRect();
@@ -42,8 +43,35 @@ async function measure(){
    if(card.scrollWidth>card.clientWidth+1||card.scrollHeight>card.clientHeight+1)issues.add('Inhalt außerhalb der Karte');
    const image=card.querySelector('.wb-open img');
    if(image?.complete&&!image.naturalWidth)issues.add('Bild nicht geladen');
-   for(const node of card.querySelectorAll('.product-reference,.product-identity h3,.product-brand')){
-    if(node.scrollWidth>node.clientWidth+1)issues.add('Textüberlauf');
+   for(const node of card.querySelectorAll('.product-reference,.product-identity h3,.product-brand,.wb-offer')){
+    if(node.scrollWidth>node.clientWidth+1||node.scrollHeight>node.clientHeight+1)issues.add('Textüberlauf · '+card.getAttribute('aria-label'));
+   }
+   if(grid.dataset.view==='gallery'){
+    const fields=['.product-brand','.product-identity h3','.product-reference','.wb-offer']
+     .map(selector=>card.querySelector(selector)).filter(Boolean);
+    let previous=null;
+    for(const field of fields){
+     const rect=field.getBoundingClientRect();
+     if(!rect.height)continue;
+     if(previous&&rect.top<previous.bottom-1)issues.add('Textfelder überlappen · '+card.getAttribute('aria-label'));
+     previous=rect;
+    }
+    const price=card.querySelector('.wb-offer')?.getBoundingClientRect();
+    if(price&&!card.classList.contains('is-open'))priceRows.push({top:b.top,height:b.height,bottom:price.bottom});
+   }
+   if(grid.dataset.view==='gallery'&&win.innerWidth<=640){
+    const dots=card.querySelector('.watch-dots');
+    if(dots&&dots.scrollWidth<=dots.clientWidth+1){
+     const marks=[...dots.querySelectorAll('button span')].map(el=>el.getBoundingClientRect());
+     if(marks.length&&Math.abs((marks[0].left+marks.at(-1).right)/2-(photo.left+photo.right)/2)>1.5)
+      issues.add('Galeriepunkte nicht mittig · '+card.getAttribute('aria-label'));
+    }
+   }
+  }
+  if(grid.dataset.view==='gallery'&&!cards.some(c=>c.classList.contains('is-open'))){
+   if(priceRows.some(row=>Math.abs(row.height-priceRows[0].height)>1))issues.add('Kartenhöhen ungleich');
+   for(const a of priceRows)for(const b of priceRows){
+    if(Math.abs(a.top-b.top)<1&&Math.abs(a.bottom-b.bottom)>1)issues.add('Preise nicht bündig');
    }
   }
  }

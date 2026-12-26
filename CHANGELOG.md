@@ -1,5 +1,26 @@
 # Entwicklung von Watches by Marc
 
+## 26. Dezember 2026 · Version 145 · Premium-Typografie der Uhrenkarten
+
+Marke und Status, Modell, Spezifikationen und Preis bilden eine klare Hierarchie mit den vorhandenen Schriften und Farben. Preis und „Preis auf Anfrage“ stehen mit Flexbox unten bündig; geschlossene Galeriekarten haben gleich hohe, natürlich wachsende Rasterzeilen. Mobile Galerie und Liste erhalten kompakte Anpassungen. Bilder, Galeriebedienung und Geschichte bleiben unverändert. Die interne Layoutprüfung kontrolliert Kartenhöhen und Preispositionen.
+
+159 Einzeltests, Typprüfung, Produktionsbuild und 368 isolierte CMS-Integrationsprüfungen erfolgreich. Deutsch und Englisch mit sechs simulierten Breiten lokal geprüft. Auf der privaten Website wurden 25 Fenstergrößen (320–1920 px), jeweils fünf Karten ohne horizontale Überbreite, Textüberlappung oder ungleich ausgerichtete Preise geprüft. Sichtprüfung bei 390 und 1440 px, Bildwechsel, Geschichte, Liste und Sprachwechsel erfolgreich. Die Prüfung meldet weiterhin kleine Galeriepunkt-Bedienflächen und bei einigen schmalen Ansichten rund 24 px hohe Modelllinks; das Bild bleibt als großer Link bedienbar. Keine Prüfung auf physischen Geräten, keine echten Anfragen ausgelöst.
+
+Privat aktiviert mit Sites-Commit `21e2a7737264ccf72f8f4b7f833d7bab648e828a`.
+
+## 26. Dezember 2026 · Versionen 140–144 · Mobile Karten und einheitliches Angebot
+
+Versionen 140–143 ergänzen das kompakte mobile Raster, quadratische Fotos, mittige 4-px-Punkte, Buchsymbol und umbrechende Modell- und Referenztexte. Version 144 vereinheitlicht Preisfeld, Anzeige, Detailseiten und Anfragen. Automatische Beispielhinweise wurden entfernt; bestehende nicht bestätigte Modellporträts bleiben intern unterscheidbar. CMS-Daten und dynamische Medien wurden nicht verändert oder neu exportiert. Version 144: 158 Einzeltests, Typprüfung, Build, 368 CMS-Integrationsprüfungen und 25 mobile/desktop Browsergrößen erfolgreich; Preisfelder aller fünf Einträge im CMS geprüft.
+
+| Version | Sites-Commit |
+| --- | --- |
+| 140 | `3bb175df2791bfbff3d1518175ee22d52b7fe246` |
+| 141 | `fc797c205cf7f24b02f7a84baa34ccbfce72d4c0` |
+| 142 | `4cbdd275b5e57bfd79eab6bb92c8161dbd43a5cb` |
+| 143 | `07862c6cd7f43e005e587caa87f852458c33d1f3` |
+| 144 | `dcd2fcbf993c40232a475e9454c046520bd1f0be` |
+
+
 ## 25. Dezember 2026 · Version 139 · Abschluss der Startseite
 
 Unter den Uhren entfällt der dunkle About-Teaser mit Textauszug, Guilloché und Links. Die Fußzeile schließt direkt an die Boutique an. Die vollständige Geschichte auf der About-Seite, die Menüpunkte und das Journal mit seiner Gravur bleiben erhalten. Die Verwaltung blendet das frühere Linkfeld und den Hinweis zum Auszug aus. Gespeicherte CMS-Inhalte und Medien blieben unverändert.

@@ -20,13 +20,13 @@ try{
  const adminLogin=await (await hit('/admin')).text();assert(adminLogin.includes('WATCHES BY MARC / VERWALTUNG'));assert(!adminLogin.includes('ATELIER ZEIT'));assert(/noindex/.test(adminLogin));checks+=3;
  await expectStatus(hit('/api/admin/content',{method:'PUT',headers:{...owner,Origin:'https://site.test','Content-Type':'application/json'},body:'null'}),400);
  await expectStatus(hit('/api/admin/content',{method:'PUT',headers:{...owner,Origin:'https://site.test','Content-Type':'application/json'},body:'x'.repeat(1500001)}),413);
- const draft=structuredClone(initial.draft);draft.settings.heroTitle='Meine echte Sammlung';draft.watches[0].title='Draft-only title';draft.watches[1].published=false;
+ const draft=structuredClone(initial.draft);draft.settings.heroTitle='Meine echte Sammlung';draft.watches[0].title='Draft-only title';draft.watches[0].price='4.275 €';draft.watches[0].priceAmount=4275;draft.watches[1].published=false;
  async function write(content,revision,action,origin='https://site.test'){return hit('/api/admin/content',{method:'PUT',headers:{...owner,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({content,revision,action})})}
  await expectStatus(write(draft,0,'save','https://evil.test'),403);
  const invalidFit=structuredClone(draft);invalidFit.watches[0].images[0].fit='stretch';await expectStatus(write(invalidFit,0,'save'),400);
  draft.watches[0].images[0].fit='cover';draft.watches[0].images[0].position='top';
  await expectStatus(write(draft,0,'save'),200);
- const framing=await (await expectStatus(hit('/api/admin/content',{headers:owner}),200)).json();assert.equal(framing.draft.watches[0].images[0].fit,'cover');assert.equal(framing.draft.watches[0].images[0].position,'top');checks+=2;
+ const framing=await (await expectStatus(hit('/api/admin/content',{headers:owner}),200)).json();assert.equal(framing.draft.watches[0].priceAmount,4275);assert.equal(framing.draft.watches[0].images[0].fit,'cover');assert.equal(framing.draft.watches[0].images[0].position,'top');checks+=2;
  const live=await (await expectStatus(hit('/'),200)).text();assert(!live.includes('Draft-only title'));checks++;
  await expectStatus(hit('/?preview=1'),403);
  const preview=await (await expectStatus(hit('/?preview=1',{headers:owner}),200)).text();assert(preview.includes('Draft-only title'));assert((await hit('/?preview=1',{headers:owner})).headers.get('X-Robots-Tag').includes('noindex'));checks+=2;
@@ -40,7 +40,7 @@ try{
  const privateImage=await expectStatus(hit(upload.url,{headers:owner}),200);assert.equal((await privateImage.arrayBuffer()).byteLength,png.length);checks++;
  draft.watches[0].images=[{url:upload.url,alt:'Eine Testuhr'}];draft.settings.watchNote='Text mit </script><script>alert(1)</script>';
  await expectStatus(write(draft,1,'publish'),200);
- const published=await (await hit('/')).text();assert(published.includes('Draft-only title'));assert(!published.includes('</script><script>alert(1)</script>'));const payload=JSON.parse(published.match(/<script id="site-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);assert.equal(payload.content.watches.length,2);checks+=3;
+ const published=await (await hit('/')).text();assert(published.includes('Draft-only title'));assert(!published.includes('</script><script>alert(1)</script>'));const payload=JSON.parse(published.match(/<script id="site-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);assert.equal(payload.content.watches.length,2);assert.equal(payload.content.watches.find(e=>e.id===draft.watches[0].id).priceAmount,4275);checks+=3;
  await expectStatus(hit(upload.url),200);
  const reread=await (await hit('/api/admin/content',{headers:owner})).json();assert.equal(reread.revision,2);assert.equal(reread.draft.watches.length,3);checks+=2;
  const unpublished=structuredClone(draft);unpublished.watches[0].published=false;await expectStatus(write(unpublished,2,'publish'),200);await expectStatus(hit(upload.url),404);
@@ -152,7 +152,7 @@ try{
   const settings=JSON.parse(html.match(/<script id="site-data" type="application\/json">(.*?)<\/script>/s)[1]).content.settings;
   assert(!Object.keys({...settings,...settings.pageCopy}).some(k=>k.startsWith('hero')));
   assert.equal(html.includes('href="/reading-room.css?v=platin-1"'),page.startsWith('/journal'));
-  assert(html.includes('src="/site-content.js?v=platin-2"'));checks+=4;
+  assert(html.includes('src="/site-content.js?v=offer-1"'));checks+=4;
   assert(html.includes('href="/responsive-shell.css?v=platin-2"'));
   assert(html.includes('href="/ivory-noir.css?v=platin-2"'));checks+=2;
   if(page==='/'){

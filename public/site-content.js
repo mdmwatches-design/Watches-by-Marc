@@ -6,9 +6,9 @@ import {siteCopy} from './site-copy.mjs';
 import {mountCabinetPortrait} from './cabinet.mjs';
 import {enhanceArticle} from '/article.mjs';
 import {mountJournal} from '/journal.mjs?v=platin-1';
-import {productDetail} from '/boutique.mjs';
-import {mountCatalog} from '/catalog-ui.mjs?v=platin-1';
-import {productName} from '/catalog-data.mjs';
+import {productDetail} from '/boutique.mjs?v=offer-1';
+import {mountCatalog} from '/catalog-ui.mjs?v=offer-1';
+import {productName} from '/catalog-data.mjs?v=offer-1';
 import {mountCollectibles} from '/collectibles.mjs';
 (()=>{
 'use strict';const {content:c,preview,page='home',productId,articleId,cabinetId}=JSON.parse(document.getElementById('site-data').textContent);const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));const paragraphs=t=>String(t).split(/\n\s*\n/).filter(Boolean).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('');const image=(p,cls='')=>p?`<img class="${cls}" src="${esc(p.url)}" alt="${esc(p.alt)}" loading="lazy">`:'';const $=s=>document.querySelector(s);

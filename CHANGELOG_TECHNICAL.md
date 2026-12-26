@@ -22,3 +22,29 @@
 67 Modul-/Regressionstests, 100 isolierte Integrationschecks, TypeScript und Produktionsbuild bestanden. ESLint: 2 verbleibende React-Regelbefunde in `app/admin/ui.tsx`, 13 Warnungen. Kein erfolgreicher Browsercheck: Preview-Relay fehlt. Reale E-Mail-Zustellung nicht getestet. Detaillierte Zuordnung und Restrisiken im Auditbericht.
 
 Nicht verändert: Datenbankschema, produktive Inhalte/Medien, Hosting, DNS, Zugangsdaten, Seitenstruktur, Markenfarben, vorhandene Galerie-/Filterfunktionen, Anfragekonzept. Alte Infrastruktur-URLs und historische technische Dokumente wurden nicht global umbenannt. Größere Architekturänderungen wurden nur dokumentiert.
+
+## 26. Dezember 2026 · Kompakte mobile Kartenansicht
+
+Nur das Galerie-Raster bis 640 px: 14 px Rand, 10 px Lücke, bei 390 px zwei Karten à 176 px; 6:5 Bildformat, 7 px Radius, 19 px Modellschrift und sichtbare Referenz. Die Bildnavigation ist 30 px hoch, mit 4 px Punkten, filigranen Pfeilen, Buchsymbol und 44 px hohen Bedienflächen. Die numerische Anzeige bleibt für Screenreader verfügbar. Wischen, gespeicherte Uhren, Story-Inhalte und Desktop-/Listenansicht bleiben unverändert. Geöffnete Geschichten nutzen mobil die volle Rasterbreite; bei sehr schmalen Breiten oder Schriftzoom einspaltig. GitHub-Abgleich auf Wunsch zurückgestellt.
+
+## 26. Dezember 2026 · Mobile Karten: quadratische Bilder und klare Information
+
+Das bestehende Zweispaltenraster erhält quadratische Fotos. Nur mobil in der Galerie werden Zustands- und Modellporträt-Hinweise in den Metadaten ausgeblendet. Marke, Modell (19 px), Größe | Referenz und vorhandener Angebotspreis stehen in getrennten, umbrechenden Rasterzeilen. Markierung und redaktionelle Aktionen behalten eigene Flächen; ein zweites Symbol erhält bei Bedarf eine separate Kopfzeile. Keine Preise für nicht angebotene Modellporträts erfinden. Andere Ansichten, CMS-Daten und Galeriebedienung bleiben erhalten.
+
+## 26. Dezember 2026 · Zentrierte mobile Galeriepunkte
+
+Die Navigation verwendet symmetrische Rasterspalten auf beiden Seiten der 4-px-Punkte, auch wenn ein Geschichtssymbol eingeblendet wird. Pfeile und Buch bleiben 44 px hoch. Der mittlere Bereich ist unabhängig von der Anzahl der Punkte zentriert; die Punkte können bei schmalen Karten enger zusammenrücken. Sonstige Gestaltung unverändert.
+
+## 26. Dezember 2026 · Mehrzeilige mobile Kartentexte
+
+Metadaten im mobilen Galerie-Raster verwenden nun normalen Blockfluss statt mehrerer Grid-Zeilen. Lediglich Marke und Aktionen stehen in einem umbrechenden Flex-Kopf. Modellnamen bleiben bei 19 px, wachsen mit 1,35-facher Zeilenhöhe beliebig nach unten; technische Daten und Preis folgen mit eigenem Abstand. Safari-Textskalierung wird auf 100 % für die Kartenmetadaten festgelegt (Browserzoom und Schriftgrößeneinstellungen bleiben nutzbar). Die interne mobile Prüfung misst vertikale Feldüberlappung, Textüberlauf sowie die Zentrierung der Punkte. Desktop und Liste behalten ihr Original-Grid; die Navigation und Bilder bleiben unverändert.
+
+### Einheitliche Angebote
+- Gemeinsame Preis-, Verfügbarkeits- und Produktdarstellung für alle Uhren; der Preis ist im CMS für jeden Eintrag editierbar, auch bei „Preis auf Anfrage“.
+- Preis und Anfrage stehen auf Detailseiten vor Geschichte und technischen Angaben. Automatische Beispiel-/Modellporträt-Hinweise entfallen in der Besucheransicht.
+- Historische Bildquellen bleiben intern abrufbar. Bestehende unbestätigte Modellporträts werden nicht automatisch als eigener verfügbarer Bestand eingestuft. Neue Einträge sind standardmäßig eigene Angebote.
+
+### Premium-Typografie der Produktkarten
+- Bestehende Serif-/Sans-Schriften und Farbrollen bleiben erhalten; Desktop: Marke 13, Status 11, Modell 24–26, Spezifikationen 13, Preis 22–23 CSS-Pixel bei Standardschrift.
+- Flexbox im Karteninhalt verankert den Preis unten mit 16 px Mindestabstand (mobil kompakter); geschlossene Galeriekarten nutzen gleich hohe Rasterzeilen. Lange Modelle und Referenzen brechen ohne Überlappung um.
+- Galerie, Bildformat, Geschichte, Merkliste und Produktdetail bleiben unverändert. Die mobile Zweispaltenansicht behält ihre reduzierte Statusdarstellung.
