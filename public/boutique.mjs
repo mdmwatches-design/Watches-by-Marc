@@ -241,6 +241,7 @@ export function createWatchCard(e,{preview=false,catalog=false}={}){
 
  const panel=root.querySelector('.folio-story'),open=root.querySelector('.folio-open'),close=root.querySelector('.folio-close');
  const header=root.querySelector('.folio-photo-header');
+ let setView=()=>{};
  if(catalog){
   // The original controls remain attached to this one gallery in either view.
   root.classList.add('wb-card');
@@ -265,14 +266,12 @@ export function createWatchCard(e,{preview=false,catalog=false}={}){
   const ref=identity.querySelector('.product-reference')||document.createElement('p');
   ref.className='product-reference';
   ref.replaceChildren();
-  if(e.size)ref.append(document.createTextNode(e.size));
-  if(e.size&&e.reference){
-   const divider=document.createElement('span');
-   divider.className='wb-ref-divider';divider.textContent=' · ';
-   ref.append(divider);
-  }
-  if(e.reference)ref.append(document.createTextNode('Ref. '+e.reference));
-  if(ref.textContent)identity.append(ref);
+  identity.append(ref);
+  const specs=document.createElement('p');
+  specs.className='wb-specs';
+  const details=[e.year,e.size].map(value=>String(value??'').trim()).filter(Boolean);
+  specs.textContent=details.join(' · ');
+  identity.append(specs);
   const offer=document.createElement('span');
   offer.className='wb-offer';offer.textContent=offerData.price;
   identity.append(offer);
@@ -290,6 +289,26 @@ export function createWatchCard(e,{preview=false,catalog=false}={}){
   heading.className='wb-card-heading';
   heading.append(brand,header);
   identity.prepend(heading);
+  root.dataset.offerStatus=e.status||'';
+  // Reuse the same buttons, image, price and story across both views.
+  // Moving the header (rather than duplicating it) preserves bookmark and note state.
+  let currentView;
+  setView=view=>{
+   if(currentView===view)return;
+   currentView=view;
+   const galleryView=view==='gallery';
+   (galleryView?root.querySelector('.folio-photo'):heading).append(header);
+   ref.replaceChildren();
+   if(!galleryView&&e.size)ref.append(document.createTextNode(e.size));
+   if(!galleryView&&e.size&&e.reference){
+    const divider=document.createElement('span');
+    divider.className='wb-ref-divider';divider.textContent=' · ';ref.append(divider);
+   }
+   if(e.reference)ref.append(document.createTextNode('Ref. '+e.reference));
+   ref.hidden=!ref.textContent;
+   specs.hidden=!galleryView||!details.length;
+  };
+  setView('gallery');
  }
  const disposeBadge=recommendation(e,header,signal);
  let opened=false,scrollFrame=0;
@@ -310,13 +329,13 @@ export function createWatchCard(e,{preview=false,catalog=false}={}){
  function setOpen(value,focus=true){
   if(!panel)return;disposeBadge.hide();
   if(value){for(const sibling of root.parentElement?.querySelectorAll('.folio-card.is-open')||[])if(sibling!==root)sibling.dispatchEvent(new Event('folio:close'))}
-  opened=value;root.classList.toggle('is-open',value);panel.inert=!value;panel.setAttribute('aria-hidden',String(!value));open.setAttribute('aria-expanded',String(value));
-  if(focus)(value?close:open).focus({preventScroll:value});if(value)ensureVisible();
+  opened=value;root.classList.toggle('is-open',value);panel.inert=!value;panel.setAttribute('aria-hidden',String(!value));open?.setAttribute('aria-expanded',String(value));
+  if(focus)(value?close:open)?.focus({preventScroll:value});if(value)ensureVisible();
  }
  open?.addEventListener('click',()=>setOpen(!opened),{signal});close?.addEventListener('click',()=>setOpen(false),{signal});
  root.addEventListener('folio:close',()=>setOpen(false,false),{signal});
  document.addEventListener('keydown',ev=>{if(!ev.defaultPrevented&&ev.key==='Escape'&&opened&&!document.querySelector('dialog[open]')){ev.preventDefault();setOpen(false,root.contains(document.activeElement))}},{signal});
  root.addEventListener('transitionend',ev=>{if(ev.target===root){ensureVisible();root.parentElement?.dispatchEvent(new Event('folio:layout'))}},{signal});
  // Keep the existing catalog reset API; this now closes a folio rather than flipping it.
- return {root,gallery,flip:setOpen,destroy(){abort.abort();cancelAnimationFrame(scrollFrame);gallery.destroy();disposeBadge()}};
+ return {root,gallery,setView,flip:setOpen,destroy(){abort.abort();cancelAnimationFrame(scrollFrame);gallery.destroy();disposeBadge()}};
 }

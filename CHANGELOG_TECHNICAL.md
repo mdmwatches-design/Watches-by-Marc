@@ -48,3 +48,7 @@ Metadaten im mobilen Galerie-Raster verwenden nun normalen Blockfluss statt mehr
 - Bestehende Serif-/Sans-Schriften und Farbrollen bleiben erhalten; Desktop: Marke 13, Status 11, Modell 24–26, Spezifikationen 13, Preis 22–23 CSS-Pixel bei Standardschrift.
 - Flexbox im Karteninhalt verankert den Preis unten mit 16 px Mindestabstand (mobil kompakter); geschlossene Galeriekarten nutzen gleich hohe Rasterzeilen. Lange Modelle und Referenzen brechen ohne Überlappung um.
 - Galerie, Bildformat, Geschichte, Merkliste und Produktdetail bleiben unverändert. Die mobile Zweispaltenansicht behält ihre reduzierte Statusdarstellung.
+
+## 26. Dezember 2026 · Contemporary Quiet Luxury
+
+Galerie: rahmenlose 4:5-Fotos, maximal drei Spalten am Desktop, zwei Spalten mobil mit 8 px Abstand und 12 px Textinset. Marke und Preis am Desktop auf gemeinsamer Grundlinie, Modell in Libre Caslon Display, technische Daten in DM Sans. Mobil: Marke, Modell, Referenz, vorhandenes Baujahr und Durchmesser, Preis unten mit 18 px Mindestabstand; Preise pro Zeile ausgerichtet. Merklisten-, Story- und Galerietasten als Bild-Overlays, Desktop bei Hover/Fokus, Touch jederzeit sichtbar. Listenansicht, Produktdetails, Filter, vorhandene CMS-Daten, Farbtokens und Geschäftslogik bleiben erhalten. Bei extrem schmalem Raster oder Schriftvergrößerung eine Spalte.

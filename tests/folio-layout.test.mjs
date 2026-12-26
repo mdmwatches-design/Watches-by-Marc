@@ -32,14 +32,21 @@ test('stories use complete existing content, never placeholder opinions',()=>{
 
 test('compact phone catalog fits two cards at 390px and falls back at narrow or magnified widths',()=>{
  const m=folioMetrics(390-28,'catalog',1,true);
- assert.deepEqual(m,{columns:2,gap:10,base:176,expanded:362,side:false});
+ assert.deepEqual(m,{columns:2,gap:8,base:177,expanded:362,side:false});
  for(const viewport of [320,350,375,390,430,640]){
   const width=viewport-28,metrics=folioMetrics(width,'catalog',1,true);
-  assert.equal(metrics.columns,viewport>=348?2:1);
+  assert.equal(metrics.columns,viewport>=316?2:1);
   assert.equal(metrics.base*metrics.columns+metrics.gap*(metrics.columns-1),width);
   assert.equal(metrics.side,false);
  }
  assert.equal(folioMetrics(362,'catalog',2,true).columns,1);
  assert.equal(folioMetrics(362,'list',1,true).columns,1);
  assert.equal(folioMetrics(362,'arrivals',1,true).columns,1);
+});
+
+test('quiet desktop gallery uses up to three columns and does not change list or arrivals',()=>{
+ assert.equal(folioMetrics(869).columns,2);
+ for(const width of [870,1320,1600,1920])assert.equal(folioMetrics(width).columns,3);
+ assert.equal(folioMetrics(1600,'arrivals').columns,4);
+ assert.equal(folioMetrics(1600,'list').columns,1);
 });

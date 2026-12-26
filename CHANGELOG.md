@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 26. Dezember 2026 · Version 146 · Contemporary Quiet Luxury
+
+Rahmenlose Galerie mit 4:5-Fotos, maximal drei Spalten am Desktop und zwei mobil mit 8 px Lücke. Desktop Marke und Preis auf einer Grundlinie, mobil Referenz und vorhandenes Baujahr/Durchmesser vor dem zeilenweise bündigen Preis. Die bestehenden Galerie-, Story- und Merklistelemente sind als Overlays angeordnet; Tastaturfokus, Hover und mobile Bedienung bleiben möglich. Listenansicht, Produktdetails, Produktdaten, gespeicherte Bilder, CMS und Zugriffsrechte unverändert. CMS-Bildausschnitt-Vorschau bleibt quadratisch; die öffentliche Galerie verwendet den vorhandenen Ausschnitt im Hochformat.
+
+TypeScript, Produktionsbuild, 160 Modultests, 368 CMS-Integrationsprüfungen und lokale DOM-Prüfungen beider Sprachen bestanden. Die aktivierte private Galerie zeigte im Browser bei 25 Fenstergrößen von 320 bis 1920 px alle fünf Karten ohne Überbreite, Überlappungen oder versetzte Preise. Desktop- und 390-px-Ansicht visuell geprüft; alle fünf Erstbilder geladen. Bildwechsel, Buchsymbol, Merkliste, Ansichtswechsel und Desktop-Tastatursteuerung erfolgreich geprüft. Kein separater Test auf physischen Geräten oder Safari.
+
+Privat aktiviert mit Sites-Commit `7f56275b0488bd299298b6ba814d41ff06e3db0d`. GitHub-Abgleich auf Basis `d8568c51ea29e674441190def8b705287e29cba6`.
+
 ## 26. Dezember 2026 · Version 145 · Premium-Typografie der Uhrenkarten
 
 Marke und Status, Modell, Spezifikationen und Preis bilden eine klare Hierarchie mit den vorhandenen Schriften und Farben. Preis und „Preis auf Anfrage“ stehen mit Flexbox unten bündig; geschlossene Galeriekarten haben gleich hohe, natürlich wachsende Rasterzeilen. Mobile Galerie und Liste erhalten kompakte Anpassungen. Bilder, Galeriebedienung und Geschichte bleiben unverändert. Die interne Layoutprüfung kontrolliert Kartenhöhen und Preispositionen.

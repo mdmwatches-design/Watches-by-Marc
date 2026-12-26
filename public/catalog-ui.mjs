@@ -1,7 +1,7 @@
 import {mountViews,catalogQuery} from './catalog-view.mjs';
-import {mountFolioLayout} from './folio-layout.mjs?v=mobile-1';
+import {mountFolioLayout} from './folio-layout.mjs?v=quiet-1';
 import {siteCopy} from './site-copy.mjs';
-import {createWatchCard,esc} from './boutique.mjs?v=offer-1';
+import {createWatchCard,esc} from './boutique.mjs?v=quiet-1';
 import {FACETS,STATUS,normalize,emptyFilters,readFilters,filterQuery,matching,catalogSelection,arrivals,brandsFor,stockEntries,discoveryOptions} from './catalog-data.mjs?v=offer-1';
 const facetLabel=(key,value)=>key==='status'?(STATUS[value]||value):value;
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
@@ -44,12 +44,13 @@ export function mountCatalog({section,entries,settings={},preview=false,home=fal
  // Reuse the current DOM on a view change, including the selected photo and open story.
  function render({reset=true,url=false,viewOnly=false}={}){
   if(disposed)return;
-  if(viewOnly){if(url)saveURL();folios.update();return}
+  if(viewOnly){if(url)saveURL();cards.forEach(card=>card.setView(views.selection.list?'list':'gallery'));folios.update();return}
   if(reset){limit=showAll?Infinity:12;cards.forEach(c=>c.flip(false,false))}
   if(url)saveURL();
   sync();
   const selected=views.filter(catalogSelection(entries,f)),shown=selected.slice(0,limit);
   for(const e of shown)if(!cards.has(e.id))cards.set(e.id,createWatchCard(e,{preview,catalog:true}));
+  for(const e of shown)cards.get(e.id).setView(views.selection.list?'list':'gallery');
   track.replaceChildren(...shown.map(e=>cards.get(e.id).root));
   views.sync();
   folios.update();

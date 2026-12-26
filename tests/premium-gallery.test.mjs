@@ -10,7 +10,7 @@ import {photoFrame} from '../public/photo-presentation.mjs';
 test('gallery: threshold neighbours, viewport matrix and text scaling',()=>{
  const widths=[320,360,375,390,430,568,600,619,620,640,641,652,653,760,761,768,844,899,900,901,1017,1018,1024,1200,1319,1320,1321,1440,1695,1696,1826,1827,1920,2560,3440];
  for(const scale of [1,1.25,1.5,2]){
-  for(const [threshold,cols] of [[600,2],[936,3],[1560,4]]){
+  for(const [threshold,cols] of [[560,2],[870,3]]){
    for(const delta of [-.01,0,.01]){
     assert.equal(folioMetrics(threshold*scale+delta,'catalog',scale).columns,delta<0?cols-1:cols);
    }
@@ -19,10 +19,10 @@ test('gallery: threshold neighbours, viewport matrix and text scaling',()=>{
    const content=Math.min(1680,width-2*Math.max(20,Math.min(width*.04,96)));
    const m=folioMetrics(content,'catalog',scale);
    assert.ok(Math.abs(m.base*m.columns+m.gap*(m.columns-1)-content)<.001);
-   if(m.columns>1)assert.ok(m.base>=290*scale);
-   if(width<=620)assert.equal(m.columns,1);
+   if(m.columns>1)assert.ok(m.base>=270*scale);
+   if(content/scale<560)assert.equal(m.columns,1);
    if(scale===1&&width===1440)assert.equal(m.columns,3);
-   if(scale===1&&width>=1920)assert.equal(m.columns,4);
+   if(scale===1&&width>=1920)assert.equal(m.columns,3);
    assert.equal(m.side,m.columns>1);
    assert.equal(folioMetrics(content,'list',scale).side,false);
    assert.equal(folioMetrics(content,'list',scale).columns,1);
@@ -83,12 +83,8 @@ test('collection strip translates CMS labels including trailing spaces and respe
  assert.equal(createTranslator([{source:region,text:'Frankfurt area'}])(region),'Frankfurt area');
 });
 
-test('premium card typography anchors prices without fixing text or card heights',async()=>{
+test('quiet gallery uses portrait photos, overlays and responsive price alignment',async()=>{
  const {readFileSync}=await import('node:fs');
  const css=readFileSync(new URL('../public/collection.css',import.meta.url),'utf8');
- assert.match(css,/:not\(:has\(>\.wb-card\.is-open\)\)\s*\{\s*grid-auto-rows:1fr/);
- assert.match(css,/\.wb-card \.product-identity\s*\{\s*display:flex;flex:1 1 auto;flex-direction:column/);
- assert.match(css,/\.wb-card \.wb-offer\s*\{\s*display:block;margin:auto 0 0;padding-top:16px/);
- assert.match(css,/\.wb-card \.product-reference\s*\{[^}]*margin:8px 0 0/);
- assert.match(css,/\.wb-card \.wb-offer\s*\{[^}]*font-size:\.9375rem;font-weight:600;line-height:1\.35;padding-top:12px/);
+ for(const part of ['--card-media-ratio:4 / 5;border:0;border-radius:0;box-shadow:none','grid-auto-rows:auto','grid-template-areas:"brand price" "model model" "reference reference" "specs specs"','position:absolute;inset:0;z-index:2;display:block','margin:auto 0 0;padding-top:18px','padding:12px 12px 0','column-gap:8px','focus-within'])assert.ok(css.includes(part),part);
 });

@@ -37,17 +37,19 @@ async function measure(){
    const info=card.querySelector('.folio-info')?.getBoundingClientRect();
    const model=card.querySelector('.product-identity h3 a')?.getBoundingClientRect();
    if(!photo||!info||!model||!b.height||!photo.width||!model.height){issues.add('Karte unvollständig');continue}
-   if(Math.abs(photo.width-photo.height)>1)issues.add('Bild nicht quadratisch');
+   const ratio=grid.dataset.view==='gallery'?4/5:1;
+   if(Math.abs(photo.width-photo.height*ratio)>1)issues.add('Bildformat fehlerhaft');
    if([photo,info,model].some(r=>r.bottom>b.bottom+1||r.top<b.top-1||r.right>b.right+1||r.left<b.left-1))issues.add('Karte abgeschnitten');
    if(grid.dataset.view==='gallery'&&info.top<photo.bottom-1)issues.add('Foto überlappt Text');
    if(card.scrollWidth>card.clientWidth+1||card.scrollHeight>card.clientHeight+1)issues.add('Inhalt außerhalb der Karte');
    const image=card.querySelector('.wb-open img');
    if(image?.complete&&!image.naturalWidth)issues.add('Bild nicht geladen');
-   for(const node of card.querySelectorAll('.product-reference,.product-identity h3,.product-brand,.wb-offer')){
+   for(const node of card.querySelectorAll('.product-reference,.product-identity h3,.product-brand,.wb-specs,.wb-offer')){
     if(node.scrollWidth>node.clientWidth+1||node.scrollHeight>node.clientHeight+1)issues.add('Textüberlauf · '+card.getAttribute('aria-label'));
    }
    if(grid.dataset.view==='gallery'){
-    const fields=['.product-brand','.product-identity h3','.product-reference','.wb-offer']
+    const mobile=win.innerWidth<=640;
+    const fields=(mobile?['.product-brand','.product-identity h3','.product-reference','.wb-specs','.wb-offer']:['.product-identity h3','.product-reference','.wb-specs'])
      .map(selector=>card.querySelector(selector)).filter(Boolean);
     let previous=null;
     for(const field of fields){
@@ -57,7 +59,11 @@ async function measure(){
      previous=rect;
     }
     const price=card.querySelector('.wb-offer')?.getBoundingClientRect();
-    if(price&&!card.classList.contains('is-open'))priceRows.push({top:b.top,height:b.height,bottom:price.bottom});
+    if(price&&!card.classList.contains('is-open'))priceRows.push({top:b.top,height:b.height,price:price.top});
+    const brand=card.querySelector('.product-brand').getBoundingClientRect();
+    if(!mobile&&(price.left<brand.right-1||model.top<Math.max(price.bottom,brand.bottom)-1))issues.add('Marke/Preis überlappt Modell');
+    const pin=card.querySelector('.wb-pin').getBoundingClientRect();
+    if(pin.right>photo.right+1||pin.top<photo.top-1||pin.bottom>photo.bottom+1)issues.add('Merklisten-Overlay außerhalb des Bildes');
    }
    if(grid.dataset.view==='gallery'&&win.innerWidth<=640){
     const dots=card.querySelector('.watch-dots');
@@ -69,9 +75,9 @@ async function measure(){
    }
   }
   if(grid.dataset.view==='gallery'&&!cards.some(c=>c.classList.contains('is-open'))){
-   if(priceRows.some(row=>Math.abs(row.height-priceRows[0].height)>1))issues.add('Kartenhöhen ungleich');
+
    for(const a of priceRows)for(const b of priceRows){
-    if(Math.abs(a.top-b.top)<1&&Math.abs(a.bottom-b.bottom)>1)issues.add('Preise nicht bündig');
+    if(Math.abs(a.top-b.top)<1&&(Math.abs(a.height-b.height)>1||Math.abs(a.price-b.price)>1))issues.add('Karten oder Preise nicht bündig');
    }
   }
  }

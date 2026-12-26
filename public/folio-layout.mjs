@@ -3,9 +3,9 @@ export function folioMetrics(width,context='catalog',scale=1,compact=false){
  const rail=context==='arrivals';
  const available=width/Math.max(1,scale);
  const mobile=compact&&context==='catalog';
- const columns=mobile?(available>=320?2:1):rail?(width>=1320?4:width>=900?3:width>=620?2:1)
-  :context==='list'?1:available>=1560?4:available>=936?3:available>=600?2:1;
- const gap=mobile?10:rail?(width>=1320?28:width>=620?24:12):context==='list'?12:[0,20,20,24,28][columns];
+ const columns=mobile?(available>=288?2:1):rail?(width>=1320?4:width>=900?3:width>=620?2:1)
+  :context==='list'?1:available>=870?3:available>=560?2:1;
+ const gap=mobile?8:rail?(width>=1320?28:width>=620?24:12):context==='list'?12:columns===3?16:12;
  const base=rail&&columns===1?width*.88:(width-gap*(columns-1))/columns;
  return {columns,gap,base,expanded:Math.min(width,base*2+gap),side:!mobile&&columns>1&&base>=240};
 }

@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 145
+# Watches by Marc · Gestaltung der Version 146
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -67,7 +67,7 @@ Beide Muster liegen hinter dem Inhalt. Sie nehmen keine Klicks an und verschwind
 - **DE/EN** verwendet eine platinfarbene Linie unter der aktiven Sprache. Die Bedienflächen messen mindestens 44 × 44 px. Bis 650 px Breite erscheint nur das aktuelle Kürzel, ein Tipp wechselt die Sprache. Die Ziele der Sprachlinks müssen von der allgemeinen Sprachanpassung ausgenommen bleiben. Pfad, Suchparameter und Sprungmarke erhalten.
 - **Einstieg** mit einer einzigen sichtbaren Hauptüberschrift aus `boutiqueTitle` und bis zu drei Hinweisen. Die Themenzeile bricht bei Bedarf um. Bis 65 rem steht sie unter der Überschrift, bis 48 rem stehen die Hinweise untereinander. Die Listenansicht richtet den Einstieg an der begrenzten Inhaltsbreite der Liste aus. Der Server liefert diese Texte bereits im HTML. Die früheren Hero-Motive und ihre Bedienelemente entfallen auch in der Vorschau. Die Originaldaten bleiben im CMS erhalten.
 - **Katalog** ist auf der Startseite bei `#uhren` eingebunden. Filter, aktive Auswahlen, Zurücksetzen, Sortierung und URL-Zustand bilden eine Einheit. Bis 640 px wechselt das Filterformular in einen Dialog. Die Markenleiste verwendet natives horizontales Scrollen.
-- **Produktkarte** verwendet einen randfüllenden quadratischen Bildbereich und eine getrennte Navigationsleiste. Die Galerie hat 44-px-Pfeiltasten. Die porzellanweiße Karte mit feinem silbergrauem Rand hat einen Radius von 10 px und eine Übergangsdauer von 340 ms. Bei ausreichender Breite erstreckt sich die offene Karte über zwei Spalten. Sonst stehen die Informationen untereinander. Die Bildfläche bleibt beim Öffnen unverändert.
+- **Produktkarte:** rahmenlose Galerie auf Papierweiß, Foto 4:5, keine Rundung oder Schatten. Merklistensymbol oben rechts, Bildwahl und Buchsymbol als Overlays. Die Listenansicht bleibt quadratisch mit separater Navigation. Eine offene Geschichte nutzt bei genügend Breite zwei Spalten, sonst den gesamten Rasterbereich.
 - **Produktdetail** zeigt eine Galerie im Format 4 zu 3. Ab 1000 px Breite und 780 px Höhe kann sie mit 24 px Abstand oben stehen bleiben. Bis 800 px gelten die kompakten Regeln. Bildwechsel, Wischgesten, Zoom, Verschieben, Tastatursteuerung und Rückkehr zum Auslöser zusammen prüfen.
 - **Abschluss der Startseite** Nach der Boutique mit dem Angebotshinweis folgt direkt die Fußzeile mit Mikro-Tapisserie. Im Menü bleiben About und Journal erreichbar. Der vollständige Text von Marc steht auf der About-Seite.
 - **Journal und About** verwenden die Überlagerungen aus ivory-noir.css. Die Regeln des Reading Room für das Journal stehen weiter unten. Das große About-Intro und die FAQ-Aufklappfelder behalten ihre Abstände. Einzelartikel haben eigene Metadaten und Links. Das Journal-Mosaik bleibt als Modul erhalten. Die Startseitenantwort von Version 104 entfernt die frühere Journal-Sektion.
@@ -85,32 +85,27 @@ Die Kopfzeile verwendet Tiefschwarz mit Tapisserie-Relief und die platinfarbene 
 - Kopf & Fuß enthält Wortmarke, Navigation und Fußzeile. Mediathek und Englisch sind gemeinsame Werkzeuge. Export und Neuladen liegen am Seitenende.
 - `app/admin/sections.mjs` legt aktive Textfelder, Listenreihenfolge und Vorschauziele fest. Bei neuen Bereichen die deutsche Bearbeitung und die englische Textauswahl zusammen prüfen. Das Ausblenden historischer Felder darf die gespeicherten Werte nicht löschen.
 
-### Premium-Galerie
+### Contemporary Quiet Luxury · Galerie
 
-Jede Karte reserviert die quadratische Fotofläche im normalen Dokumentfluss. Bildwahl, Zähler und gegebenenfalls die Geschichte stehen darunter. Marke, Status (nur bestätigter Zustand), Merkliste, Modell, Durchmesser, Referenz und Preis liegen im eigenen Inhaltsbereich. Alle Uhren zeigen einen Betrag oder „Preis auf Anfrage“. Kein automatischer Beispiel- oder Modellporträt-Hinweis in der Besucheransicht; die Bestätigung eigener Angebote und historische Bildquellen sind intern. Preis und Anfrage stehen auf Detailseiten vor Geschichte und technischen Daten.
+Die Produktübersicht übernimmt die bestehende Palette und die Schriftfamilien. Fotos im 4:5-Format füllen die rahmenlose Kartenfläche; kein Radius, Schatten, Badge oder zusätzlicher Trenner. Die Galerie verwendet dieselbe Hintergrundfläche wie die Umgebung. Desktop: 12 px Abstand vom Foto zum Text, Marke links in DM Sans 12 px/600 und 0,08 em Laufweite, Preis rechts in DM Sans 19 px/600 auf gemeinsamer Grundlinie; darunter Modell in Libre Caslon Display 24 px/400, Referenz 13 px und vorhandenes Baujahr bzw. Durchmesser 12 px. Reservierungsstatus bleibt bei Bedarf sichtbar. Alle Uhren zeigen einen Betrag oder „Preis auf Anfrage“.
 
-**Premium Luxury UI – Textbereich (Version 145):** Desktop bei 16 px Grundschrift: DM Sans Marke 13 px/600, Status 11 px/400, Libre Caslon Display Modell 24–26 px/400, DM Sans Spezifikationen 13 px/400, Preis 22–23 px/500. Farbrollen und Bildgestaltung bleiben unverändert. 20–22 px Innenabstand, 16 px Abstand nach dem Kopf, 8 px vor den Spezifikationen, mindestens 16 px vor dem Preis. Flexbox mit `margin-top:auto` verankert den Preis unten. Geschlossene Galeriekarten erhalten gleich hohe, inhaltsabhängige Rasterzeilen; keine feste Gesamthöhe oder Subgrid. Lange Namen und Referenzen umbrechen ohne Abschneiden. Der Ansagetext erhält dieselbe Preisformatierung.
+Mobil bis 640 px: 14 px Außenrand, 8 px Bildabstand, 12 px Textinset, 11 px Marke/600, Modell 18 px/400, Referenz und technische Daten 12 px, Preis 18 px/600. Reihenfolge Marke, Modell, Referenz, vorhandenes Baujahr und Durchmesser, Preis. 18 px Mindestabstand vor dem Preis; Flexbox und natürliche Rasterhöhe richten die Preisblöcke pro Zeile aus, bei schmalen Karten mit Platz für zwei Zeilen. Lange Titel und Referenzen umbrechen ohne Abschneiden.
 
-Bis 640 px: 14 px Außenrand, 10 px Lücke, quadratische Fotos, 7 px Radius, 19 px Modell, 12 px Metadaten, 15 px Preis/600 mit mindestens 12 px Abstand darüber, 10 px seitlicher Textinnenabstand. Der reduzierte mobile Galeriestatus bleibt ausgeblendet. Die Navigationsleiste ist 30 px hoch, 4 px zentrierte Punkte, Pfeile und Buchsymbol; Wischen und zugängliche numerische Beschriftung bleiben. Keine untere Trennlinie an der mobilen Bildnavigation. Bei sehr schmalen Breiten oder vergrößerter Grundschrift darf das Raster auf eine Spalte wechseln.
-
-Beim Öffnen der Detailseite das gewählte Bild beibehalten. Ein einzelnes Antippen des Detailfotos öffnet die Großansicht. Die Prüfung umfasst auch 1424 px Fensterbreite, englische Modellnamen und die Rückkehr aus der Großansicht.
-
-Die Breitling Superocean 44 verwendet dieselbe Geschichtenfunktion wie die übrigen Karten. Auf schmalen Bildschirmen öffnet das Buchsymbol unter dem Foto den Text. Der ergänzte Text „Eine Minute in Gelb“ erscheint nur, solange bei diesem Eintrag weder ein eigener Text noch ein Teaser oder ein bestätigter Artikellink vorliegt.
+Merklisten- und Buchsymbol sowie die Bildwechselpfeile haben 44 × 44 px Bedienflächen. Auf Desktop bei Maus-Hover oder Tastaturfokus erscheint die Bildnavigation, bei Touch und mobil dauerhaft. Dezente zentrierte Bildpunkte mit mindestens 24 × 28 px Bedienfläche; der Zähler bleibt als zugängliche Ansage. Bildwechsel per Wischgeste oder Tastatur und die bestehende Geschichte bleiben erhalten. Die Breitling verwendet dieselbe Geschichtenfunktion. Beim Öffnen der Detailseite bleibt das gewählte Bild erhalten. Kein Beispiel- oder Modellporträt-Hinweis und keine erfundenen Daten. Die Liste, Detailansicht, Filter und CMS bleiben unverändert.
 
 ### Kartenraster nach verfügbarer Breite
 
 | Container | Spalten | Abstand |
 | --- | ---: | ---: |
-| unter 600 px | 1 | 20 px |
-| 600 bis unter 936 px | 2 | 20 px |
-| 936 bis unter 1560 px | 3 | 24 px |
-| ab 1560 px | 4 | 28 px |
+| unter 560 px | 1 | 12 px |
+| 560 bis unter 870 px | 2 | 12 px |
+| ab 870 px | 3 | 16 px |
 
-Bis einschließlich 640 px Fensterbreite gilt stattdessen das kompakte mobile Raster: ab 320 px verfügbarer, schriftgrößenbereinigter Inhaltsbreite zwei Spalten, darunter eine. `public/folio-layout.mjs` setzt die Maße dynamisch. Die Angaben gelten für die Boutique bei 16 px Grundschrift. Größere Grundschrift reduziert die Zahl der Spalten. Die Liste bleibt einspaltig. Die Geschichte kann ab zwei Spalten und mindestens 240 px Basisbreite neben dem Foto stehen. Die Neuheitenleiste verwendet eigene Schwellen von 620, 900 und 1320 px. Einspaltige Neuheiten verwenden 88 % der verfügbaren Breite.
+Bis einschließlich 640 px Fensterbreite gilt das mobile Raster: ab 288 px verfügbarer, schriftgrößenbereinigter Inhaltsbreite zwei Spalten, darunter eine. Größere Grundschrift reduziert die Zahl der Spalten. Vertikaler Zeilenabstand 32 px am Desktop, 24 px mobil. Liste und Neuheitenleiste behalten ihre eigenen Schwellen und Maße.
 
 ### Bilder
 
-`public/photo-presentation.mjs` definiert die Vorschauformate. Karten 1 zu 1, Details und Kabinett 4 zu 3. Journal groß 3,6 zu 1, klein 1,75 zu 1, mobil 350 zu 440. Diese Werte beschreiben die Bildausschnitt-Vorschau. Die sichtbaren Flächen können durch responsive Mindesthöhen abweichen. Die Karte verwendet `cover`. Die mobilen Detailbilder der Modellporträts verwenden `contain` auf Schwarz. Position je Kontext aus `framing`, sonst aus der gespeicherten Ausrichtung oder der Mitte. Originaldateien bleiben unverändert. Varianten nur unter den vorgesehenen IDs und mit korrekten Breiten nutzen.
+`public/photo-presentation.mjs` definiert die Vorschauformate. Die bestehende CMS-Vorschau für Karten bleibt 1 zu 1, Details und Kabinett 4 zu 3. Die Besuchergalerie stellt Karten dagegen 4 zu 5 dar; Liste und Neuheiten bleiben quadratisch. Der gespeicherte Bildausschnitt wird weiterverwendet. Journal groß 3,6 zu 1, klein 1,75 zu 1, mobil 350 zu 440. Diese Werte beschreiben die Bildausschnitt-Vorschau. Die sichtbaren Flächen können durch responsive Mindesthöhen abweichen. Die Karte verwendet `cover`. Die mobilen Detailbilder der Modellporträts verwenden `contain` auf Schwarz. Position je Kontext aus `framing`, sonst aus der gespeicherten Ausrichtung oder der Mitte. Originaldateien bleiben unverändert. Varianten nur unter den vorgesehenen IDs und mit korrekten Breiten nutzen.
 
 ### Reading Room · Variante A
 

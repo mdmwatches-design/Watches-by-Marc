@@ -45,6 +45,6 @@ test('Available width fits list and grid at phone, landscape, tablet, desktop an
   const {columns,gap,base,expanded}=folioMetrics(size,mode,scale);
   assert(Math.abs(columns*base+(columns-1)*gap-size)<.0001);
   assert(expanded<=content&&base>0);
-  if(mode==='list'||size/scale<600)assert.equal(columns,1);
+  if(mode==='list'||size/scale<560)assert.equal(columns,1);
  }
 });
