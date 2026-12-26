@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 26. Dezember 2026 · Version 153 · Editorial Tablet Contact Sheet
+
+Auf Tablet-Detailseiten ersetzt ein 2-spaltiges Raster (4:5, 8 px Abstand) die kleine Vorschaubildreihe. Das Leitfoto bleibt auf voller Spaltenbreite, wird nicht wiederholt; bei ungerader Anzahl wird das letzte Detailfoto zentriert. Öffnen der Originale mit einem Tipp, Rückkehr zur selben Galerie mit Fokus auf der gewählten Aufnahme. Die Galerie scrollt mit dem Inhalt; Smartphone, große Desktop-Ansichten, Karten, CMS, Originalfotos und Zugriffsrechte unverändert. Zusätzlich gilt das Raster für 1200–1439 px breite Touch-Geräte ohne Hover mit ausreichender Fensterhöhe.
+
+167 Modultests, 368 CMS-Integrationsprüfungen, Typprüfung, Build und lokale DOM-/Routing-Prüfungen beider Sprachen bestanden. Live: Daytona bei 820 × 1180, 744 × 1133, 1194 × 834; Breitling mit drei Detailaufnahmen (letzte zentriert), Smartphone bei 390 px, Originalbild und Escape-Rückkehr mit Fokus geprüft, EN und DE. 33 Fenstergrößen ohne horizontale Überbreite. Während der schnellen Größenprüfung im iframe wurden vorübergehend Warnungen zur noch nicht aktualisierten Dialog-Kennzeichnung ausgegeben; die direkte Prüfung nach dem Größenwechsel bestätigte die korrekte Kennzeichnung und Bildanordnung. Kein physisches iPad/Safari oder großer Touch-Tablet-Modus getestet.
+
+Privat aktiviert mit Sites-Commit `3787ad5ca03be03826a99687727c4e6c6ec44268`. GitHub-Abgleich auf Basis `68c5d61217b115982ec55ed4dc721530976f0965`.
+
 ## 26. Dezember 2026 · Version 151–152 · Editorial Tablet Spread
 
 Die Uhren-Detailseiten zeigen auf Tablet-Fenstern von 720–1199 CSS-Pixeln und mindestens 600 px Höhe ein Magazinlayout: 4:5-Galerie links, Produktinformationen rechts. Kompakte Thumbnails und höhenbegrenzte, sticky Galerie, responsive Überschrift und früh sichtbarer Preis/Anfrage. Version 152 verfeinert die technischen Daten mit festen 40/60-Spalten. Smartphone- und große Desktop-Layouts, Produktdaten, CMS-Inhalte, Funktionen und Zugriffsrechte bleiben unverändert.

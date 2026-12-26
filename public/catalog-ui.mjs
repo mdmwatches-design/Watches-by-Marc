@@ -1,7 +1,7 @@
 import {mountViews,catalogQuery} from './catalog-view.mjs';
 import {mountFolioLayout} from './folio-layout.mjs?v=quiet-1';
 import {siteCopy} from './site-copy.mjs';
-import {createWatchCard,esc} from './boutique.mjs?v=portrait-fill-1';
+import {createWatchCard,esc} from './boutique.mjs?v=tablet-grid-1';
 import {FACETS,STATUS,normalize,emptyFilters,readFilters,filterQuery,matching,catalogSelection,arrivals,brandsFor,stockEntries,discoveryOptions} from './catalog-data.mjs?v=offer-1';
 const facetLabel=(key,value)=>key==='status'?(STATUS[value]||value):value;
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';

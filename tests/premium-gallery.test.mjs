@@ -108,3 +108,14 @@ test('detail photography and fullscreen viewer preserve the crop and original in
 test('detail fills without distortion while the enlarged photo retains the complete original',async()=>{const {readFileSync}=await import('node:fs');const css=readFileSync(new URL('../public/collection.css',import.meta.url),'utf8');const js=readFileSync(new URL('../public/boutique.mjs',import.meta.url),'utf8');assert.ok(css.includes('detail-mobile-gallery .watch-slide img{object-fit:cover'));assert.ok(css.includes('watch-lightbox .watch-gallery .watch-slide>img{object-fit:contain'));assert.ok(js.includes("fill?photoFrame(p,'detail'):{fit:'contain',position:'center',scale:1}"))});
 
 test('tablet portrait sizes use the editorial two-column composition without changing phone or desktop rules',async()=>{const {readFileSync}=await import('node:fs');const css=readFileSync(new URL('../public/collection.css',import.meta.url),'utf8');const tablet=css.split('@media(min-width:720px) and (max-width:1199px) and (min-height:600px){')[1]?.split('/* The entire slide opens')[0];assert.ok(tablet);for(const rule of ["grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)","grid-template-areas:'gallery content'","min-width:0","width:44px;height:55px","font-size:clamp(2rem,4vw,2.8rem)"])assert.ok(tablet.includes(rule),rule);for(const width of [720,744,768,820,834,1024,1180,1194]){const inner=(width-15)*.92,space=inner-Math.min(44,Math.max(24,width*.038));assert.ok(space/2.04>=290,width)}});
+
+test('tablet contact sheet uses alternate original photos, wraps and preserves the lead on return',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {tabletPhotoGridQuery}=await import('../public/boutique.mjs');
+ const css=readFileSync(new URL('../public/collection.css',import.meta.url),'utf8');
+ const component=readFileSync(new URL('../public/boutique.mjs',import.meta.url),'utf8');
+ const grid=css.split('/* Tablet contact sheet:')[1].split('/* The entire slide opens')[0];
+ assert.ok(grid.includes('@media'+tabletPhotoGridQuery));
+ for(const rule of ['position:static;top:auto','flex-flow:row wrap','justify-content:center','gap:8px','calc((100% - 8px)/2)','button[aria-pressed=true]{display:none}','aspect-ratio:4 / 5','--detail-thumb-focus','clip-path:inset(50%)'])assert.ok(grid.includes(rule),rule);
+ for(const rule of ['tabletGrid?.matches)onEnlarge(i,b);else to(i,!large)',"b.setAttribute('aria-haspopup','dialog')",'matchMedia(tabletPhotoGridQuery).matches)return button'])assert.ok(component.includes(rule),rule);
+});

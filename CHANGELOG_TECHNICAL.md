@@ -72,3 +72,7 @@ Produktdetailgalerie und CMS-Vorschau zeigen jedes Foto proportional randfüllen
 Produktdetailseiten erhalten zwischen 720 und 1199 CSS-Pixeln bei mindestens 600 px Höhe eine zweispaltige Komposition mit 4:5-Foto links und Produktinformationen rechts. Ruhigere Typografie und Abstände, kompakte Vorschaubilder mit 44 px Bedienfläche, höhenbegrenzte, sticky Galerie. Kurze Smartphone-Querformate, schmale Smartphone-Ansichten, große Desktop-Ansichten und Originalbild im Vollbild bleiben unverändert. Die interne Prüfung umfasst zusätzliche typische Tablet-Abmessungen.
 
 Tablet-Nachprüfung: feste 40/60-Spalten für technische Bezeichnungen und Werte verhindern durch lange Werte zusammengeschobene Bezeichnungen.
+
+## 26. Dezember 2026 · Editorial Tablet Contact Sheet
+
+Tablet-Detailseiten zeigen das aktuelle Leitfoto und die übrigen Aufnahmen in einem zweispaltigen 4:5-Raster mit 8 px Abstand. Keine doppelte Anzeige des Leitfotos, ungerade letzte Aufnahme zentriert. Die weiteren Fotos öffnen direkt die Originalansicht; die Auswahl des Leitfotos bleibt beim Schließen erhalten. Der Hauptslider und die Smartphone-/Desktop-Leiste bleiben bestehen. Große Touch-Tablets bis 1439 px erhalten ebenfalls das Raster.

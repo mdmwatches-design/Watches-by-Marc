@@ -16,6 +16,7 @@ const icon=type=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" st
 const reading=e=>e.articleVerified&&/^https:\/\//.test(e.articleUrl||'')?`<div class="further-reading"><span class="eyebrow">Weiterführende Lektüre</span><a href="${esc(e.articleUrl)}" target="_blank" rel="noopener noreferrer">${esc(e.articleLabel||'Fachartikel lesen')}<span class="sr-only"> (neuer Tab)</span></a></div>`:'';
 const note=b=>`${icon(b.type)}<div><h3>${esc(b.label)}</h3><p>${esc(b.description)}</p>${b.comment?.trim()?`<blockquote>${esc(b.comment)}</blockquote>`:''}</div>`;
 let serial=0;
+export const tabletPhotoGridQuery='(min-width:720px) and (max-width:1199px) and (min-height:600px), (min-width:1200px) and (max-width:1439px) and (min-height:600px) and (hover:none) and (pointer:coarse)';
 // Native horizontal scrolling provides touch momentum and allows vertical page scrolling.
 export function createGallery(e,{large=false,fill=false,onEnlarge=null,initial=0}={}){
  const photos=productPhotos(e),uid='watch-gallery-'+(++serial),root=document.createElement('div');root.className='watch-gallery'+(large?' large':'');root.dataset.gallery=uid;
@@ -24,6 +25,16 @@ export function createGallery(e,{large=false,fill=false,onEnlarge=null,initial=0
  if(!large&&photos.length>1){const nav=root.querySelector('.watch-gallery-nav');nav.prepend(root.querySelector('.previous'));nav.append(root.querySelector('.next'));}
  const track=root.querySelector('.watch-slides');let index=Math.min(initial,Math.max(0,photos.length-1)),frame=0,settleTimer=0,disposed=false;
  const abort=new AbortController(),signal=abort.signal;
+ const tabletGrid=large&&fill&&onEnlarge?matchMedia(tabletPhotoGridQuery):null;
+ const thumbnailButtons=[...root.querySelectorAll('[data-index]')];
+ if(tabletGrid){
+  // The tablet contact sheet reuses the existing controls and original images.
+  const syncMode=()=>thumbnailButtons.forEach(b=>{
+   if(tabletGrid.matches)b.setAttribute('aria-haspopup','dialog');else b.removeAttribute('aria-haspopup');
+  });
+  syncMode();tabletGrid.addEventListener('change',syncMode,{signal});
+  thumbnailButtons.forEach((b,i)=>b.querySelector('img')?.style.setProperty('--detail-thumb-focus',photoFrame(photos[i],'detail').position));
+ }
  function reflect(){if(root.dataset.index!==String(index))root.dataset.index=String(index);root.querySelectorAll('[data-index]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===index)));if(large){
   const active=root.querySelector('[data-index][aria-pressed="true"]'),rail=active?.parentElement;
   if(rail&&rail.scrollWidth>rail.clientWidth){
@@ -50,7 +61,7 @@ export function createGallery(e,{large=false,fill=false,onEnlarge=null,initial=0
  track.addEventListener('scrollend',settle,{passive:true,signal});
  track.addEventListener('wheel',()=>{reveal();scheduleSettle()},{passive:true,signal});
  root.querySelector('.previous')?.addEventListener('click',()=>to(index-1),{signal});root.querySelector('.next')?.addEventListener('click',()=>to(index+1),{signal});
- root.querySelectorAll('[data-index]').forEach(b=>b.addEventListener('click',()=>to(Number(b.dataset.index),!large),{signal}));
+ thumbnailButtons.forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.index);if(tabletGrid?.matches)onEnlarge(i,b);else to(i,!large)},{signal}));
  // Native buttons activate on release. Let the scroll container own touch
  // panning, and leave the visible slide in place throughout a stationary tap.
  let down=null,dragged=false;
@@ -222,6 +233,8 @@ export function productDetail(e,settings,{preview=false,articles=[],entries=[]}=
   activeLightbox=lightbox(e,i,button,last=>{
    activeLightbox=null;
    if(!root.isConnected)return;
+   // Keep the contact sheet stable when returning from an alternate photo.
+   if(button?.hasAttribute('data-index')&&matchMedia(tabletPhotoGridQuery).matches)return button;
    gallery.to(last,false);
    return gallery.element.querySelectorAll('.enlarge-image')[last];
   });

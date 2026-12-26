@@ -107,6 +107,16 @@ async function measure(){
    if(!content||!gallery||content.left<gallery.right+16||Math.abs(content.top-gallery.top)>2)issues.add('Tablet: Foto und Text nicht nebeneinander');
    if(content&&content.width<240)issues.add('Tablet: Textspalte zu schmal');
   }
+  if(win.matchMedia('(min-width:720px) and (max-width:1199px) and (min-height:600px), (min-width:1200px) and (max-width:1439px) and (min-height:600px) and (hover:none) and (pointer:coarse)').matches){
+   const rail=detail.querySelector('.detail-mobile-gallery .watch-dots');
+   if(rail){
+    const tiles=[...rail.querySelectorAll('button')],visible=tiles.filter(b=>win.getComputedStyle(b).display!=='none');
+    const boxes=visible.map(b=>b.getBoundingClientRect());
+    if(visible.length!==tiles.length-1||visible.some(b=>b.getAttribute('aria-pressed')==='true'||b.getAttribute('aria-haspopup')!=='dialog'))issues.add('Tablet: Fotorauswahl fehlerhaft');
+    if(boxes.some(b=>Math.abs(b.width-(rail.clientWidth-8)/2)>2||Math.abs(b.width-b.height*.8)>1||b.width<44))issues.add('Tablet: Fotoraster fehlerhaft');
+    if(boxes.some(b=>b.left<photo.left-1||b.right>photo.right+1||b.top<photo.bottom-1))issues.add('Tablet: Foto außerhalb des Rasters');
+   }
+  }
  }
  const scope=doc.querySelector('dialog[open]')||doc;
  for(const el of scope.querySelectorAll('a[href],button,input,textarea,select,summary')){

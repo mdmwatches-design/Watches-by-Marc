@@ -189,6 +189,30 @@
  .watch-detail.wb-portrait .watch-specifications dd{min-width:0;overflow-wrap:anywhere}
 }
 
+/* Tablet contact sheet: the current lead photograph is not repeated in the
+   grid. Alternate photos keep their natural ordering and open the original
+   directly; an odd last tile stays centered, never stretched. */
+@media(min-width:720px) and (max-width:1199px) and (min-height:600px), (min-width:1200px) and (max-width:1439px) and (min-height:600px) and (hover:none) and (pointer:coarse){
+ .watch-detail.wb-portrait .detail-gallery-slot{position:static;top:auto}
+ .watch-detail.wb-portrait .detail-mobile-gallery .watch-gallery-nav{display:block;position:relative;margin:8px 0 0;padding:0}
+ .watch-detail.wb-portrait .detail-mobile-gallery.large .watch-dots{
+  display:flex;flex-flow:row wrap;justify-content:center;align-items:start;gap:8px;
+  width:100%;max-width:none;padding:0;margin:0;overflow:visible;
+ }
+ .watch-detail.wb-portrait .detail-mobile-gallery.large .watch-dots button{
+  display:block;flex:0 0 calc((100% - 8px)/2);width:calc((100% - 8px)/2);min-width:0;
+  padding:0;margin:0;border:0;border-radius:0;cursor:zoom-in;
+ }
+ .watch-detail.wb-portrait .detail-mobile-gallery.large .watch-dots button[aria-pressed=true]{display:none}
+ .watch-detail.wb-portrait .detail-mobile-gallery.large .watch-dots img{
+  display:block;width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:var(--detail-thumb-focus,center);
+ }
+ .watch-detail.wb-portrait .detail-mobile-gallery .watch-counter{
+  position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+ }
+ .watch-detail.wb-portrait .detail-mobile-gallery .watch-dots button:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
+}
+
 /* The entire slide opens in one tap; the round corner icon is only a cue. */
 .watch-detail.wb-portrait .watch-slide .enlarge-image{
  position:absolute;inset:0;width:100%;height:100%;padding:0;display:block;
