@@ -1,5 +1,13 @@
 # Entwicklung von Watches by Marc
 
+## 26. Dezember 2026 · Version 150 · Randfüllende Produktdetailfotos
+
+Der 4:5-Rahmen wird auf den Produktdetailseiten und in der zugehörigen CMS-Vorschau stets proportional ausgefüllt. Der gespeicherte Fokus bleibt wirksam; ältere Contain-Vorgaben erzeugen keine freien Ränder mehr. Abweichende Originalformate werden visuell zugeschnitten; Vollbild und Zoom zeigen das Original weiterhin vollständig. Sonstige Layouts, Inhalte, Medien und Zugriffsrechte unverändert.
+
+165 Modultests, 368 CMS-Integrationsprüfungen, Typprüfung, Build und lokale DOM-Prüfungen beider Sprachen bestanden. Auf der privaten Omega-Detailseite Desktop und 390-px-Mobilvorschau: alle fünf Bilder mit cover im 4:5-Rahmen; Vollbild contain und Öffnen/Schließen geprüft. Kein physisches Apple-/Android-Gerät getestet.
+
+Privat aktiviert mit Sites-Commit `5add2996ab3b7746ab07697ca29888d11436726f`. GitHub-Abgleich auf Basis `a6f04d9bbfe18ee1e0ea2b992f0ea18fccd184f5`.
+
 ## 26. Dezember 2026 · Version 149 · Editorial Portrait und Vollbild
 
 Die auf Version 148 eingeführte 4:5-Detailgalerie wurde nach der Sichtprüfung verfeinert. Fotos standardmäßig vollständig im 4:5-Rahmen; expliziter Detailausschnitt im CMS weiterhin möglich. Zentrierte 4:5-Vorschaubilder, Ein-Tap-Vergrößerung, Tiefschwarz-Vollbild mit Originalformat, runde Zoom- und Schließen-Bedienelemente, direkte Thumbnail-Auswahl, dunkle Zoom-Scrollleisten. Responsive Bildgröße und 44-px-Bedienflächen. Produktdaten, Kartenübersicht, CMS-Inhalte, Anfrage und Zugriffsrechte unverändert.

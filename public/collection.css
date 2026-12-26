@@ -96,7 +96,7 @@
  aspect-ratio:4 / 5;height:auto;width:100%;background:var(--color-photo-dark);border:0;border-radius:0
 }
 .watch-detail.wb-portrait .detail-mobile-gallery .watch-slide{aspect-ratio:4 / 5;flex:0 0 100%;height:auto}
-.watch-detail.wb-portrait .detail-mobile-gallery .watch-slide img{object-fit:contain;background:var(--color-photo-dark)}
+.watch-detail.wb-portrait .detail-mobile-gallery .watch-slide img{object-fit:cover;background:var(--color-photo-dark)}
 @media(min-width:1001px){
  .watch-detail.wb-portrait .watch-detail-layout{max-width:76rem;margin-inline:auto;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
 }

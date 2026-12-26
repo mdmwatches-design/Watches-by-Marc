@@ -104,3 +104,5 @@ test('detail photography and fullscreen viewer preserve the crop and original in
  assert.ok(component.includes('createGallery(e,{large:true,initial})'));
  assert.ok(component.includes("zoomButton.setAttribute('aria-pressed',String(value))"));
 });
+
+test('detail fills without distortion while the enlarged photo retains the complete original',async()=>{const {readFileSync}=await import('node:fs');const css=readFileSync(new URL('../public/collection.css',import.meta.url),'utf8');const js=readFileSync(new URL('../public/boutique.mjs',import.meta.url),'utf8');assert.ok(css.includes('detail-mobile-gallery .watch-slide img{object-fit:cover'));assert.ok(css.includes('watch-lightbox .watch-gallery .watch-slide>img{object-fit:contain'));assert.ok(js.includes("fill?photoFrame(p,'detail'):{fit:'contain',position:'center',scale:1}"))});

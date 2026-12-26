@@ -5,7 +5,7 @@ import {renderCinematicHero} from '../public/cinematic-hero.mjs';
 import {journalMosaic} from '../public/journal-home.mjs';
 test('photo framing stays independent between square cards, details and mobile hero',()=>{
  const p={url:'/media/original',fit:'contain',position:'top',framing:{card:{fit:'cover',x:70,y:20},detail:{fit:'contain',x:50,y:50},heroMobile:{fit:'cover',x:80,y:25}}},before=JSON.stringify(p);
- assert.equal(photoFrame(p,'card').position,'70% 20%');assert.equal(photoFrame(p,'detail').fit,'contain');assert.equal(photoFrame(p,'cabinet').position,'50% 0%');
+ assert.equal(photoFrame(p,'card').position,'70% 20%');assert.equal(photoFrame(p,'detail').fit,'cover');assert.equal(photoFrame(p,'cabinet').position,'50% 0%');
  const hero=renderCinematicHero({heroImages:[p]});assert.ok(hero.includes('--hero-mobile-focus:80%'));assert.ok(hero.includes('--hero-mobile-y:25%'));assert.equal(JSON.stringify(p),before);
 });
 test('proportional derivatives never upscale and retain all source aspect ratios',()=>{
@@ -24,7 +24,7 @@ test('unknown and partially translated editorial copy is flagged for review',()=
  assert.equal(translationStatus('Mein neuer unveröffentlichter Artikeltext'),'review');assert.equal(translationStatus('Marke'),'included');assert.equal(translationStatus('Already English',[{source:'Already English',text:'Already English'}]),'reviewed');
 });
 test('legacy contain cannot introduce product-frame margins; focus and originals survive',()=>{
- for(const context of ['card'])for(const [width,height] of [[2000,3000],[2400,3200],[2400,2400],[3200,2400]]){
+ for(const context of ['card','detail'])for(const [width,height] of [[2000,3000],[2400,3200],[2400,2400],[3200,2400]]){
   const p={url:'/media/original',fit:'contain',framing:{[context]:{fit:'contain',x:82,y:17}}};const before=JSON.stringify(p),frame=photoFrame(p,context);
   assert.equal(frame.fit,'cover');assert.equal(frame.position,'82% 17%');const targetRatio=context==='card'?1:4/5,targetWidth=390,targetHeight=targetWidth/targetRatio,scale=Math.max(targetWidth/width,targetHeight/height);assert.ok(width*scale>=targetWidth-.001&&height*scale>=targetHeight-.001);assert.equal(JSON.stringify(p),before);
  }
@@ -32,4 +32,4 @@ test('legacy contain cannot introduce product-frame margins; focus and originals
 
 test('detail crop preview uses the approved portrait format while other contexts stay independent',()=>{assert.equal(PHOTO_CONTEXTS.detail.ratio,4/5);assert.equal(PHOTO_CONTEXTS.card.ratio,1);assert.equal(PHOTO_CONTEXTS.cabinet.ratio,4/3)});
 
-test('detail defaults to the complete original and honors explicitly saved crops',()=>{assert.equal(photoFrame({},'detail').fit,'contain');assert.equal(photoFrame({fit:'cover'},'detail').fit,'contain');assert.equal(photoFrame({framing:{detail:{fit:'cover',x:20,y:80}}},'detail').fit,'cover');assert.equal(photoFrame({framing:{detail:{fit:'contain'}}},'detail').fit,'contain')});
+test('detail always fills the portrait frame without changing the saved crop or original',()=>{assert.equal(photoFrame({},'detail').fit,'cover');assert.equal(photoFrame({fit:'contain'},'detail').fit,'cover');const p={url:'/media/original',framing:{detail:{fit:'contain',x:20,y:80}}},before=JSON.stringify(p);assert.deepEqual(photoFrame(p,'detail'),{fit:'cover',x:20,y:80,position:'20% 80%',scale:1});assert.equal(JSON.stringify(p),before)});

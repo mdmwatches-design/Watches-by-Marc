@@ -62,3 +62,7 @@ Galerie: warme kreisförmige 36-px-Aktionen mit 44-px-Touchflächen, 17-px-Icons
 Produktdetail: 4:5-Rahmen mit gespeichertem Detail-Ausschnitt, großzügige responsive Maximalbreite, randlose Bilder, klickbare 4:5-Vorschaubilder und reduzierte helle Pfeile. Die CMS-Detailausschnitt-Vorschau folgt 4:5. Vollbild: Tiefschwarz, vollständiges Original ohne Beschnitt, sichere Randabstände, separate Thumbnail-Leiste und dezente Zoom-/Schließen-Symbole. Zoom, Panning, Wischen, Tastatur, Fotoindex, Anfrage und Produktdaten unverändert.
 
 Sichtprüfung: Querformatige Originale werden standardmäßig unbeschnitten in der 4:5-Fläche gezeigt; optionaler expliziter Detailausschnitt bleibt im CMS wählbar. Galerie und Vollbild halten auch beim Zoom die gleiche Geometrie, Statusansagen sind nur für assistive Technik sichtbar, die Zoom-Scrollleisten sind dunkel und Vorschaubildwechsel in großen Galerien direkt.
+
+## 26. Dezember 2026 · Randfüllende Produktdetailfotos
+
+Produktdetailgalerie und CMS-Vorschau zeigen jedes Foto proportional randfüllend im 4:5-Rahmen. Bestehende Fokusposition bleibt erhalten; gespeicherte Contain-Vorgaben erzeugen keine freien Ränder mehr. Die Vollbildansicht zeigt weiterhin das vollständige Original. Layout, Daten und Medien werden nicht geändert.
