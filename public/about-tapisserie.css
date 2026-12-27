@@ -1,7 +1,7 @@
 /* Keep shared selector specificity at header level so local palette overrides win. */
-/* Shared decorative relief for the About intro and site header.
+/* Decorative relief for the About intro only.
    CSS decoration creates no accessible content or interactive hit targets. */
-:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) {
+body main :where(.mdm-about) > .mdm-about-intro {
  --tile: 42px;
  --motif-fade: radial-gradient(ellipse 78% 110% at 86% 44%, #000 0%, rgba(0,0,0,.92) 28%, rgba(0,0,0,.36) 60%, transparent 88%);
  position:relative;
@@ -9,11 +9,11 @@
  overflow:hidden;
  background:var(--motif-stone);
 }
-:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::before,
-:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::after {
+body main :where(.mdm-about) > .mdm-about-intro::before,
+body main :where(.mdm-about) > .mdm-about-intro::after {
  content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
 }
-:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::before {
+body main :where(.mdm-about) > .mdm-about-intro::before {
  background-image:var(--motif-tile);
  filter:grayscale(1);
  background-repeat:repeat;
@@ -24,53 +24,49 @@
  mask-image:var(--motif-fade);
 }
 /* Soft illumination joins the text refuge to the radial field; no panel edge. */
-:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::after {
+body main :where(.mdm-about) > .mdm-about-intro::after {
  background:radial-gradient(ellipse 72% 150% at 6% 46%, var(--motif-stone) 0%, color-mix(in srgb,var(--motif-stone) 94%,transparent) 32%, color-mix(in srgb,var(--motif-stone) 64%,transparent) 56%, transparent 86%);
 }
 /* Protection follows the REAL text blocks, including enlarged/wrapped text.
    Negative stacking stays inside each isolated text block, above the ornament. */
-:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) > :is(h1,h2,p) {
+body main :where(.mdm-about) > .mdm-about-intro > :is(h1,h2,p) {
  position:relative;isolation:isolate;width:fit-content;
 }
-:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) > :is(h1,h2,p)::before {
+body main :where(.mdm-about) > .mdm-about-intro > :is(h1,h2,p)::before {
  content:'';position:absolute;inset:-.6em -.8em;z-index:-1;pointer-events:none;
  background:var(--motif-stone);filter:blur(.4em);opacity:.98;
 }
 @media (min-width:761px) and (max-width:1100px) {
- :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) {
+ body main :where(.mdm-about) > .mdm-about-intro {
   --motif-fade:radial-gradient(ellipse 90% 100% at 100% 70%, #000 0%, rgba(0,0,0,.65) 38%, transparent 90%);
  }
 }
 @media (max-width:760px) {
- :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) {
+ body main :where(.mdm-about) > .mdm-about-intro {
   --motif-fade:radial-gradient(ellipse 105% 90% at 100% 95%, #000 0%, rgba(0,0,0,.65) 40%, transparent 92%);
  }
- :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::before {opacity:calc(var(--motif-opacity) * .48);background-position:right bottom}
- :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::after {
+ body main :where(.mdm-about) > .mdm-about-intro::before {opacity:calc(var(--motif-opacity) * .48);background-position:right bottom}
+ body main :where(.mdm-about) > .mdm-about-intro::after {
   background:radial-gradient(ellipse 110% 100% at 0% 20%, var(--motif-stone) 0%, color-mix(in srgb,var(--motif-stone) 90%,transparent) 42%, transparent 95%);
  }
 }
 @media (forced-colors:active) {
- :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::before,:is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header)::after,
- :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) > :is(h1,h2,p)::before {display:none}
- :is(:where(.mdm-about) > .mdm-about-intro, body > header.tapisserie-header) {background:Canvas}
+ body main :where(.mdm-about) > .mdm-about-intro::before,body main :where(.mdm-about) > .mdm-about-intro::after,
+ body main :where(.mdm-about) > .mdm-about-intro > :is(h1,h2,p)::before {display:none}
+ body main :where(.mdm-about) > .mdm-about-intro {background:Canvas}
 }
 
 
-/* Quarzgrau from the approved header study. The tile is transparent. */
+/* Plain deep-black masthead; page introductions retain their own textures. */
 body > header.tapisserie-header {
- --motif-stone:var(--color-header-background);
- --motif-tile:url('/ornaments/micro-quartz.svg');
- --motif-opacity:.65;
- --motif-fade:linear-gradient(90deg,transparent 1%,#0007 47%,#000 95%);
+ position:relative;isolation:isolate;
+ background:var(--color-header-background);
  --color-accent:var(--color-heading-accent-on-dark);
  --color-focus:var(--color-header-text);
  border-bottom:1px solid var(--color-header-background);
  overflow:visible;
  color:var(--color-header-text);
 }
-body > header.tapisserie-header::before {filter:none}
-body > header.tapisserie-header::after {content:none}
 body > header.tapisserie-header .header-note {color:var(--color-header-text)}
 /* The 76 × 32 frame surrounds two 34 × 26 labels. Each actual link
    extends 9px at the outer edges and 1px into the 2px centre gap.
@@ -115,11 +111,8 @@ body > header.tapisserie-header .language-switch a[aria-current=true]::before {b
 body > header.tapisserie-header .language-switch a:hover::before {box-shadow:inset 0 0 0 1px var(--color-accent)}
 body > header.tapisserie-header .language-switch a:focus-visible {outline:2px solid var(--color-header-text);outline-offset:-2px;border-radius:4px}
 #uhren.home-catalog {padding-top:clamp(24px,4vw,56px)}
-@media(max-width:760px){
- body > header.tapisserie-header::before {opacity:calc(var(--motif-opacity) * .72)}
-}
 @media(forced-colors:active){
- body > header.tapisserie-header {color:CanvasText;border-color:CanvasText;--color-header-text:CanvasText}
+ body > header.tapisserie-header {background:Canvas;color:CanvasText;border-color:CanvasText;--color-header-text:CanvasText}
  body > header.tapisserie-header .header-note {color:CanvasText}
  body > header.tapisserie-header .language-switch {background:Canvas;border-color:ButtonText}
  body > header.tapisserie-header .language-switch a {color:LinkText}

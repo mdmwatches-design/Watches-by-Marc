@@ -54,7 +54,10 @@ test('Frankfurt header and footer retain readable type and platinum accents',()=
  assert.equal(color('--color-surface-boutique'),'#F7F6F2');
  const header=readFileSync(new URL('../public/about-tapisserie.css',import.meta.url),'utf8');
  const footer=readFileSync(new URL('../public/ivory-noir.css',import.meta.url),'utf8');
- assert.match(header,/header\.tapisserie-header\s*\{[^}]*--motif-stone:var\(--color-header-background\)[^}]*micro-quartz\.svg/);
+ assert.match(header,/body > header\.tapisserie-header\s*\{[^}]*background:var\(--color-header-background\)/);
+ assert.doesNotMatch(header,/micro-quartz\.svg|header\.tapisserie-header::before/);
+ const studio=readFileSync(new URL('../public/header-studio.css',import.meta.url),'utf8');
+ assert.match(studio,/studio-tapisserie\.webp/);
  assert.match(footer,/body>footer\s*\{[^}]*background:var\(--color-footer-background\)[^}]*--color-focus:var\(--color-page\)/);
 });
 

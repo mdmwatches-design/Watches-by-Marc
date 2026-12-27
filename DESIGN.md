@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 159
+# Watches by Marc · Gestaltung der Version 160
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -23,7 +23,7 @@ Die Farbrollen von „Frankfurter Zeit“ stehen in `public/heritage-tokens.css`
 
 | Verwendung | Wert |
 | --- | --- |
-| Kopfzeile, Fußzeile und Journaltitel | Tiefschwarz #111214 |
+| Kopfzeile und Fußzeile | Tiefschwarz #111214 |
 | Unterzeile auf Tiefschwarz | #E7E6DB |
 | Schrift auf Schwarz | Elfenbein #F9F6EF |
 | Anfrage-Einstieg und Auswahlflächen | Mineralgrau #E7E9E8 |
@@ -47,7 +47,7 @@ Platin auf Tiefschwarz erreicht rechnerisch 12,28 zu 1. Graphit auf Papier errei
 
 ### Headerstudio v2: drei Seiteneinstiege
 
-Die drei Muster aus dem freigegebenen Studio sind lokale, statische WebP-Kacheln. Sie erscheinen nur hinter den Seiteneinstiegen; die globale Navigation und die Fußzeile bleiben unverändert.
+Die drei Muster aus dem freigegebenen Studio sind lokale, statische WebP-Kacheln. Sie erscheinen nur hinter den Seiteneinstiegen; die globale Navigation und die Fußzeile sind einfarbig tiefschwarz.
 
 | Einstieg | Farbe | Textur | Kachelgröße | Max. Deckkraft | Fokus / Reichweite |
 | --- | --- | --- | ---: | ---: | --- |
@@ -57,27 +57,20 @@ Die drei Muster aus dem freigegebenen Studio sind lokale, statische WebP-Kacheln
 
 Die Deckkraft ist gegenüber dem Studio reduziert, um Kontraste zu wahren. Die Mindesthöhe beträgt 253 px, bis 950 px 220 px und bis 690 px 192 px; bei längerem Inhalt wächst die Fläche. Boutique bleibt gestapelt, Journal und About sind ab 821 px zweispaltig und darunter gestapelt. Gemeinsame Seitenränder und die bestehenden Schriftfamilien bleiben erhalten. Bei erzwungenen Farben entfällt die Textur. Keine neuen CMS-Einstellungen. Das historische Guilloché-Modul bleibt im Quellcode, wird im Journal aber nicht mehr geladen.
 
-### Mikro-Tapisserie
+### Ruhiger Rahmen
 
-Die nahtlose Kachel misst 42 × 42 px und enthält 4 × 4 erhabene Quadrate. Die Fläche bleibt links ruhig und erhält nach rechts mehr Struktur.
-
-| Einsatz | SVG unter `public/ornaments/` | Deckkraft | Bis 760 px |
-| --- | --- | ---: | ---: |
-| Kopfzeile | micro-quartz.svg | 20 % | 14,4 % |
-| Fußzeile | micro-quartz.svg | 28 % | 28 % |
-
-Beide Muster liegen hinter dem Inhalt. Sie nehmen keine Klicks an und verschwinden bei erzwungenen Farben. Die CSS-Versionskennungen und Einbindungen geänderter Module in `app/site-response.ts` und `public/site-content.js` gemeinsam aktualisieren.
+Die globale Kopf- und Fußzeile der Besucherseiten sind einfarbig in Tiefschwarz (#111214), ohne Textur oder Relief. Wortmarke, Navigation, Kontraste, Abstände und responsive Breakpoints bleiben unverändert. Die Tapisserie bleibt ausschließlich im About-Seiteneinstieg gemäß Headerstudio. Die Verwaltung ist nicht betroffen.
 
 ## Aufbau und Interaktionen
 
 - **Flächen** laufen über die verfügbare Breite. Die gemeinsame Randvariable beträgt `clamp(20px,4%,96px)`. Der redaktionelle Abschnittsabstand beträgt `clamp(40px,6vw,104px)`. Komponenten können lokal abweichen. Die Breite des Inhaltscontainers entscheidet über die Anzahl der Uhrenkarten.
-- **Header** in Tiefschwarz mit dezenter Tapisserie und zweizeiliger Wortmarke. Auf allen Besucherseiten durchgehend über die volle verfügbare Breite im normalen Seitenfluss, ohne Außenabstand, Rahmen, Eckenradius oder Schatten. Auf der Startseite folgt direkt der Einstieg in die Boutique. Die Mindesthöhe beträgt 96 px, bis 940 px Breite 82 px und bis 760 px Breite 72 px. Der obere sichere Bildschirmrand kommt hinzu. Sichere seitliche Bildschirmränder werden in den Innenabständen berücksichtigt. Das geöffnete mobile Menü führt die schwarze Fläche über die volle Breite fort. Kein Suchfeld im Header. Suche und Filter bleiben in der Boutique. Die Hauptnavigation sitzt am Desktop mittig, die Anfrage rechts mit Platinkontur. Bis 940 px öffnet die Menütaste die vier Links. Escape, Fokuswechsel aus dem Header und Tippen außerhalb schließen die Liste. Ohne JavaScript bleiben die Links sichtbar.
+- **Header** in glattem Tiefschwarz ohne Tapisserie und mit zweizeiliger Wortmarke. Auf allen Besucherseiten durchgehend über die volle verfügbare Breite im normalen Seitenfluss, ohne Außenabstand, Rahmen, Eckenradius oder Schatten. Auf der Startseite folgt direkt der Einstieg in die Boutique. Die Mindesthöhe beträgt 96 px, bis 940 px Breite 82 px und bis 760 px Breite 72 px. Der obere sichere Bildschirmrand kommt hinzu. Sichere seitliche Bildschirmränder werden in den Innenabständen berücksichtigt. Das geöffnete mobile Menü führt die schwarze Fläche über die volle Breite fort. Kein Suchfeld im Header. Suche und Filter bleiben in der Boutique. Die Hauptnavigation sitzt am Desktop mittig, die Anfrage rechts mit Platinkontur. Bis 940 px öffnet die Menütaste die vier Links. Escape, Fokuswechsel aus dem Header und Tippen außerhalb schließen die Liste. Ohne JavaScript bleiben die Links sichtbar.
 - **DE/EN** verwendet eine platinfarbene Linie unter der aktiven Sprache. Die Bedienflächen messen mindestens 44 × 44 px. Bis 650 px Breite erscheint nur das aktuelle Kürzel, ein Tipp wechselt die Sprache. Die Ziele der Sprachlinks müssen von der allgemeinen Sprachanpassung ausgenommen bleiben. Pfad, Suchparameter und Sprungmarke erhalten.
 - **Einstieg** mit einer einzigen sichtbaren Hauptüberschrift aus `boutiqueTitle` und bis zu drei Hinweisen. Die Themenzeile bricht bei Bedarf um. Bis 65 rem steht sie unter der Überschrift, bis 48 rem stehen die Hinweise untereinander. Die Listenansicht richtet den Einstieg an der begrenzten Inhaltsbreite der Liste aus. Der Server liefert diese Texte bereits im HTML. Die früheren Hero-Motive und ihre Bedienelemente entfallen auch in der Vorschau. Die Originaldaten bleiben im CMS erhalten.
 - **Katalog** ist auf der Startseite bei `#uhren` eingebunden. Filter, aktive Auswahlen, Zurücksetzen, Sortierung und URL-Zustand bilden eine Einheit. Bis 640 px wechselt das Filterformular in einen Dialog. Die Markenleiste verwendet natives horizontales Scrollen.
 - **Produktkarte:** rahmenlose Galerie auf Papierweiß, Foto 4:5, keine Rundung oder Schatten. Merklistensymbol oben rechts und Buchsymbol oben links als warme, kreisförmige Overlays. Bildwahl als mittige, transparente Linien unter dem Foto. Die Listenansicht bleibt quadratisch mit separater Navigation. Eine offene Geschichte nutzt bei genügend Breite zwei Spalten, sonst den gesamten Rasterbereich.
 - **Produktdetail**: rahmenlose 4:5-Galerie mit maximal 36 rem. Auf dem PC ab 1200 px (sowie ab 1000 px bei weniger als 600 px Höhe) zweispaltiger Editorial Spread: Foto links, Inhalt rechts (1,15:1), 32–64 px Abstand, bis 76 rem Gesamtbreite. Beide Spalten beginnen auf einer Höhe und scrollen natürlich mit der Seite. Bei 720–1199 CSS-Pixeln und mindestens 600 px Fensterhöhe zweispaltiger Tablet-Spread: Foto links, Inhalt rechts (1,04:1), 24–44 px Abstand, bis 66 rem Gesamtbreite. Maßvolle, höhenbegrenzte Leitfoto-Breite, Titelgröße 2–2,8 rem, engere Abstände. Auf Tablets und PCs steht unter dem Leitfoto ein rahmenloser Contact Sheet mit den übrigen Aufnahmen in zwei 4:5-Spalten, 8 px Abstand horizontal und vertikal, einzelne letzte Aufnahme linksbündig in der ersten Rasterspalte; die rechte Spalte bleibt frei. Das aktuelle Leitfoto wird nicht dupliziert. Die Galerie scrollt mit der Seite. Tippen auf ein Detailfoto öffnet direkt die Originalansicht und kehrt beim Schließen zum selben Raster zurück. Das Raster gilt für alle Fenster ab 720 px bei mindestens 600 px Höhe sowie ab 1000 px unabhängig von der Fensterhöhe. Technische Daten nutzen auf Tablets und PCs feste 40/60-Spalten für Bezeichnung und Wert, damit längere Werte nicht einzelne Buchstaben der Bezeichnung umbrechen. Unter 720 px (sowie bis 999 px Breite bei weniger als 600 px Höhe) zeigt die einspaltige Smartphone-Komposition das große 4:5-Leitbild mit einer kompakten, mittigen 4:5-Vorschaubildreihe direkt darunter. Alle Fotos erscheinen in ihrer ursprünglichen Reihenfolge; fünf Fotos passen bei üblichen Smartphone-Breiten nebeneinander (5 px Abstand, Mindestbedienfläche 44 px, maximal 76 px breite Bilder). Bei mehr Fotos ist die Leiste horizontal scrollbar. Die aktive Auswahl erhält eine dezente 2 px starke Linie. Antippen wechselt das Leitbild, Swipe und Tastatur bleiben erhalten. Es folgen Marke, Modell, Referenz, Preis und Anfrage. Titelgröße 2–2,7 rem, 24 px Abstand zwischen Galerie und Inhalt. Fotos füllen die Fläche proportional vollständig aus; die im CMS gespeicherte Fokusposition wird berücksichtigt. In der Smartphone-Galerie und im Tablet-/PC-Raster bleibt der Bildzähler als zugängliche Ansage erhalten. Hover-Pfeile nur bei feinem Mauszeiger, auf jeder Aufnahme einheitlich über der Fotoebene; nach Verlassen des Fotos ausgeblendet, außer bei sichtbarem Tastaturfokus.  das gesamte Foto öffnet die Ansicht mit einem Tap. Die tiefschwarze Vollbildansicht zeigt immer das vollständige Original, unabhängig vom Format und Ausschnitt. Modellname zentral oben, dezente runde Zoom-/Schließen-Symbole, Vorschaubildleiste unten; Zoom mit dunklen Scrollleisten, Verschieben, Swipe, Tastatur und Rückkehr zum gewählten Bild.
-- **Abschluss der Startseite** Nach der Boutique mit dem Angebotshinweis folgt direkt die Fußzeile mit Mikro-Tapisserie. Im Menü bleiben About und Journal erreichbar. Der vollständige Text von Marc steht auf der About-Seite.
+- **Abschluss der Startseite** Nach der Boutique mit dem Angebotshinweis folgt direkt die einfarbig tiefschwarze Fußzeile. Im Menü bleiben About und Journal erreichbar. Der vollständige Text von Marc steht auf der About-Seite.
 - **Journal und About** verwenden die Überlagerungen aus ivory-noir.css. Die Regeln des Reading Room für das Journal stehen weiter unten. Das große About-Intro und die FAQ-Aufklappfelder behalten ihre Abstände. Einzelartikel haben eigene Metadaten und Links. Das Journal-Mosaik bleibt als Modul erhalten. Die Startseitenantwort von Version 104 entfernt die frühere Journal-Sektion.
 - **Anfragen und Verwaltung** verwenden die bestehenden Formulare, Statusmeldungen, Fotoauswahl und Validierung. Die Adminansicht besitzt ein eigenes Stylesheet in `app/admin/admin.css`. Vorschau, Veröffentlichung und Entwurf bleiben getrennt.
 
@@ -145,7 +138,7 @@ Zuerst `heritage-tokens.css` und der Inline-Stil aus `app/site-template.ts`. Es 
 5. ivory-noir.css, about-tapisserie.css, collection.css
 6. Im Journal und in Artikeln zusätzlich reading-room.css
 7. safari-edge.css
-8. masthead.css für die gemeinsame Navigation und die Tapisserie im Header. Für den Menüschalter lädt site-content.js das Modul header-menu.mjs.
+8. masthead.css für die gemeinsame Navigation mit einfarbig tiefschwarzem Header. Für den Menüschalter lädt site-content.js das Modul header-menu.mjs.
 9. header-studio.css für die drei Seiteneinstiege mit statischen WebP-Texturen.
 
 Die Besucherseiten verwenden `viewport-fit=cover` und `theme-color` in Tiefschwarz (`#111214`). Bei Unterstützung von `-webkit-touch-callout` und bis einschließlich 760 CSS-Pixeln Breite erhält der Dokumenthintergrund das Tiefschwarz der Fußzeile. Der Hauptbereich bleibt hell. Kopfzeile, Fußzeile und Seitenränder berücksichtigen die sicheren Abstände des Geräts. Bei breiteren Ansichten, auch im Querformat, greift diese zusätzliche CSS-Regel nicht. Die Farbe der nativen Browserleisten kann abweichen.

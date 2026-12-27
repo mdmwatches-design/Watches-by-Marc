@@ -67,9 +67,9 @@ try{
  // Verify real links, current language and preservation of the page and query.
  for(const lang of ['de','en']){
   const html=await (await expectStatus(hit('/about?lang='+lang+'&q=Omega'),200)).text();
-  assert(html.includes('href="/about-tapisserie.css?v=compact-language-1"'));checks++;
+  assert(html.includes('href="/about-tapisserie.css?v=plain-frame-1"'));checks++;
   const header=html.match(/<header class="tapisserie-header">([\s\S]*?)<\/header>/)[1];
-  assert(html.includes('href="/masthead.css?v=full-width-1"'));checks++;
+  assert(html.includes('href="/masthead.css?v=plain-frame-1"'));checks++;
   assert.equal((header.match(/class="maison-wordmark-name"/g)||[]).length,2);checks++;
   assert(!header.includes('<input'));checks++;
   assert(header.includes('aria-controls="primary-navigation"'));checks++;
@@ -155,7 +155,7 @@ try{
   assert(html.includes('src="/site-content.js?v=header-studio-1"'));checks+=4;
   assert.equal(html.includes('href="/header-studio.css?v=1"'),['/','/journal','/about'].includes(page));checks++;
   assert(html.includes('href="/responsive-shell.css?v=platin-2"'));
-  assert(html.includes('href="/ivory-noir.css?v=platin-2"'));checks+=2;
+  assert(html.includes('href="/ivory-noir.css?v=plain-frame-1"'));checks+=2;
   if(page==='/'){
    assert.match(html,/<main><div class="strip collection-intro"><h1 id="collection-title">[^<]+<\/h1>/);
    assert.equal((html.match(/<h1\b/g)||[]).length,1);
@@ -166,7 +166,7 @@ try{
    assert.match(html,/<a href="\/journal"/);
    checks+=7;
   }
-  assert.match(html,/href="\/masthead\.css\?v=full-width-1"/);
+  assert.match(html,/href="\/masthead\.css\?v=plain-frame-1"/);
   assert(html.includes('<meta name="theme-color" content="#111214">'));
   assert(html.includes('href="/safari-edge.css?v=platin-1"'));
   checks+=2;

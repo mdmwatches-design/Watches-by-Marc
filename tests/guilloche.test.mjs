@@ -33,8 +33,8 @@ test('Horizon starts at the top, fades at the sides and leaves legible platinum 
 test('Engraving cannot take focus or obscure interactions and is omitted in forced colours',()=>{
  const css=readFileSync(new URL('../public/ivory-noir.css',import.meta.url),'utf8');
  assert.match(css,/canvas\.wbm-engraving\s*\{[^}]*pointer-events:none/);
- assert.match(css,/@media\(forced-colors:active\)\s*\{\s*canvas\.wbm-engraving,body>footer::before \{display:none\}/);
- assert.match(css,/body>footer::before\s*\{[^}]*micro-quartz\.svg[^}]*opacity:\.28/);
+ assert.match(css,/@media\(forced-colors:active\)\s*\{\s*canvas\.wbm-engraving \{display:none\}/);
+ assert.doesNotMatch(css,/body>footer::before|micro-quartz\.svg/);
  assert.doesNotThrow(()=>mountGuilloche(null,AbortSignal.abort()));
 });
 

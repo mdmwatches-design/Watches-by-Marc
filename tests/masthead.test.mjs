@@ -30,7 +30,7 @@ test('mobile language target is exempt from rewriting ordinary same-language lin
  }
 });
 
-test('visitor masthead occupies the full width in normal flow with safe-area padding and restrained relief',()=>{
+test('visitor masthead occupies the full width in normal flow with safe-area padding and no ornamental relief',()=>{
  const css=readFileSync(new URL('../public/masthead.css',import.meta.url),'utf8');
  const header=css.match(/body>header\.tapisserie-header\s*\{([^}]+)\}/)[1];
  assert.match(header,/position:relative/);
@@ -39,9 +39,8 @@ test('visitor masthead occupies the full width in normal flow with safe-area pad
  assert.match(header,/padding:var\(--mast-safe-top\) max\(var\(--mast-pad\),var\(--mast-safe-right\)\) 0 max\(var\(--mast-pad\),var\(--mast-safe-left\)\)/);
  assert.match(header,/border:0;border-radius:0/);
  assert.match(header,/box-shadow:none/);
- assert.match(header,/--motif-opacity:\.20;/);
- assert.match(css,/body>header\.tapisserie-header::before\s*\{opacity:var\(--motif-opacity\)\}/);
- assert.match(css,/@media \(max-width:760px\)\s*\{[^}]*\}[^}]*--motif-opacity:\.144/);
+ assert.match(header,/background:var\(--color-header-background\)/);
+ assert.doesNotMatch(css,/--motif-opacity|--motif-fade/);
  assert.doesNotMatch(css,/\.cinematic-hero|--mast-edge|--mast-y|margin-block:0 calc\(-1/);
  assert.match(css,/\.menu-open nav\s*\{[^}]*border-radius:0;/);
 });

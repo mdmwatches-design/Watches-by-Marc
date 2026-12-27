@@ -1,5 +1,10 @@
 # Entwicklung von Watches by Marc
 
+## 27. Dezember 2026 · Version 160 · Ruhiger Rahmen
+
+- Tapisserie-Relief ausschließlich aus der gemeinsamen Besucher-Kopf- und Fußzeile entfernt. Beide bleiben tiefschwarz (#111214); die drei Headerstudio-Seiteneinstiege, Wortmarke, Navigation, Produktkarten und CMS bleiben unverändert.
+- 171 Einzeltests, Typprüfung, Produktionsbuild und 380 CMS-Integrationsprüfungen erfolgreich. Sites-Quellstand `558e4cc3b1ddae30c546a7d90376e4fe673bb2dc`.
+
 ## 27. Dezember 2026 · Version 159 · Headerstudio
 
 - Drei neue Seiteneinstiege: Boutique in Elfenbein mit Leinen, Journal in Anthrazit mit Horizontalschliff, About in Tiefschwarz mit Tapisserie.
