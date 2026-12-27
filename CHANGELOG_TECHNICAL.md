@@ -92,3 +92,7 @@ PC-Detailseiten zeigen das 4:5-Leitfoto und die übrigen Originalaufnahmen als r
 ## Version 157 · Linksbündiger Galerieabschluss
 
 Bei gerader Gesamtanzahl der Produktfotos bleibt das letzte einzelne Detailfoto unter dem Leitbild auf PC und Tablet linksbündig in der ersten Rasterspalte. Die zweite Spalte bleibt frei. 4:5, 8 px Abstand, Reihenfolge, Fotoausschnitte, Smartphone-Reihe und Interaktionen bleiben unverändert.
+
+## Version 158 · Hover-Pfeile in der Boutique
+
+In der Kartenansicht erscheinen die Bildpfeile nur bei Maus-Hover der jeweiligen Karte oder sichtbarem Tastaturfokus. Ein Mausklick auf einen Pfeil oder ein anderes Bedienelement hält sie nach Verlassen der Karte nicht sichtbar. 180-ms-Überblendung, Touch-/Swipe-Verhalten, Linienpagination, Listenansicht, Produktseiten und CMS unverändert.

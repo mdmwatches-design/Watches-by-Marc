@@ -484,7 +484,7 @@ html:has(dialog.watch-lightbox[open]),html:has(dialog.catalog-filter-dialog[open
  .catalog-grid[data-view=gallery] .wb-card .watch-gallery-nav .gallery-arrow{
   display:grid;pointer-events:none;transition:opacity 180ms ease;
  }
- .catalog-grid[data-view=gallery] .wb-card:is(:hover,:focus-within) .watch-gallery-nav .gallery-arrow{opacity:1;pointer-events:auto}
+ .catalog-grid[data-view=gallery] .wb-card:is(:hover,:has(:focus-visible)) .watch-gallery-nav .gallery-arrow{opacity:1;pointer-events:auto}
  .catalog-grid[data-view] .wb-card .product-identity h3 a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 }
 @media(prefers-reduced-motion:reduce){

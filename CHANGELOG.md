@@ -1,5 +1,11 @@
 # Entwicklung von Watches by Marc
 
+## 27. Dezember 2026 · Version 158 · Hover-Pfeile in der Boutique
+
+- Die Pfeile der Produktkarten erscheinen nur bei Hover der jeweiligen Karte oder sichtbarem Tastaturfokus. Nach dem Bildwechsel und Verlassen der Karte verschwinden sie; Touch/Swipe, Linienpagination, übrige Kartenfunktionen, Listen- und Detailansichten bleiben unverändert.
+- 171 Modultests, 368 CMS-Integrationsprüfungen, Typprüfung und Produktionsbuild bestanden. Live-Chrome bei 1363 × 936 CSS-Pixeln: DE Breitling, Omega, IWC mit Hover/Wechsel und verborgenem Ruhezustand; EN Breitling Hover und Tastaturfokus; übrige Karten im Ruhezustand ohne Pfeile. Kein separater physischer Geräte- oder Safari-Test.
+- Privat aktivierte Sites-Version 158; Quellstand `adbd4513e2ce6934177743c3b85b8767a5a87ed5`.
+
 ## 27. Dezember 2026 · Version 157 · Linksbündiger Galerieabschluss
 
 - Bei gerader Gesamtanzahl der Produktfotos (Leitbild plus ungerade Anzahl weiterer Fotos) steht das letzte einzelne Detailfoto auf PC und Tablet linksbündig in der ersten Rasterspalte. Die übrigen Bildabstände, 4:5-Formate, Smartphone-Reihe und Interaktionen bleiben unverändert.
