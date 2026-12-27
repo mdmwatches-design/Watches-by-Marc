@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 158
+# Watches by Marc · Gestaltung der Version 159
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -26,7 +26,10 @@ Die Farbrollen von „Frankfurter Zeit“ stehen in `public/heritage-tokens.css`
 | Kopfzeile, Fußzeile und Journaltitel | Tiefschwarz #111214 |
 | Unterzeile auf Tiefschwarz | #E7E6DB |
 | Schrift auf Schwarz | Elfenbein #F9F6EF |
-| About-Seitenkopf, Anfrage-Einstieg und Auswahlflächen | Mineralgrau #E7E9E8 |
+| Anfrage-Einstieg und Auswahlflächen | Mineralgrau #E7E9E8 |
+| Boutique-Seiteneinstieg | Elfenbein #F9F6EF |
+| Journal-Seiteneinstieg | Anthrazit #242323 |
+| About-Seiteneinstieg | Tiefschwarz #111214 |
 | Boutique, Neuheiten und Leseflächen | Papierweiß #F7F6F2 |
 | Karten, Galeriebedienung, Suchfläche und Eingabefelder | Porzellan #FDFCF9 |
 | Überschriften, Modellnamen, primäre Aktion | Anthrazit #242323 |
@@ -42,11 +45,17 @@ Die Farbrollen von „Frankfurter Zeit“ stehen in `public/heritage-tokens.css`
 
 Platin auf Tiefschwarz erreicht rechnerisch 12,28 zu 1. Graphit auf Papier erreicht 6,77 zu 1 und auf Mineralgrau 6,00 zu 1. Diese Werte gelten für die Vollfarben. Interaktive Zustände zusätzlich durch Linien, Form oder Beschriftung markieren. Uhrenfotos behalten ihre Originalfarben.
 
-### Guilloché „Horizont“
+### Headerstudio v2: drei Seiteneinstiege
 
-Die Gravur erscheint ausschließlich hinter der Überschrift des Journals. Der Bogen kommt ausschließlich von oben. Je Ring folgen 64 gewölbte Facetten aufeinander. Benachbarte Ringe sind um eine halbe Facette versetzt. Der Mittelpunkt liegt bei 49 % der Breite und 24 % der Höhe über dem oberen Rand. Die Mustergröße beträgt 87 %, die Deckkraft maximal 57,6 %, die Weichheit 59 %. Der Bogen läuft über 64 % der Höhe aus, bis 790 px Abschnittsbreite über rund 55 %.
+Die drei Muster aus dem freigegebenen Studio sind lokale, statische WebP-Kacheln. Sie erscheinen nur hinter den Seiteneinstiegen; die globale Navigation und die Fußzeile bleiben unverändert.
 
-`public/guilloche.mjs` zeichnet das Relief in kurzen Schritten auf ein dekoratives Canvas. Es berücksichtigt die Größe des Abschnitts und nimmt die Helligkeit ab der ersten Textzeile weiter zurück. Beim Wechsel der Breite wird neu gezeichnet. Die Gravur bleibt statisch. Der Text behält seinen Platz, auch wenn Canvas nicht verfügbar ist.
+| Einstieg | Farbe | Textur | Kachelgröße | Max. Deckkraft | Fokus / Reichweite |
+| --- | --- | --- | ---: | ---: | --- |
+| Boutique | #F9F6EF | Leinen | 120 px | 32 % | 36 % / 54 % |
+| If you would ask me | #242323 | Horizontalschliff | 252 px | 24 % | 48 % / 54 % |
+| About | #111214 | Tapisserie | 151,2 px | 28 % | 91 % / 69 % |
+
+Die Deckkraft ist gegenüber dem Studio reduziert, um Kontraste zu wahren. Die Mindesthöhe beträgt 253 px, bis 950 px 220 px und bis 690 px 192 px; bei längerem Inhalt wächst die Fläche. Boutique bleibt gestapelt, Journal und About sind ab 821 px zweispaltig und darunter gestapelt. Gemeinsame Seitenränder und die bestehenden Schriftfamilien bleiben erhalten. Bei erzwungenen Farben entfällt die Textur. Keine neuen CMS-Einstellungen. Das historische Guilloché-Modul bleibt im Quellcode, wird im Journal aber nicht mehr geladen.
 
 ### Mikro-Tapisserie
 
@@ -56,7 +65,6 @@ Die nahtlose Kachel misst 42 × 42 px und enthält 4 × 4 erhabene Quadrate. Die
 | --- | --- | ---: | ---: |
 | Kopfzeile | micro-quartz.svg | 20 % | 14,4 % |
 | Fußzeile | micro-quartz.svg | 28 % | 28 % |
-| About-Seitenkopf, Verlauf ab 40 % der Breite | micro-stone.svg | 51 % | 26 % |
 
 Beide Muster liegen hinter dem Inhalt. Sie nehmen keine Klicks an und verschwinden bei erzwungenen Farben. Die CSS-Versionskennungen und Einbindungen geänderter Module in `app/site-response.ts` und `public/site-content.js` gemeinsam aktualisieren.
 
@@ -109,7 +117,7 @@ Bis einschließlich 640 px Fensterbreite gilt das mobile Raster: ab 288 px verf�
 
 ### Reading Room · Variante A
 
-Die Journalübersicht beginnt unter der Navigation mit der Überschrift und Einleitung auf Tiefschwarz mit Guilloché. Die Akzentwörter erscheinen in Platin. Darunter folgen auf Papierweiß die Zeile mit Rubrik, Suche und Leseliste sowie die Beiträge. Der Lesebereich und Einzelartikel verwenden Anthrazit und Graphit. Das CMS bestimmt den Wortlaut. Die Textstile in Libre Caslon Display und DM Sans bleiben erhalten.
+Die Journalübersicht beginnt unter der Navigation mit der Überschrift und Einleitung auf Anthrazit mit Horizontalschliff. Die Akzentwörter erscheinen in Platin. Darunter folgen auf Papierweiß die Zeile mit Rubrik, Suche und Leseliste sowie die Beiträge. Der Lesebereich und Einzelartikel verwenden Anthrazit und Graphit. Das CMS bestimmt den Wortlaut. Die Textstile in Libre Caslon Display und DM Sans bleiben erhalten.
 
 Der neueste Beitrag steht links mit großem Foto und rechts mit Rubrik, Überschrift, Einstieg und Leselink. Der Wechsel erfolgt manuell per Pfeil, Tastatur oder Wischbewegung. Die übrigen Beiträge stehen darunter. Bei aktiver Suche, Themenwahl oder Leseliste erscheinen nur Treffer ohne doppelten Leitartikel. Bei höchstens 730 px Innenbreite steht der Text unter dem Titelbild. Die weiteren Beiträge wechseln bei 950 px auf zwei, bei 510 px auf eine Spalte.
 
@@ -138,6 +146,7 @@ Zuerst `heritage-tokens.css` und der Inline-Stil aus `app/site-template.ts`. Es 
 6. Im Journal und in Artikeln zusätzlich reading-room.css
 7. safari-edge.css
 8. masthead.css für die gemeinsame Navigation und die Tapisserie im Header. Für den Menüschalter lädt site-content.js das Modul header-menu.mjs.
+9. header-studio.css für die drei Seiteneinstiege mit statischen WebP-Texturen.
 
 Die Besucherseiten verwenden `viewport-fit=cover` und `theme-color` in Tiefschwarz (`#111214`). Bei Unterstützung von `-webkit-touch-callout` und bis einschließlich 760 CSS-Pixeln Breite erhält der Dokumenthintergrund das Tiefschwarz der Fußzeile. Der Hauptbereich bleibt hell. Kopfzeile, Fußzeile und Seitenränder berücksichtigen die sicheren Abstände des Geräts. Bei breiteren Ansichten, auch im Querformat, greift diese zusätzliche CSS-Regel nicht. Die Farbe der nativen Browserleisten kann abweichen.
 

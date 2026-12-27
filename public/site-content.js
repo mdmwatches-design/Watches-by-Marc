@@ -29,14 +29,6 @@ showroom=mountCatalog({section:$('#uhren'),entries:c.watches,settings:c.settings
 }
 if(page==='journal'){document.title='If you would ask me — '+c.settings.brand;if(preview)document.body.insertAdjacentHTML('afterbegin','<aside class="preview-banner">Entwurfsvorschau · <a href="/admin">Zur Verwaltung ↗</a></aside>')}
 const journal=page==='journal'?mountJournal({section:$('#journal'),entries:c.articles,archive:true,preview,settings:c.settings}):null;
-const dial=journal?$('.rr-titleband'):null;
-if(dial){
- const controller=new AbortController();
- window.addEventListener('pagehide',event=>{if(!event.persisted)controller.abort()});
- // Decorative and deferred. Navigation, search and cards work independently.
- import('./guilloche.mjs?v=platin-1').then(({mountGuilloche})=>mountGuilloche(dial,controller.signal)).catch(()=>{});
-}
-
 const badge=e=>e.status==='sold'?'VERKAUFT':e.status==='reserved'?'RESERVIERT':e.condition==='nos'?'NEW OLD STOCK':'PRE-OWNED';
 const dialog=$('#detail');const body=$('#modal-content');let lastFocus=null;let currentPhoto=0;let photos=[];let startX=0,startY=0;
 function close(){dialog.close();lastFocus?.focus()}$('.close').onclick=close;dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()});dialog.addEventListener('close',()=>{dialog.onscroll=null;dialog.querySelector('.read-progress')?.remove()});

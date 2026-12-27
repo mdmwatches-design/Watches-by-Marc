@@ -152,7 +152,8 @@ try{
   const settings=JSON.parse(html.match(/<script id="site-data" type="application\/json">(.*?)<\/script>/s)[1]).content.settings;
   assert(!Object.keys({...settings,...settings.pageCopy}).some(k=>k.startsWith('hero')));
   assert.equal(html.includes('href="/reading-room.css?v=platin-1"'),page.startsWith('/journal'));
-  assert(html.includes('src="/site-content.js?v=desktop-sheet-1"'));checks+=4;
+  assert(html.includes('src="/site-content.js?v=header-studio-1"'));checks+=4;
+  assert.equal(html.includes('href="/header-studio.css?v=1"'),['/','/journal','/about'].includes(page));checks++;
   assert(html.includes('href="/responsive-shell.css?v=platin-2"'));
   assert(html.includes('href="/ivory-noir.css?v=platin-2"'));checks+=2;
   if(page==='/'){

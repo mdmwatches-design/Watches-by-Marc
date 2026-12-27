@@ -1,5 +1,11 @@
 # Entwicklung von Watches by Marc
 
+## 27. Dezember 2026 · Version 159 · Headerstudio
+
+- Drei neue Seiteneinstiege: Boutique in Elfenbein mit Leinen, Journal in Anthrazit mit Horizontalschliff, About in Tiefschwarz mit Tapisserie.
+- Dezenter als die Studio-Vorgabe; responsive Mindesthöhen, flexible Texthöhen, statische lokale Texturen ohne Canvas-Laufzeit. Globaler Header, Footer, Produktkarten, Produktseiten und CMS unverändert.
+- 171 Einzeltests, TypeScript, Build und 380 CMS-Integrationstests erfolgreich; privat aktivierter Quellstand `986bf420b7cc7afa7ab38f617676fa4cde2911d1`.
+
 ## 27. Dezember 2026 · Version 158 · Hover-Pfeile in der Boutique
 
 - Die Pfeile der Produktkarten erscheinen nur bei Hover der jeweiligen Karte oder sichtbarem Tastaturfokus. Nach dem Bildwechsel und Verlassen der Karte verschwinden sie; Touch/Swipe, Linienpagination, übrige Kartenfunktionen, Listen- und Detailansichten bleiben unverändert.
