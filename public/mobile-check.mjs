@@ -126,6 +126,7 @@ async function measure(){
      if(visible.length!==tiles.length-1||visible.some(b=>b.getAttribute('aria-pressed')==='true'))issues.add('Detailraster: Fotorauswahl fehlerhaft');
      if(boxes.some(b=>Math.abs(b.width-(rail.clientWidth-8)/2)>2||Math.abs(b.width-b.height*.8)>1||b.width<44))issues.add('Detailraster: Fotoraster fehlerhaft');
      if(boxes.some(b=>b.left<photo.left-1||b.right>photo.right+1||b.top<photo.bottom-1))issues.add('Detailseite: Foto außerhalb des Rasters');
+     if(boxes.length%2===1&&Math.abs(boxes.at(-1).left-rail.getBoundingClientRect().left)>1)issues.add('Detailraster: Letztes Foto nicht linksbündig');
     }
    }
   }

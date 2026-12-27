@@ -88,3 +88,7 @@ Die kompakte 4:5-Vorschaubildreihe liegt direkt unter dem Hauptbild (5 px Abstan
 ## Version 156 · Desktop-Galerie und Hover
 
 PC-Detailseiten zeigen das 4:5-Leitfoto und die übrigen Originalaufnahmen als rahmenloses zweispaltiges Raster (8 px Abstand) links neben den Produktinformationen. Der aktuelle Bildindex wird nicht dupliziert. Die Pfeile überlagern jede Aufnahme unabhängig vom Scrollindex; Mausklick-Fokus hält sie nicht sichtbar, Tastaturfokus bleibt erkennbar. Smartphone-Reihe, Fotos, Daten und CMS unverändert.
+
+## Version 157 · Linksbündiger Galerieabschluss
+
+Bei gerader Gesamtanzahl der Produktfotos bleibt das letzte einzelne Detailfoto unter dem Leitbild auf PC und Tablet linksbündig in der ersten Rasterspalte. Die zweite Spalte bleibt frei. 4:5, 8 px Abstand, Reihenfolge, Fotoausschnitte, Smartphone-Reihe und Interaktionen bleiben unverändert.

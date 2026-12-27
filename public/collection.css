@@ -203,12 +203,12 @@
 
 /* Responsive contact sheet: the current lead photograph is not repeated in the
    grid. Alternate photos keep their natural ordering and open the original
-   directly; an odd last tile stays centered, never stretched. */
+   directly; an odd last tile stays left-aligned, never stretched. */
 @media(min-width:720px) and (min-height:600px), (min-width:1000px){
  .watch-detail.wb-portrait .detail-gallery-slot{position:static;top:auto}
  .watch-detail.wb-portrait .detail-contact-sheet{display:block;position:relative;margin:8px 0 0;padding:0}
  .watch-detail.wb-portrait .watch-gallery-nav.detail-contact-sheet .watch-dots{
-  display:flex;flex-flow:row wrap;justify-content:center;align-items:start;gap:8px;
+  display:flex;flex-flow:row wrap;justify-content:flex-start;align-items:start;gap:8px;
   width:100%;max-width:none;padding:0;margin:0;overflow:visible;
  }
  .watch-detail.wb-portrait .watch-gallery-nav.detail-contact-sheet .watch-dots button{

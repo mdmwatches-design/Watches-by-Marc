@@ -1,5 +1,11 @@
 # Entwicklung von Watches by Marc
 
+## 27. Dezember 2026 · Version 157 · Linksbündiger Galerieabschluss
+
+- Bei gerader Gesamtanzahl der Produktfotos (Leitbild plus ungerade Anzahl weiterer Fotos) steht das letzte einzelne Detailfoto auf PC und Tablet linksbündig in der ersten Rasterspalte. Die übrigen Bildabstände, 4:5-Formate, Smartphone-Reihe und Interaktionen bleiben unverändert.
+- 170 Modultests, 368 CMS-Integrationsprüfungen, Typprüfung und Produktionsbuild bestanden. Live-Chrome bei 1363 × 936 CSS-Pixeln: Breitling mit vier Bildern, Detailraster 284 × 355 px, letzte Kachel pixelgenau linksbündig; visuell bestätigt. Keine physischen Geräte oder separater Tablet-Browser-Test.
+- Privat aktivierte Sites-Version 157; Quellstand `de5b0dd0c4ff6fd11da9b1c8c8efc408d8a0e2f3`.
+
 ## 27. Dezember 2026 · Version 156 · Editorial Desktop-Galerie und Hover
 
 - Desktop-Produktseiten übernehmen das Tablet-Bildraster: 4:5-Leitbild, übrige Fotos zweispaltig darunter, Produktinformationen rechts. Smartphone-Galerie bleibt unverändert.
