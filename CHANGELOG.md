@@ -1,5 +1,12 @@
 # Entwicklung von Watches by Marc
 
+## 27. Dezember 2026 · Version 156 · Editorial Desktop-Galerie und Hover
+
+- Desktop-Produktseiten übernehmen das Tablet-Bildraster: 4:5-Leitbild, übrige Fotos zweispaltig darunter, Produktinformationen rechts. Smartphone-Galerie bleibt unverändert.
+- Pfeile am Hauptbild und in der Vollbildgalerie erscheinen bei Maus-Hover oder sichtbarem Tastaturfokus; kein dauerhaftes Einblenden nach Mausklick. Einheitliche Ebenen und 180-ms-Animation.
+- Prüfungen: 170 Modultests, 368 CMS-Integrationsprüfungen, Typecheck, Produktionsbuild; lokale DOM-/Routing-Prüfungen DE/EN. Live-Chrome bei 1363 × 936 CSS-Pixeln: alle fünf Bilder, Hover ein/aus, zyklischer Wechsel, Detailraster und direktes Öffnen des fünften Bildes sowie Rückkehr geprüft. Keine physischen Geräte getestet.
+- Privat aktivierte Sites-Version 156; Quellstand `258cb2d8f9af1f67b397409412c65c1f2bbe0400`.
+
 ## 26. Dezember 2026 · Version 155 · Klassische Smartphone-Galerie
 
 Unterhalb des 4:5-Leitbilds und vor den Produktinformationen steht eine kompakte, mittige Reihe aller 4:5-Vorschaubilder (5 px Abstand, mindestens 44 px Bedienfläche, maximal 76 px Breite). Die aktive Auswahl ist dezent unterstrichen; Antippen wechselt das Hauptbild, Swipe und Originalansicht bleiben erhalten. Der Bildzähler ist nur assistiv sichtbar. Bei mehr Bildern ist die Leiste horizontal scrollbar. Tablet und Desktop bleiben unverändert, ebenso Produktdaten, Medien, CMS und Zugriffsrechte.

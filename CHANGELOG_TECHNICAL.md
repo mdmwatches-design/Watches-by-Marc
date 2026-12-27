@@ -84,3 +84,7 @@ Smartphone-Detailseite: 4:5-Leitfoto mit wischbarer Bildfolge und 44-px-Bedienfl
 ## Version 155 · Klassische Smartphone-Galerie
 
 Die kompakte 4:5-Vorschaubildreihe liegt direkt unter dem Hauptbild (5 px Abstand, mindestens 44 px große Bedienelemente, dezente aktive Unterstreichung). Alle Fotos bleiben in ihrer Reihenfolge und der Bildzähler ist nur assistiv sichtbar. Auswahl wechselt das Hauptbild, welches weiterhin die Originalansicht öffnet. Tablet-Raster und Desktop unverändert; die nach dem Angebot platzierte mobile Sondergalerie entfällt.
+
+## Version 156 · Desktop-Galerie und Hover
+
+PC-Detailseiten zeigen das 4:5-Leitfoto und die übrigen Originalaufnahmen als rahmenloses zweispaltiges Raster (8 px Abstand) links neben den Produktinformationen. Der aktuelle Bildindex wird nicht dupliziert. Die Pfeile überlagern jede Aufnahme unabhängig vom Scrollindex; Mausklick-Fokus hält sie nicht sichtbar, Tastaturfokus bleibt erkennbar. Smartphone-Reihe, Fotos, Daten und CMS unverändert.

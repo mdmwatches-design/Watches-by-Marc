@@ -101,14 +101,15 @@ async function measure(){
   if(!photo||!photo.width||Math.abs(photo.width-photo.height*4/5)>1)issues.add('Detailfoto nicht 4:5');
   if(photo&&nav&&nav.top<photo.bottom-1)issues.add('Detailnavigation überlappt Foto');
   if(photo&&photo.width>width+1)issues.add('Detailfoto zu breit');
-  if(win.innerWidth>=720&&win.innerWidth<=1199&&win.innerHeight>=600){
+  const contact=win.matchMedia('(min-width:720px) and (min-height:600px), (min-width:1000px)').matches;
+  if(contact){
    const content=detail.querySelector('.detail-content-column')?.getBoundingClientRect();
    const gallery=detail.querySelector('.detail-gallery-slot')?.getBoundingClientRect();
-   if(!content||!gallery||content.left<gallery.right+16||Math.abs(content.top-gallery.top)>2)issues.add('Tablet: Foto und Text nicht nebeneinander');
-   if(content&&content.width<240)issues.add('Tablet: Textspalte zu schmal');
+   if(!content||!gallery||content.left<gallery.right+16||Math.abs(content.top-gallery.top)>2)issues.add('Detailseite: Foto und Text nicht nebeneinander');
+   if(content&&content.width<240)issues.add('Detailseite: Textspalte zu schmal');
   }
   const phone=win.matchMedia('(max-width:719px), (max-width:999px) and (max-height:599px)').matches;
-  if(phone||win.matchMedia('(min-width:720px) and (max-width:1199px) and (min-height:600px), (min-width:1200px) and (max-width:1439px) and (min-height:600px) and (hover:none) and (pointer:coarse)').matches){
+  if(phone||contact){
    const rail=detail.querySelector('.detail-contact-sheet .watch-dots');
    if(rail){
     const tiles=[...rail.querySelectorAll('button')],visible=tiles.filter(b=>win.getComputedStyle(b).display!=='none');
@@ -124,7 +125,7 @@ async function measure(){
     }else{
      if(visible.length!==tiles.length-1||visible.some(b=>b.getAttribute('aria-pressed')==='true'))issues.add('Detailraster: Fotorauswahl fehlerhaft');
      if(boxes.some(b=>Math.abs(b.width-(rail.clientWidth-8)/2)>2||Math.abs(b.width-b.height*.8)>1||b.width<44))issues.add('Detailraster: Fotoraster fehlerhaft');
-     if(boxes.some(b=>b.left<photo.left-1||b.right>photo.right+1||b.top<photo.bottom-1))issues.add('Tablet: Foto außerhalb des Rasters');
+     if(boxes.some(b=>b.left<photo.left-1||b.right>photo.right+1||b.top<photo.bottom-1))issues.add('Detailseite: Foto außerhalb des Rasters');
     }
    }
   }

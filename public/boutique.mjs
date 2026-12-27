@@ -18,7 +18,7 @@ const note=b=>`${icon(b.type)}<div><h3>${esc(b.label)}</h3><p>${esc(b.descriptio
 let serial=0;
 export const tabletPhotoGridQuery='(min-width:720px) and (max-width:1199px) and (min-height:600px), (min-width:1200px) and (max-width:1439px) and (min-height:600px) and (hover:none) and (pointer:coarse)';
 export const phonePhotoGridQuery='(max-width:719px), (max-width:999px) and (max-height:599px)';
-export const contactPhotoGridQuery=tabletPhotoGridQuery;
+export const contactPhotoGridQuery='(min-width:720px) and (min-height:600px), (min-width:1000px)';
 // Native horizontal scrolling provides touch momentum and allows vertical page scrolling.
 export function createGallery(e,{large=false,fill=false,onEnlarge=null,initial=0}={}){
  const photos=productPhotos(e),uid='watch-gallery-'+(++serial),root=document.createElement('div');root.className='watch-gallery'+(large?' large':'');root.dataset.gallery=uid;
