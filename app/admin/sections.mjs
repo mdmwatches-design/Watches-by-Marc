@@ -10,7 +10,7 @@ export const pages={
 };
 export const copyKeys={
  global:['logoFirstLine','logoSecondLine','logoDescriptor','headerNote','navBoutique','navJournal','navAbout','navInquiries'],
- hero:['boutiqueTitle','stripOne','stripTwo','stripThree'],
+ hero:['boutiqueTitle','stripOne','stripTwo','stripThree','stripFour'],
  boutique:['boutiqueDiscovery','boutiqueSearch','boutiquePlaceholder','boutiqueEmpty'],
  journal:['journalKicker','journalTitle','journalIntro','journalRead','journalSearch','journalPlaceholder','journalEmpty','journalNoResults'],
  about:['aboutKicker','aboutPageTitle','aboutStoryTitle','aboutMotivationTitle','aboutMotivationText','aboutSelectionTitle','aboutSelectionText','contactAction'],

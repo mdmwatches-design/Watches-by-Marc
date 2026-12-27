@@ -1,9 +1,9 @@
 import {accentHeading} from './editorial-accent.mjs';
 import {mountJournalHome} from './journal-home.mjs';
-import {siteCopy} from './site-copy.mjs';
+import {siteCopy} from './site-copy.mjs?v=header-studio-2';
 import {escapeHTML as esc} from './article-template.mjs';
 import {newestArticles} from './journal-data.mjs';
-import {storageKey,uid,words,icon,savedIds,toggleSaved,topics,selection,featured,grid} from './reading-room.mjs';
+import {storageKey,uid,words,icon,savedIds,toggleSaved,topics,selection,featured,grid} from './reading-room.mjs?v=header-studio-2';
 
 function mountJournal({section,entries,archive=false,preview=false,settings={}}){
   if(!archive)return mountJournalHome({section,entries,settings,preview});
@@ -15,10 +15,10 @@ function mountJournal({section,entries,archive=false,preview=false,settings={}})
   const resetState=()=>({q:'',topic:'',saved:false,lead:''});
   let state=resetState(),view,origin=null,blockClick=0;
   section.classList.add('journal','journal-page','reading-room');
-  section.innerHTML=`<div class="rr-titleband"><div class="rr-wrap"><div class="rr-mast"><h1>${accentHeading(copy.journalTitle,'journalTitle')}</h1><p>${esc(copy.journalIntro)}</p></div></div></div>
+  section.innerHTML=`<div class="rr-titleband"><div class="rr-wrap"><div class="rr-mast">${copy.journalKicker.trim()?`<p class="studio-kicker">${esc(copy.journalKicker)}</p>`:''}<h1>${accentHeading(copy.journalTitle,'journalTitle')}</h1><p class="studio-lead">${esc(copy.journalIntro)}</p></div></div></div>
   <div class="rr-wrap">
     <div class="rr-toolbar">
-      <span class="rr-kicker">${esc(copy.journalKicker)}</span>
+      <span class="rr-kicker studio-archive-label">${w.allArticles}</span>
       <div class="rr-tools">
         <button type="button" data-search aria-expanded="false" aria-controls="rr-search" aria-label="${esc(copy.journalSearch)}">${icon('search')}<span>${w.search}</span></button>
         <button type="button" data-saved aria-pressed="false" aria-label="${w.saved}">${icon('save')}<span>${w.saved}</span><small></small></button>
@@ -29,6 +29,7 @@ function mountJournal({section,entries,archive=false,preview=false,settings={}})
       <div><input id="article-search" name="q" type="search" autocomplete="off" placeholder="${esc(copy.journalPlaceholder)}" aria-controls="article-results">
       <button type="button" data-clear-search aria-label="${w.clear}">${icon('close')}</button></div>
     </form>
+    <h2 class="studio-journal-heading">${w.fromJournal}</h2>
     <div class="rr-feature"></div>
     <div class="rr-section">
       <h2 id="rr-heading"></h2>
@@ -59,6 +60,7 @@ function mountJournal({section,entries,archive=false,preview=false,settings={}})
     view=selection(ordered,state,ids);
     cover.innerHTML=featured(view,ctx);
     cover.hidden=!view.lead;
+    get('.studio-journal-heading').hidden=!view.lead;
     list.innerHTML=grid(view,ctx);
     filter.setAttribute('aria-pressed',String(state.saved));
     filter.querySelector('small').textContent=savedCount||'';
@@ -69,7 +71,7 @@ function mountJournal({section,entries,archive=false,preview=false,settings={}})
     for(const b of topicsBar.querySelectorAll('button')){
       b.setAttribute('aria-pressed',String(state.topic===(groups[Number(b.dataset.topic)-1]||'')));
     }
-    get('#rr-heading').textContent=state.saved?w.saved:view.filtered?w.results:w.more;
+    get('#rr-heading').textContent=state.saved?w.saved:view.filtered?w.results:view.lead?w.more:w.fromJournal;
     status.classList.toggle('rr-sr',!view.filtered);
     status.textContent=view.filtered?`${view.count} ${view.count===1?w.one:w.many}`:
       view.lead?`${view.index+1} / ${view.count} · ${view.lead.title}`:'';

@@ -1,5 +1,11 @@
 # Entwicklung von Watches by Marc
 
+## 27. Dezember 2026 · Version 162 · Headerstudio Screenshot-Feinschliff
+
+- Rubriken mit feiner Linie, Boutique-Hinweise mit drei filigranen Symbolen, Journal-Begleittext und Abschnittsüberschriften, About-Rubrik und gestapelte erste Geschichte entsprechend den drei Screenshots ergänzt. Vollständige Artikel und About-Texte, Produktdaten und globale Kopf-/Fußzeile erhalten. Die bekannten alten Rubriktexte werden ohne Datenbankänderung durch die freigegebenen neuen Texte ersetzt; weitere CMS-Änderungen bleiben möglich.
+- 173 Modultests, TypeScript, Produktionsbuild und 380 CMS-Integrationsprüfungen bestanden. Drei Einstiege in Desktop-Chrome visuell geprüft; fünf Produktkarten in Deutsch und Englisch vorhanden. Keine physische Smartphone-/Tablet- oder Safari-Prüfung.
+- Privat aktivierter Sites-Quellstand `5ddde0b4033aa4073c0a9c41b73040a2c51553b3`.
+
 ## 27. Dezember 2026 · Version 161 · Headerstudio Feinschliff
 
 - Layoutwerte aus der bereitgestellten JSON-Datei umgesetzt: 5 % Seitenränder, 13/16/19 px vertikale Abstände, unveränderte Mindesthöhen, About gestapelt auf allen Geräten, Journal gestapelt auf Smartphone und Tablet.

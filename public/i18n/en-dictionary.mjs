@@ -1,6 +1,8 @@
 export const EN = {
  "Einzelangebote. Bei Interesse einfach per E-Mail, Telefon oder Anfrageseite ein unverbindliches Angebot einholen.": "Each watch is offered individually. For a no-obligation quote, contact us by email, by phone or via the enquiry page.",
  "Versicherter Versand": "Insured shipping",
+ "Authentifizierte Auswahl": "Authenticated selection",
+ "Geschichten, die nur die Zeit schreiben kann.": "Stories only time can tell.",
  "Frankfurt am Main und Umgebung": "Frankfurt am Main and the surrounding area",
  "Eine Minute in Gelb": "A minute in yellow",
  "Auf den ersten Blick bestimmen die kräftigen Ziffern auf der Lünette das Gesicht dieser Superocean 44. Wer einen Moment länger hinsieht, folgt bald einer feinen gelben Linie.": "At first glance, the bold numerals on the bezel dominate the face of this Superocean 44. Look a little longer and your eye begins to follow a fine yellow line.",

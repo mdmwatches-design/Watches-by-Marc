@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {pages,copyKeys,activeTranslations,previewLink,orderedEntries} from '../app/admin/sections.mjs';
-import {COPY_DEFAULTS} from '../public/site-copy.mjs';
+import {COPY_DEFAULTS,siteCopy} from '../public/site-copy.mjs';
 
 test('admin copy corresponds to the current visitor routes',()=>{
  assert.deepEqual(Object.keys(pages),['overview','hero','watches','articles','about','inquiries','settings','media','translations']);
@@ -9,7 +9,7 @@ test('admin copy corresponds to the current visitor routes',()=>{
  for(const key of keys)assert(Object.hasOwn(COPY_DEFAULTS,key),key);
  assert.equal(keys.length,new Set(keys).size);
  for(const key of ['aboutLink','navCabinet','journalMotto','journalAll','heroFoot','heroVertical','heroSlide3Title','heroPhotoTitle','heroAction','boutiqueKicker','boutiqueIntro'])assert(!keys.includes(key));
- for(const key of ['navAbout','aboutKicker','aboutPageTitle','aboutStoryTitle','aboutSelectionText','contactAction','navJournal','stripOne','stripTwo','stripThree','boutiqueTitle','journalRead','faqTitle','inquiryPrivacyURL'])assert(keys.includes(key));
+ for(const key of ['navAbout','aboutKicker','aboutPageTitle','aboutStoryTitle','aboutSelectionText','contactAction','navJournal','stripOne','stripTwo','stripThree','stripFour','boutiqueTitle','journalRead','faqTitle','inquiryPrivacyURL'])assert(keys.includes(key));
 });
 test('translations omit retired sections and overwritten defaults without touching stored content',()=>{
  const data={settings:{heroTitle:'Alt',heroImages:[{alt:'Historisches Titelbild'}],collectionNote:'Früher',pageCopy:{journalTitle:'Lesesaal',navCabinet:'Alt',arrivalsTitle:'Alt',inquiryPrivacyURL:'https://example.test'},faqItems:[{question:'Frage',answer:'Antwort'}]},objects:[{title:'Archiv'}],articles:[{text:'Beitrag'}],watches:[{title:'Uhr'}]};
@@ -32,4 +32,16 @@ test('desk uses visitor sort orders without rewriting the draft',()=>{
  assert.equal(orderedEntries('watches',entries)[0].id,'b');
  assert.equal(orderedEntries('articles',entries)[0].id,'a');
  assert.equal(entries[0].id,'a');
+});
+
+test('approved header labels replace only known previous text and leave CMS contents intact',()=>{
+ const settings={pageCopy:{journalKicker:'MY THOUGHTS AND JOURNEY THROUGH THE FABULOUS WORLD OF TIMEPIECES',journalIntro:'everything that floats my mind and moves me through this time and age',stripTwo:'Versicherter Versand',aboutKicker:'Die Haltung dahinter',boutiqueTitle:'Meine Boutique'}};
+ const original=structuredClone(settings),copy=siteCopy(settings);
+ assert.equal(copy.journalKicker,'Content Corner');
+ assert.equal(copy.journalIntro,'Notes on watches, collecting and the stories behind each piece.');
+ assert.equal(copy.aboutKicker,'Behind the scenes');
+ assert.equal(copy.stripFour,'Authentifizierte Auswahl');
+ assert.equal(copy.boutiqueTitle,'Meine Boutique');
+ assert.deepEqual(settings,original);
+ assert.equal(siteCopy({pageCopy:{journalIntro:'My own new introduction'}}).journalIntro,'My own new introduction');
 });

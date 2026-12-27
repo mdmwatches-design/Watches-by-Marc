@@ -5,7 +5,7 @@ import {mountHeaderMenu} from './header-menu.mjs?v=2';
 import {siteCopy} from './site-copy.mjs';
 import {mountCabinetPortrait} from './cabinet.mjs';
 import {enhanceArticle} from '/article.mjs';
-import {mountJournal} from '/journal.mjs?v=platin-1';
+import {mountJournal} from '/journal.mjs?v=header-studio-2';
 import {productDetail} from '/boutique.mjs?v=desktop-sheet-1';
 import {mountCatalog} from '/catalog-ui.mjs?v=desktop-sheet-1';
 import {productName} from '/catalog-data.mjs?v=offer-1';

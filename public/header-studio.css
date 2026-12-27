@@ -26,7 +26,7 @@ body>main>.strip.collection-intro {
  --studio-tone:var(--color-brand);--studio-text:var(--color-header-text);
  --studio-tile:url('/ornaments/studio-horizontal.webp');--studio-scale:252px;
  --studio-strength:.27;--studio-veil:45%;--studio-blend:screen;
- --studio-lead-scale:.94;
+ --studio-lead-scale:.98;
  --studio-fade:radial-gradient(ellipse 54% 115% at 48% 30%,#000 6%,transparent 100%);
  background:var(--studio-tone);color:var(--studio-text);
  padding-inline:var(--studio-gutter);
@@ -112,3 +112,64 @@ body>main .mdm-about>.mdm-about-intro .mdm-about-lead {max-width:60ch}
  body>main>.strip.collection-intro::before,body>main>.strip.collection-intro::after,#journal.reading-room .rr-titleband::before,#journal.reading-room .rr-titleband::after,body>main .mdm-about>.mdm-about-intro::before,body>main .mdm-about>.mdm-about-intro::after {display:none}
  #journal.reading-room .rr-mast p,body>main .mdm-about>.mdm-about-intro :is(.kicker,.mdm-about-lead) {color:CanvasText}
 }
+
+/* Screenshot refinement: editorial rubrics and quiet, inline service notes. */
+body>main>.strip.collection-intro .studio-kicker,
+#journal.reading-room .rr-mast .studio-kicker,
+body>main .mdm-about>.mdm-about-intro .studio-kicker {
+ display:flex;align-items:center;gap:12px;
+ font:600 .75rem/1.5 'DM Sans',Arial,sans-serif;
+ letter-spacing:.12em;text-transform:uppercase;
+ color:inherit;min-width:0;max-width:100%;margin:0;padding:0;
+}
+.studio-kicker::after {
+ content:"";order:-1;flex:0 0 clamp(24px,3vw,40px);height:1px;background:currentColor;opacity:.72;
+}
+body>main>.strip.collection-intro .collection-notes {
+ display:flex;flex-flow:row wrap;gap:12px 24px;
+ font:400 clamp(.875rem,1.05vw,1rem)/1.5 'DM Sans',Arial,sans-serif;
+ letter-spacing:normal;text-transform:none;
+}
+body>main>.strip.collection-intro .collection-notes>span {
+ display:inline-flex;align-items:center;gap:9px;min-width:0;max-width:100%;
+ padding:0;margin:0;border:0;overflow-wrap:anywhere;
+}
+.collection-notes svg {flex:0 0 18px}
+#journal.reading-room .rr-mast {
+ grid-template-areas:"kicker kicker" "title lead";align-items:end;
+}
+#journal.reading-room .rr-mast .studio-kicker {grid-area:kicker}
+#journal.reading-room .rr-mast h1 {grid-area:title}
+#journal.reading-room .rr-mast .studio-lead {
+ grid-area:lead;max-width:32ch;font-size:clamp(1rem,1.3vw,1.3rem);line-height:1.55;
+}
+body>main .mdm-about>.mdm-about-intro .mdm-about-lead {font-size:clamp(1rem,1.3vw,1.3rem)}
+#journal.reading-room .rr-mast h1 .editorial-accent,
+body>main .mdm-about>.mdm-about-intro h1 .editorial-accent {color:inherit}
+#journal.reading-room .studio-archive-label::before {content:none}
+#journal.reading-room .studio-journal-heading {
+ margin:clamp(24px,2vw,36px) 0 20px;
+ font:400 clamp(1.75rem,2.2vw,2.5rem)/1.15 'Libre Caslon Display',Georgia,serif;
+}
+body>main .mdm-about-body>section[aria-labelledby="mdm-story"]>div:last-child {
+ display:block;
+}
+body>main .mdm-about-body>section[aria-labelledby="mdm-story"] h2 {
+ margin:0 0 16px;font-size:clamp(1.75rem,2.2vw,2.5rem);
+}
+@media(min-width:951px){
+ body>main>.strip.collection-intro+#uhren.home-catalog,
+ body>main .mdm-about-body {padding-inline:5%}
+ #journal.reading-room>.rr-wrap {width:min(1710px,90%)}
+ body>main>.strip.collection-intro,body>main .mdm-about>.mdm-about-intro {min-height:286px}
+}
+@media(max-width:950px){
+ #journal.reading-room .rr-mast {grid-template-areas:"kicker" "title" "lead";align-items:start}
+ #journal.reading-room .rr-mast .studio-lead {max-width:42ch}
+}
+@media(max-width:690px){
+ body>main>.strip.collection-intro .collection-notes {gap:8px 18px}
+ .collection-notes svg {width:16px;height:16px;flex-basis:16px}
+}
+
+#journal.reading-room .studio-journal-heading + .rr-feature:not([hidden]) {margin-top:0}

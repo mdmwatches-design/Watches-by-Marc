@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 161
+# Watches by Marc · Gestaltung der Version 162
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -55,7 +55,7 @@ Die drei Muster des Studios sind lokale, statische WebP-Kacheln. Sie erscheinen 
 | If you would ask me | #242323 | Horizontalschliff | 252 px | 27 % | 48 % / 54 % | 45 % |
 | About | #111214 | Tapisserie | 151,2 px | 35 % | 91 % / 69 % | 54 % |
 
-Der weich auslaufende Schleier der jeweiligen Grundfarbe schützt die Kontraste hinter dem Text. Die Mindesthöhe beträgt 253 px, bis 950 px 220 px und bis 690 px 192 px; bei längerem Inhalt wächst die Fläche. Seiteneinzug 5 %, Textabstände 19 / 16 / 13 px. Boutique und About sind auf allen Größen gestapelt, Journal nur ab 951 px zweispaltig (68:32). Bestehende Schriftfamilien, Titelgröße und CMS-Texte bleiben erhalten. Die Desktop-Nebentexte werden gemäß Export leicht reduziert, ohne unter 12 px für Boutique-Metadaten beziehungsweise 16 px für Lesetext zu fallen. Bei erzwungenen Farben entfällt die Textur. Keine neuen CMS-Einstellungen. Das historische Guilloché-Modul bleibt im Quellcode, wird im Journal aber nicht mehr geladen.
+Der weich auslaufende Schleier der jeweiligen Grundfarbe schützt die Kontraste hinter dem Text. Die Mindesthöhe beträgt für Journal 253 px, für Boutique und About ab 951 px 286 px, bis 950 px 220 px und bis 690 px 192 px; bei längerem Inhalt wächst die Fläche. Seiteneinzug 5 %, Textabstände 19 / 16 / 13 px. Boutique und About sind auf allen Größen gestapelt, Journal nur ab 951 px zweispaltig (68:32). Bestehende Schriftfamilien und Titelgrößen bleiben erhalten. Die drei Rubriken stehen mit feiner horizontaler Linie über dem Titel. Boutique: Versand, Standort und authentifizierte Auswahl mit filigranen Icons und responsivem Umbruch; Titel und Katalog ab 951 px auf 5 % ausgerichtet. Journal: Content Corner, englischer Begleittext am unteren Rand der Titelzeile, Alle Beiträge und Aus dem Journal; bestehende Artikel und Werkzeuge bleiben erhalten. About: Behind the scenes, Titel und Unterzeile gestapelt, erste Geschichte darunter einspaltig mit vollständigem Originaltext. Journal/​About-Titel in Elfenbein. CMS-Texte bleiben bearbeitbar; bekannte Alttexte werden durch die freigegebenen neuen Rubriken ersetzt, ohne die Datenbank umzuschreiben. Nebeninformationen bleiben mindestens 14 px (Boutique) beziehungsweise 16 px (Lesetext). Bei erzwungenen Farben entfällt die Textur. Der dritte Boutique-Hinweis ist im vorhandenen Textbereich der Verwaltung pflegbar; kein neues Studio im CMS. Das historische Guilloché-Modul bleibt im Quellcode, wird im Journal aber nicht mehr geladen.
 
 ### Ruhiger Rahmen
 

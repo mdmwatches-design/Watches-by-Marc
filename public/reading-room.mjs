@@ -8,13 +8,13 @@ const uid=entry=>String(entry.id);
 const category=entry=>String(entry.category||entry.journalSection||'').trim();
 const number=n=>String(n).padStart(2,'0');
 const words=en=>en?{
-  saved:'Reading list',all:'All',remove:'Remove from reading list',save:'Save to reading list',
+  saved:'Reading list',all:'All',allArticles:'All articles',fromJournal:'From the journal',remove:'Remove from reading list',save:'Save to reading list',
   more:'Keep reading',results:'Results',topics:'Topics',prev:'Previous article',next:'Next article',
   search:'Search',clear:'Clear search',reset:'Show all articles',example:'Sample article',min:'min read',
   empty:'Your reading list is empty. Select the bookmark on an article to save it here.',
   feature:'Featured articles',one:'article',many:'articles',fallback:'Journal'
 }:{
-  saved:'Leseliste',all:'Alle',remove:'Von der Leseliste entfernen',save:'Auf die Leseliste',
+  saved:'Leseliste',all:'Alle',allArticles:'Alle Beiträge',fromJournal:'Aus dem Journal',remove:'Von der Leseliste entfernen',save:'Auf die Leseliste',
   more:'Weiterlesen',results:'Ergebnisse',topics:'Themen',prev:'Vorheriger Beitrag',next:'Nächster Beitrag',
   search:'Suche',clear:'Suche löschen',reset:'Alle Artikel anzeigen',example:'Beispieltext',min:'Min. Lesezeit',
   empty:'Deine Leseliste ist leer. Mit dem Lesezeichen am Beitrag kannst du ihn hier ablegen.',

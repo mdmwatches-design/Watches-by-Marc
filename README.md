@@ -1,6 +1,6 @@
 # Watches by Marc
 
-**Version 161 · privat aktiviert am 27. Dezember 2026 · Contemporary Quiet Luxury · Headerstudio Feinschliff**
+**Version 162 · privat aktiviert am 27. Dezember 2026 · Contemporary Quiet Luxury · Headerstudio Screenshot-Feinschliff**
 
 Die Gestaltungsänderung ist in [DESIGN.md](DESIGN.md) dokumentiert. Die CMS-Sicherung und die historischen Prüfsummen gehören weiterhin zum [ursprünglichen Export V104](https://github.com/mdmwatches-design/Watches-by-Marc/tree/fba190f50f59eece32789bab586d99c7e98fb2a8).
 
