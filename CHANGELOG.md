@@ -1,5 +1,11 @@
 # Entwicklung von Watches by Marc
 
+## 27. Dezember 2026 · Version 161 · Headerstudio Feinschliff
+
+- Layoutwerte aus der bereitgestellten JSON-Datei umgesetzt: 5 % Seitenränder, 13/16/19 px vertikale Abstände, unveränderte Mindesthöhen, About gestapelt auf allen Geräten, Journal gestapelt auf Smartphone und Tablet.
+- Originale Muster-Deckkräfte 58/27/35 % und weiche kontrastschützende Schleier 72/45/54 %. Bestehende Texte, globale Kopf- und Fußzeile, Produktkarten und CMS bleiben unverändert. Die Beispieltexte in der JSON wurden nicht ins CMS übernommen.
+- 172 Einzeltests einschließlich Kontrastprüfung, Typprüfung, Produktionsbuild und 380 CMS-Integrationsprüfungen erfolgreich. Sites-Quellstand `7dde6627f7dfc55dd18aaa2fe1afba9f534b75ee`.
+
 ## 27. Dezember 2026 · Version 160 · Ruhiger Rahmen
 
 - Tapisserie-Relief ausschließlich aus der gemeinsamen Besucher-Kopf- und Fußzeile entfernt. Beide bleiben tiefschwarz (#111214); die drei Headerstudio-Seiteneinstiege, Wortmarke, Navigation, Produktkarten und CMS bleiben unverändert.

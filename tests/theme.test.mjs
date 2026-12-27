@@ -80,3 +80,37 @@ test('Disabled inquiry action keeps a readable label independently of the global
  assert.match(sheet,/\.inquiry-submit:disabled\s*\{[^}]*background:var\(--color-stone\);color:var\(--color-muted\);opacity:1;/);
  assert(contrast('--color-muted','--color-stone')>=4.5);
 });
+
+test('Headerstudio responsive layout uses the selected geometry and a contrast-protecting veil',()=>{
+ const studio=readFileSync(new URL('../public/header-studio.css',import.meta.url),'utf8');
+ assert.match(studio,/--studio-height:253px;\s*--studio-gutter:5%;\s*--studio-gap:19px/);
+ assert.match(studio,/--studio-height:220px;--studio-gap:16px/);
+ assert.match(studio,/--studio-height:192px;--studio-padding:24px;--studio-gap:13px/);
+ assert.match(studio,/--studio-strength:\.58;--studio-veil:72%/);
+ assert.match(studio,/--studio-strength:\.27;--studio-veil:45%/);
+ assert.match(studio,/--studio-strength:\.35;--studio-veil:54%/);
+ assert.match(studio,/\.mdm-about>\.mdm-about-intro\s*\{[^}]*--studio-strength:\.35[^}]*grid-template-columns:minmax\(0,1fr\)/);
+ assert.match(studio,/\.rr-mast\s*\{[^}]*grid-template-columns:minmax\(0,68fr\) minmax\(0,32fr\)/);
+ assert.match(studio,/@media\(max-width:950px\)[\s\S]*?\.rr-mast\s*\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
+ assert.match(studio,/linear-gradient\(90deg,color-mix\(in srgb,var\(--studio-tone\) var\(--studio-veil\),transparent\),transparent 80%\)/);
+ // Across the horizontal field, bound the deepest possible dark or light
+ // texture pixel at the centre of its radial mask (other rows are weaker).
+ const rgb=hex=>hex.slice(1).match(/../g).map(n=>parseInt(n,16));
+ const hex=values=>'#'+values.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+ for(const [bg,fg,strength,veil,focus,spread,screen,min] of [
+  ['#F9F6EF','#242323',.58,.72,.36,.54,false,4.5],
+  ['#242323','#F9F6EF',.27,.45,.48,.54,true,4.5],
+  ['#242323','#D2D1CF',.27,.45,.48,.54,true,3],
+  ['#111214','#E7E6DB',.35,.54,.91,.69,true,4.5],
+  ['#111214','#D2D1CF',.35,.54,.91,.69,true,3],
+ ]){
+  let alpha=0;
+  for(let i=0;i<=1000;i++){
+   const x=i/1000,mask=Math.min(1,Math.max(0,(1-Math.abs(x-focus)/spread)/.94));
+   alpha=Math.max(alpha,strength*mask*(1-veil*Math.max(0,1-x/.8)));
+  }
+  const extreme=hex(rgb(bg).map(v=>screen?v+(255-v)*alpha:v*(1-alpha)));
+  const [lo,hi]=[luminance(fg),luminance(extreme)].sort((a,b)=>a-b);
+  assert((hi+.05)/(lo+.05)>=min,`${fg} on ${extreme}`);
+ }
+});

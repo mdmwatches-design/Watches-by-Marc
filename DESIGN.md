@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 160
+# Watches by Marc · Gestaltung der Version 161
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -45,17 +45,17 @@ Die Farbrollen von „Frankfurter Zeit“ stehen in `public/heritage-tokens.css`
 
 Platin auf Tiefschwarz erreicht rechnerisch 12,28 zu 1. Graphit auf Papier erreicht 6,77 zu 1 und auf Mineralgrau 6,00 zu 1. Diese Werte gelten für die Vollfarben. Interaktive Zustände zusätzlich durch Linien, Form oder Beschriftung markieren. Uhrenfotos behalten ihre Originalfarben.
 
-### Headerstudio v2: drei Seiteneinstiege
+### Headerstudio: Layout-Feinschliff aus JSON
 
-Die drei Muster aus dem freigegebenen Studio sind lokale, statische WebP-Kacheln. Sie erscheinen nur hinter den Seiteneinstiegen; die globale Navigation und die Fußzeile sind einfarbig tiefschwarz.
+Die drei Muster des Studios sind lokale, statische WebP-Kacheln. Sie erscheinen nur hinter den Seiteneinstiegen; die globale Navigation und die Fußzeile bleiben einfarbig tiefschwarz.
 
-| Einstieg | Farbe | Textur | Kachelgröße | Max. Deckkraft | Fokus / Reichweite |
-| --- | --- | --- | ---: | ---: | --- |
-| Boutique | #F9F6EF | Leinen | 120 px | 32 % | 36 % / 54 % |
-| If you would ask me | #242323 | Horizontalschliff | 252 px | 24 % | 48 % / 54 % |
-| About | #111214 | Tapisserie | 151,2 px | 28 % | 91 % / 69 % |
+| Einstieg | Farbe | Textur | Kachelgröße | Deckkraft | Fokus / Reichweite | Schleier |
+| --- | --- | --- | ---: | ---: | --- | ---: |
+| Boutique | #F9F6EF | Leinen | 120 px | 58 % | 36 % / 54 % | 72 % |
+| If you would ask me | #242323 | Horizontalschliff | 252 px | 27 % | 48 % / 54 % | 45 % |
+| About | #111214 | Tapisserie | 151,2 px | 35 % | 91 % / 69 % | 54 % |
 
-Die Deckkraft ist gegenüber dem Studio reduziert, um Kontraste zu wahren. Die Mindesthöhe beträgt 253 px, bis 950 px 220 px und bis 690 px 192 px; bei längerem Inhalt wächst die Fläche. Boutique bleibt gestapelt, Journal und About sind ab 821 px zweispaltig und darunter gestapelt. Gemeinsame Seitenränder und die bestehenden Schriftfamilien bleiben erhalten. Bei erzwungenen Farben entfällt die Textur. Keine neuen CMS-Einstellungen. Das historische Guilloché-Modul bleibt im Quellcode, wird im Journal aber nicht mehr geladen.
+Der weich auslaufende Schleier der jeweiligen Grundfarbe schützt die Kontraste hinter dem Text. Die Mindesthöhe beträgt 253 px, bis 950 px 220 px und bis 690 px 192 px; bei längerem Inhalt wächst die Fläche. Seiteneinzug 5 %, Textabstände 19 / 16 / 13 px. Boutique und About sind auf allen Größen gestapelt, Journal nur ab 951 px zweispaltig (68:32). Bestehende Schriftfamilien, Titelgröße und CMS-Texte bleiben erhalten. Die Desktop-Nebentexte werden gemäß Export leicht reduziert, ohne unter 12 px für Boutique-Metadaten beziehungsweise 16 px für Lesetext zu fallen. Bei erzwungenen Farben entfällt die Textur. Keine neuen CMS-Einstellungen. Das historische Guilloché-Modul bleibt im Quellcode, wird im Journal aber nicht mehr geladen.
 
 ### Ruhiger Rahmen
 
