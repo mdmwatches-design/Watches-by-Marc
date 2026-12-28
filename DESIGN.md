@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 162
+# Watches by Marc · Gestaltung der Version 163
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -148,3 +148,8 @@ Die Besucherseiten verwenden `viewport-fit=cover` und `theme-color` in Tiefschwa
 ## Abnahme vor dem Wechsel der Domain
 
 Die alte und neue Seite mit identischer Sprache, Filterung, Schriftladung, Katalogansicht und Zoomstufe vergleichen. Ansichten mit 320, 390, 768, 1024, 1440 und 1920 px sowie die Rastergrenzen beidseitig prüfen. Tastaturfokus, Touch, 200 % Textzoom, reduzierte Bewegung und erzwungene Farben berücksichtigen. Keine horizontalen Überläufe der Gesamtseite. Gezielte Leisten dürfen scrollen. Diese Matrix ist ein Prüfplan. Ergebnisse des Exports stehen in `docs/EXPORT.md`.
+
+
+## V163 – Verbindliche Artikelgestaltung
+
+Der [Journal-Standard](docs/editorial-policy.md) ersetzt frühere Artikelbild- und Typografieregeln: genau ein Titelmotiv in natürlichem Seitenverhältnis ohne Beschnitt, dezenter lizenzgerechter Bildnachweis, kein Dropcap bei Guides, ein Inhaltsverzeichnis für längere Beiträge, responsive Titel und Kapitelüberschriften mit natürlichem Umbruch, Seitenbreite max. 720 px, Schriftgrößen 19 / 18 / 17 px, gleiche Schriften und Farbwelt. Die ursprünglichen Artikeltexte werden nicht umgeschrieben. Alle anderen freigegebenen Site-Designvorgaben bleiben unverändert.

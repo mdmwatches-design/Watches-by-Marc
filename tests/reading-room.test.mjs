@@ -5,7 +5,7 @@ import {siteCopy} from '../public/site-copy.mjs';
 
 const rows=[
  {id:'a',category:' Sammeln ',title:'Zeit & Gefühl',text:'Über große Momente',images:[]},
- {id:'b',category:'Design',title:'Kanten <und> Licht',slug:'a b',images:[{url:'/media/a',alt:'Stahl',caption:'Detail',framing:{journal:{x:70,y:44,fit:'contain'}}}]},
+ {id:'b',editorialImageRights:{imageURL:'/media/a',kind:'own',verified:true,evidence:'Own photo'},category:'Design',title:'Kanten <und> Licht',slug:'a b',images:[{url:'/media/a',alt:'Stahl',caption:'Detail',framing:{journal:{x:70,y:44,fit:'contain'}}}]},
  {id:'c',category:'Design ',title:'Kalender',journalBlocks:[{text:'Mondphase'}],images:[],demo:true}
 ];
 const opts=(overrides={})=>({state:{q:'',topic:'',saved:false,lead:''},ids:new Set(['b']),savedCount:1,w:words(false),copy:siteCopy(),preview:false,...overrides});

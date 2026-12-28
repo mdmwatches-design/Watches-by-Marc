@@ -1,3 +1,4 @@
+import {articleCover} from './editorial-cover.mjs';
 import {photoFrame,photoSources} from './photo-presentation.mjs';
 import {accentHeading} from './editorial-accent.mjs';
 import {siteCopy} from './site-copy.mjs';
@@ -5,7 +6,7 @@ import {articlePath,readingMinutes} from './article-template.mjs';
 import {journalSection,journalSelection} from './journal-sections.mjs';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function journalMosaic(entries,copy,preview=false){
- return journalSelection(entries).slice(0,3).map((e,i)=>{const p=e.images?.[0],frame=photoFrame(p,i===0?'journal':'journalSmall'),mobile=photoFrame(p,'journalMobile'),sources=photoSources(p);return `<a class="journal-tile${p?'':' journal-tile-no-photo'}" href="${articlePath(e,preview)}">${p?`<img class="journal-tile-image" src="${esc(sources?.src||p.url)}" ${sources?`srcset="${esc(sources.srcset)}" sizes="${esc(sources.sizes)}"`:""} alt="${esc(p.alt)}" loading="lazy" decoding="async" style="--journal-fit:${frame.fit};--journal-position:${frame.position};--journal-mobile-fit:${mobile.fit};--journal-mobile-position:${mobile.position}">`:''}<div class="journal-tile-copy"><span class="journal-tile-meta">${esc(journalSection(e)||e.category||'Journal')} · ${readingMinutes(e)} MIN. LESEZEIT${e.demo?' · BEISPIELTEXT':''}</span><h3>${esc(e.title)}</h3>${e.subtitle?`<p>${esc(e.subtitle)}</p>`:''}<span class="journal-tile-link">${esc(copy.journalRead)}</span></div></a>`}).join('');
+ return journalSelection(entries).slice(0,3).map((e,i)=>{const p=articleCover(e),frame=photoFrame(p,i===0?'journal':'journalSmall'),mobile=photoFrame(p,'journalMobile'),sources=photoSources(p);return `<a class="journal-tile${p?'':' journal-tile-no-photo'}" href="${articlePath(e,preview)}">${p?`<img class="journal-tile-image" src="${esc(sources?.src||p.url)}" ${sources?`srcset="${esc(sources.srcset)}" sizes="${esc(sources.sizes)}"`:""} alt="${esc(p.alt)}" loading="lazy" decoding="async" style="--journal-fit:${frame.fit};--journal-position:${frame.position};--journal-mobile-fit:${mobile.fit};--journal-mobile-position:${mobile.position}">`:''}<div class="journal-tile-copy"><span class="journal-tile-meta">${esc(journalSection(e)||e.category||'Journal')} · ${readingMinutes(e)} MIN. LESEZEIT${e.demo?' · BEISPIELTEXT':''}</span><h3>${esc(e.title)}</h3>${e.subtitle?`<p>${esc(e.subtitle)}</p>`:''}${p?.credit?`<small class="article-credit">${esc(p.credit)}</small>`: ''}<span class="journal-tile-link">${esc(copy.journalRead)}</span></div></a>`}).join('');
 }
 export function mountJournalHome({section,entries,settings={},preview=false}){
  const copy=siteCopy(settings),cards=journalMosaic(entries,copy,preview);

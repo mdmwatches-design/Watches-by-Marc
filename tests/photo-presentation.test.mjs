@@ -17,7 +17,7 @@ test('responsive delivery does not rewrite the original and uses only local appr
  assert.ok(photoSources(p).srcset.endsWith('640w'));assert.equal(p.url,'/media/original');assert.equal(JSON.stringify(p),before);assert.equal(photoSources({url:'/media/old'}),null);
 });
 test('journal carries distinct desktop and smartphone focus without altering article content',()=>{
- const html=journalMosaic([{id:'story',title:'Title',images:[{url:'/media/example',alt:'Photo',framing:{journal:{fit:'cover',x:20,y:30},journalMobile:{fit:'contain',x:80,y:70}}}]}],{journalRead:'Read'});
+ const html=journalMosaic([{id:'story',editorialImageRights:{imageURL:'/media/example',kind:'own',verified:true,evidence:'Own photo'},title:'Title',images:[{url:'/media/example',alt:'Photo',framing:{journal:{fit:'cover',x:20,y:30},journalMobile:{fit:'contain',x:80,y:70}}}]}],{journalRead:'Read'});
  assert.ok(html.includes('--journal-position:20% 30%'));assert.ok(html.includes('--journal-mobile-position:80% 70%'));assert.ok(html.includes('--journal-mobile-fit:contain'));
 });
 test('unknown and partially translated editorial copy is flagged for review',()=>{

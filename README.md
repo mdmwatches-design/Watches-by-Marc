@@ -1,6 +1,6 @@
 # Watches by Marc
 
-**Version 162 · privat aktiviert am 27. Dezember 2026 · Contemporary Quiet Luxury · Headerstudio Screenshot-Feinschliff**
+**Version 163 · privat aktiviert am 28. Dezember 2026 · Contemporary Quiet Luxury · Journal-Artikelstandard und Bildrechte**
 
 Die Gestaltungsänderung ist in [DESIGN.md](DESIGN.md) dokumentiert. Die CMS-Sicherung und die historischen Prüfsummen gehören weiterhin zum [ursprünglichen Export V104](https://github.com/mdmwatches-design/Watches-by-Marc/tree/fba190f50f59eece32789bab586d99c7e98fb2a8).
 
@@ -79,3 +79,8 @@ node tests/cms.integration.mjs
 ```
 
 Der zusätzliche Befehl `node migration/verify.mjs` ist für die unveränderte Exportversion 104 vorgesehen. Er prüft auch den damaligen Quellcode und meldet in Version 161 erwartungsgemäß Änderungen am Quellcode und der Startseite. Die historischen Prüfsummen bleiben erhalten. Für eine geplante Migration [Betriebsanleitung](docs/BETRIEB.md), [Exportprotokoll](docs/EXPORT.md), [Design](DESIGN.md), [Regeln für KI](AGENTS.md) und [Historie](CHANGELOG.md) beachten.
+
+
+### Version 163 – Journal
+
+Zentrale Artikelvorlage mit einem Titelmotiv, geprüfter Bildfreigabe im CMS und responsiver Lesetypografie. Siehe [Journal-Standard und Bildrechte](docs/editorial-policy.md). Ungeprüfte Artikelbilder werden nicht ausgeliefert; die Originale verbleiben im CMS. Site-Quellcommit `8cc12749fe86d08e1cd21147fcb5cb89b2875bfa`. 175 Einzeltests, TypeScript, Produktionsbuild und 380 CMS-Integrationsprüfungen erfolgreich; private Aktivierung bestätigt. Einsteigerguide im Desktop-Browser visuell geprüft.

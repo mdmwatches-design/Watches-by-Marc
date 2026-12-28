@@ -26,3 +26,8 @@ Diese Regeln gelten für das gesamte Repository. Vor jeder Änderung README.md, 
 Vor dem Bearbeiten prüfen, ob der Chat sowohl auf die bestehende Website in ChatGPT Sites als auch auf GitHub zugreifen kann. Die Projektkennung in `.openai/hosting.json` dient der Zuordnung. Sie erteilt keine Berechtigung. Wenn eine Änderung bereits in `main` liegt, sie mit der zuletzt aktivierten Version abgleichen und nur die beauftragten Änderungen übernehmen.
 
 Falls der Zugriff auf Sites fehlt, den offenen Stand mit Commit und betroffenen Dateien benennen. Für die Fortsetzung in ChatGPT unter Sites die bestehende Website „Atelier Zeit — Uhren & andere Obsessionen“ über das Stiftsymbol öffnen. Keine Ersatzwebsite anlegen und keine Zugriffsrechte ändern. Eine Veröffentlichung erst nach Prüfung der aktiven Version bestätigen.
+
+
+## Journal – verbindlich ab V163
+
+`docs/editorial-policy.md` ist vor jeder Artikelbearbeitung zu lesen und anzuwenden. Genau ein Titelbild, keine eingebetteten Zusatzbilder. Bildrechte vor jeder Auswahl oder Änderung einzeln prüfen (Originalquelle, Rechteinhaber, Nutzungsumfang und ggf. Pflichtnachweis), Prüfung verbindlich im CMS dokumentieren und bestätigen; keine ungeklärten Fotos übernehmen. Die CSS-Typografie und das responsive Artikellayout zentral pflegen. Ohne Rechtebestätigung nur die eigenen Ersatzmotive verwenden. Keine anderen Seiten, Produktdaten, oder Editorialtexte ohne Auftrag verändern.

@@ -1,5 +1,11 @@
 # Entwicklung von Watches by Marc
 
+## 28. Dezember 2026 · Version 163 · Journal-Artikelstandard und Bildrechte
+
+- Einheitliche responsive Typografie, eine natürliche Titelbildfläche, Inhaltsverzeichnis für lange Artikel, Markdown-Überschriften und kursiver Einstieg korrekt formatiert; Dropcap nur für Essays. Keine zusätzlichen Artikelbilder.
+- Freigabe und Quellenangaben im CMS je erstem Bild; ungeprüfte Bilder bleiben intern, eigene geometrische Ersatzmotive werden bei fehlender Freigabe in allen Artikelansichten und SEO eingesetzt. Originaltexte, Bilder im CMS und Produktdaten unverändert.
+- 175 Einzeltests, TypeScript, Produktionsbuild und 380 Integrationsprüfungen erfolgreich. Privater Deploy und Desktop-Sichtprüfung des Einsteigerguides bestätigt. Site-Quellcommit `8cc12749fe86d08e1cd21147fcb5cb89b2875bfa`.
+
 ## 27. Dezember 2026 · Version 162 · Headerstudio Screenshot-Feinschliff
 
 - Rubriken mit feiner Linie, Boutique-Hinweise mit drei filigranen Symbolen, Journal-Begleittext und Abschnittsüberschriften, About-Rubrik und gestapelte erste Geschichte entsprechend den drei Screenshots ergänzt. Vollständige Artikel und About-Texte, Produktdaten und globale Kopf-/Fußzeile erhalten. Die bekannten alten Rubriktexte werden ohne Datenbankänderung durch die freigegebenen neuen Texte ersetzt; weitere CMS-Änderungen bleiben möglich.

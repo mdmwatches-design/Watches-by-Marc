@@ -165,3 +165,31 @@
 @media(forced-colors:active){
  .reading-room button[aria-pressed=true],.editorial-article .rr-bookmark[aria-pressed=true]{outline:2px solid Highlight}
 }
+
+/* Shared editorial article system: one cover, a legible reading measure and natural headings. */
+.editorial-article .article-hero h1{font-size:clamp(3.75rem,5.4vw,4.75rem);line-height:1.08;max-width:24ch;text-wrap:balance;hyphens:auto}
+.editorial-article .article-deck{font-size:1.3125rem;line-height:1.6;max-width:60ch}
+.editorial-article .article-cover{max-width:calc(1180px + 2 * var(--layout-gutter,5vw))}
+.editorial-article .article-cover .article-figure{display:flex;flex-direction:column;align-items:center}
+.editorial-article .article-cover .article-figure img{width:auto;height:auto;max-width:100%;max-height:min(65svh,660px);aspect-ratio:auto;object-fit:contain;background:none}
+.editorial-article .article-cover figcaption{width:100%;max-width:1180px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;font-size:.75rem}
+.article-credit{font-size:.75rem;color:var(--rr-quiet,var(--color-muted));display:block;overflow-wrap:anywhere}
+.article-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.editorial-article .article-reading{--reading-size:1.1875rem;max-width:720px;line-height:1.72;text-align:left;overflow-wrap:break-word}
+.editorial-article .article-reading[data-text-size=large]{--reading-size:1.375rem}
+.editorial-article .article-reading[data-text-size=xlarge]{--reading-size:1.625rem}
+.editorial-article .article-reading>p{margin:0 0 1.25em;text-wrap:pretty}
+.editorial-article .article-reading h2{font-size:clamp(2rem,2.4vw,2.125rem);line-height:1.19;margin:1.7em 0 .55em;text-wrap:balance;scroll-margin-top:110px}
+.editorial-article .article-reading h3{font-size:clamp(1.5rem,1.8vw,1.625rem);line-height:1.25;margin:1.4em 0 .55em;text-wrap:balance;scroll-margin-top:110px}
+.editorial-article .article-reading .article-intro-heading{font:400 1.5em/1.2 var(--rr-display);margin:0 0 .65em;text-wrap:balance}
+.editorial-article .article-reading .article-lead{font-size:1.1em;line-height:1.62;color:var(--rr-quiet)}
+.editorial-article .article-reading>p:first-child:first-letter{float:none;font:inherit;color:inherit;padding:0}
+.editorial-article[data-article-format=essay] .article-reading>p:first-child:not(.article-intro-heading):not(.article-lead):first-letter{float:left;font:400 3.2em/.85 var(--rr-display);color:var(--rr-accent);padding:4px 9px 0 0}
+.article-toc{border-block:1px solid var(--color-border);padding:16px 0;margin:0 0 36px;font-size:.9em}
+.article-toc summary{cursor:pointer;font-weight:600;min-height:44px;display:list-item;padding-block:9px}
+.article-toc ul{list-style:none;padding:0;margin:0}
+.article-toc li a{display:block;padding:7px 0;line-height:1.45;text-decoration:none}
+.article-toc li a:hover{text-decoration:underline}
+.article-related .article-related-card img{object-fit:cover;background:none}
+@media (max-width:1000px){.editorial-article .article-hero h1{font-size:clamp(3rem,5.6vw,3.5rem)}.editorial-article .article-deck{font-size:1.25rem}.editorial-article .article-reading{--reading-size:1.125rem}.editorial-article .article-reading h2{font-size:clamp(1.875rem,3.5vw,2rem)}.editorial-article .article-reading h3{font-size:1.5rem}}
+@media (max-width:640px){.editorial-article .article-hero h1{font-size:clamp(2.25rem,8vw,2.625rem);line-height:1.1}.editorial-article .article-deck{font-size:1.125rem}.editorial-article .article-reading{--reading-size:1.0625rem;line-height:1.74}.editorial-article .article-reading[data-text-size=large]{--reading-size:1.25rem}.editorial-article .article-reading[data-text-size=xlarge]{--reading-size:1.5rem}.editorial-article .article-reading h2{font-size:clamp(1.625rem,6vw,1.75rem);margin-top:1.5em}.editorial-article .article-reading h3{font-size:1.375rem}.editorial-article .article-cover .article-figure img{max-height:50svh}.editorial-article .article-reading-settings{margin-bottom:20px}.article-toc{margin-bottom:28px}.article-toc li a{min-height:44px}}

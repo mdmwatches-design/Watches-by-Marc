@@ -1,3 +1,4 @@
+import {articleCover} from './editorial-cover.mjs';
 import {articlePath,escapeHTML as esc,readingMinutes} from './article-template.mjs';
 import {searchArticles} from './journal-data.mjs';
 import {photoFrame,photoSources} from './photo-presentation.mjs';
@@ -63,7 +64,7 @@ function selection(entries,state,ids){
   return {lead,index,filtered,count:matches.length,rest:matches.filter(e=>e!==lead)};
 }
 function photo(entry,large){
-  const p=entry.images?.[0],blank=`<span class="rr-blank" aria-hidden="true">${icon('dial')}</span>`;
+  const p=articleCover(entry),blank=`<span class="rr-blank" aria-hidden="true">${icon('dial')}</span>`;
   if(!p?.url)return blank;
   const frame=photoFrame(p,large?'journal':'journalSmall'),mobile=photoFrame(p,'journalMobile');
   const style=(f)=>`${Math.max(0,Math.min(100,Number(f.x)||0))}% ${Math.max(0,Math.min(100,Number(f.y)||0))}%`;
@@ -86,7 +87,7 @@ function item(entry,ctx,large=false,controls=''){
     <a href="${href}" tabindex="-1" aria-label="${title}" class="rr-photo">${photo(entry,large)}</a>
     <div class="rr-copy">
       <div class="rr-byline">${label}${large?'':meta}${save}</div>
-      ${heading}${deck}
+      ${heading}${deck}${articleCover(entry).credit?`<small class="article-credit">${esc(articleCover(entry).credit)}</small>`:''}
       ${large?`<div class="rr-readline"><a href="${href}" class="rr-read">${esc(copy.journalRead)}${icon('right')}</a>${meta}</div>`:''}
       ${controls}
     </div>

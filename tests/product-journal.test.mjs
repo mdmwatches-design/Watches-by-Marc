@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {journalForProduct,articleIntro,productJournalHTML} from '../public/product-journal.mjs';
-const articles=Array.from({length:5},(_,i)=>({id:'a'+i,title:'Artikel '+i,subtitle:'Eine echte Einleitung.',published:i!==4,createdAt:`2026-01-0${i+1}T00:00:00Z`,images:[{url:'/media/photo'+i,alt:'Titelbild '+i}]}));
+const articles=Array.from({length:5},(_,i)=>({id:'a'+i,title:'Artikel '+i,subtitle:'Eine echte Einleitung.',published:i!==4,createdAt:`2026-01-0${i+1}T00:00:00Z`,editorialImageRights:{imageURL:'/media/photo'+i,kind:'own',verified:true,evidence:'Own photo'},images:[{url:'/media/photo'+i,alt:'Titelbild '+i}]}));
 test('explicit and reverse links deduplicate, exclude drafts and preserve selection order',()=>{
  const source=[...articles.slice(0,2),{...articles[2],relatedProductIds:['w']},...articles.slice(3)];const before=JSON.stringify(source);
  const found=journalForProduct({id:'w',relatedArticleIds:['a1','a1','a4','missing','a2']},source);

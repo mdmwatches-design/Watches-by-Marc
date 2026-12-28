@@ -1,3 +1,4 @@
+import {visitorArticle} from '../public/editorial-cover.mjs';
 import {withSuperoceanStory} from '../lib/cms/collection';
 import {createTranslator,localizeContent,languageFor,languageURL} from '../public/i18n/core.mjs';
 import {translateHTML} from '../public/i18n/html.mjs';
@@ -24,7 +25,7 @@ export async function renderSite(req:Request,page:'home'|'boutique'|'product'|'j
   !key.startsWith('hero')&&key!=='aboutLink'&&(page!=='home'||(key!=='aboutTitle'&&key!=='aboutText'))
  ));
  const visitorSettings={...publicFields(settings),pageCopy:publicFields(settings.pageCopy||{})};
- const data=JSON.stringify({content:{...content,settings:visitorSettings},language,preview,page,productId:product?.id,articleId:article?.id,cabinetId:cabinet?.id}).replace(/</g,'\\u003c');
+ const data=JSON.stringify({content:{...content,articles:content.articles.map(visitorArticle),settings:visitorSettings},language,preview,page,productId:product?.id,articleId:article?.id,cabinetId:cabinet?.id}).replace(/</g,'\\u003c');
  const copy=siteCopy(content.settings);
  let html=siteTemplate.replace('<link rel="preconnect" href="https://images.unsplash.com">','');
  if(page==='home'){
