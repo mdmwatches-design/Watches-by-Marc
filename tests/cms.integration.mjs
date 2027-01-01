@@ -140,24 +140,24 @@ try{
  const heroNoAlt=structuredClone(heroDraft);heroNoAlt.settings.heroImages[0].alt='';await expectStatus(write(heroNoAlt,heroState.revision,'publish'),400);
  const heroSaved=await (await expectStatus(write(heroDraft,heroState.revision,'save'),200)).json();
  const heroReloaded=await (await hit('/api/admin/content',{headers:owner})).json();assert.deepEqual(heroReloaded.draft.settings.heroImages,heroDraft.settings.heroImages);assert.equal(heroReloaded.draft.settings.pageCopy.heroSlide3Text,'Dritter Kurztext');checks+=2;
- const heroPreview=await (await hit('/?preview=1',{headers:owner})).text();assert.doesNotMatch(heroPreview,/Hero Verwaltungscheck|Eigenes Hero-Motiv|cinematic-hero/);assert(heroPreview.includes('id="collection-title"'));checks+=2;
+ const heroPreview=await (await hit('/boutique?preview=1',{headers:owner})).text();assert.doesNotMatch(heroPreview,/Hero Verwaltungscheck|Eigenes Hero-Motiv|cinematic-hero/);assert(heroPreview.includes('id="collection-title"'));checks+=2;
  assert(!(await (await hit('/')).text()).includes('Hero Verwaltungscheck'));checks++;
  await expectStatus(write(heroDraft,heroSaved.revision,'publish'),200);const publishedHero=(await (await hit('/api/admin/content',{headers:owner})).json()).draft;
  assert.deepEqual(publishedHero.settings.heroImages,heroDraft.settings.heroImages);checks++;
  await expectStatus(hit(derivative.url),200);const originalAfter=await expectStatus(hit(upload.url,{headers:owner}),200);assert.deepEqual(Buffer.from(await originalAfter.arrayBuffer()),png);checks++;
  // The same versioned, full-width masthead serves every visitor route in both languages.
- for(const lang of ['de','en'])for(const page of ['/','/journal','/about','/anfragen','/journal/original-essay','/uhren/fresh-watch']){
+ for(const lang of ['de','en'])for(const page of ['/boutique','/journal','/about','/anfragen','/journal/original-essay','/uhren/fresh-watch']){
   const html=await (await expectStatus(hit(page+'?lang='+lang),200)).text();
   assert.doesNotMatch(html,/Hero Verwaltungscheck|Eigenes Hero-Motiv|cinematic-hero|class="hero"|Dritter Kurztext/);
   const settings=JSON.parse(html.match(/<script id="site-data" type="application\/json">(.*?)<\/script>/s)[1]).content.settings;
   assert(!Object.keys({...settings,...settings.pageCopy}).some(k=>k.startsWith('hero')));
   assert.equal(html.includes('href="/reading-room.css?v=platin-1"'),page.startsWith('/journal'));
   assert(html.includes('src="/site-content.js?v=header-studio-2"'));checks+=4;
-  assert.equal(html.includes('href="/header-studio.css?v=3"'),['/','/journal','/about'].includes(page));checks++;
+  assert.equal(html.includes('href="/header-studio.css?v=3"'),['/boutique','/journal','/about'].includes(page));checks++;
   assert(html.includes('href="/responsive-shell.css?v=platin-2"'));
   assert(html.includes('href="/ivory-noir.css?v=plain-frame-1"'));checks+=2;
-  if(page==='/'){
-   assert.match(html,/<main><div class="strip collection-intro">(?:<p class="studio-kicker">[^<]+<\/p>)?<h1 id="collection-title">[^<]+<\/h1>/);
+  if(page==='/boutique'){
+   assert.match(html,/<main><div class="strip collection-intro"><div class="frost-heading">(?:<p class="studio-kicker">[^<]+<\/p>)?<h1 id="collection-title">(?=.+?<\/h1>)(?:[^<]+)?(?:<span class="editorial-accent">Boutique\.?<\/span>)?<\/h1>/);
    assert.equal((html.match(/<h1\b/g)||[]).length,1);
    assert.match(html,/<section id="uhren" aria-labelledby="collection-title"><\/section><\/main>\s*<footer>/);
    assert.doesNotMatch(html,/id="sammler"|mdm-about-home-link/);

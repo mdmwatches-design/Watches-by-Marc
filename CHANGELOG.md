@@ -1,5 +1,9 @@
 # Entwicklung von Watches by Marc
 
+## 1. Januar 2027 · Version 168 · Frosted Boutique
+
+- Sites-Commit `bd9e824eccd7eab9308a980924f359231564cf7a` privat aktiviert. Boutique-Kopf und Serviceleiste aus dem Studio. Körnungsdaten bei 390, 820 und 1440 px identisch. 179 Node-Tests, Typprüfung und Produktionsbuild erfolgreich. Browser- und CMS-Integrationstest nicht ausgeführt.
+
 ## 1. Januar 2027 · Version 167 · Kupferakzente
 
 - Sites-Commit `469dfa90c92ddf0af33a2faa03f70e6a9ee25c20` privat aktiviert. Wortakzente, Logo-Linie und ausgewählte Interaktionen. 179 Tests, Typprüfung und Produktionsbuild erfolgreich, visuelle Browserprüfung offen.
