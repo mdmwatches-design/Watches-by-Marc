@@ -1,6 +1,8 @@
 # Watches by Marc
 
-**Version 163 · privat aktiviert am 28. Dezember 2026 · Contemporary Quiet Luxury · Journal-Artikelstandard und Bildrechte**
+**Version 164 · privat aktiviert am 1. Januar 2027 · Landingpage**
+
+`/` zeigt die Startseite, `/boutique` die Uhrenauswahl. Die Startseite verwendet veröffentlichte CMS-Daten. Die Profiladressen für Chrono24 und Instagram sind noch offen.
 
 Die Gestaltungsänderung ist in [DESIGN.md](DESIGN.md) dokumentiert. Die CMS-Sicherung und die historischen Prüfsummen gehören weiterhin zum [ursprünglichen Export V104](https://github.com/mdmwatches-design/Watches-by-Marc/tree/fba190f50f59eece32789bab586d99c7e98fb2a8).
 

@@ -1,5 +1,10 @@
 # Entwicklung von Watches by Marc
 
+## 1. Januar 2027 · Version 164 · Landingpage
+
+- Sites-Commit `d91421b20833143e9de1e2df2b576814a57a5a3d` privat aktiviert. Startseite mit Uhrwerk, Neuankömmlingen, Journal und About/Kontakt. Boutique unter /boutique, alte #uhren-Links unterstützt.
+- 177 Node-Tests bestanden, TypeScript und Produktionsbuild erfolgreich. Keine visuelle Browserprüfung. Keine Änderung der CMS-Daten. Profiladressen fehlen.
+
 ## 28. Dezember 2026 · Version 163 · Journal-Artikelstandard und Bildrechte
 
 - Einheitliche responsive Typografie, eine natürliche Titelbildfläche, Inhaltsverzeichnis für lange Artikel, Markdown-Überschriften und kursiver Einstieg korrekt formatiert; Dropcap nur für Essays. Keine zusätzlichen Artikelbilder.

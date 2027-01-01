@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 163
+# Watches by Marc · Gestaltung der Version 164
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -153,3 +153,8 @@ Die alte und neue Seite mit identischer Sprache, Filterung, Schriftladung, Katal
 ## V163 – Verbindliche Artikelgestaltung
 
 Der [Journal-Standard](docs/editorial-policy.md) ersetzt frühere Artikelbild- und Typografieregeln: genau ein Titelmotiv in natürlichem Seitenverhältnis ohne Beschnitt, dezenter lizenzgerechter Bildnachweis, kein Dropcap bei Guides, ein Inhaltsverzeichnis für längere Beiträge, responsive Titel und Kapitelüberschriften mit natürlichem Umbruch, Seitenbreite max. 720 px, Schriftgrößen 19 / 18 / 17 px, gleiche Schriften und Farbwelt. Die ursprünglichen Artikeltexte werden nicht umgeschrieben. Alle anderen freigegebenen Site-Designvorgaben bleiben unverändert.
+
+
+## Landingpage V164
+
+Die Galerie zeigt bis 1366 px die Hauptuhr neben bis zu drei Alternativen. Nur die Seitenleiste hat Warmgrau #E7E6DB und einen 1 px starken Rahmen #BDBAB1. Auf breiteren Displays stehen drei Karten nebeneinander. About und Kontakt bilden ein Duo mit papierweißem Abstand. Maßgeblich ist public/landing.css.
