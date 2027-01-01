@@ -1,5 +1,9 @@
 # Entwicklung von Watches by Marc
 
+## 1. Januar 2027 · Version 170 · About und Kontakt
+
+Sites-Commit `ddf0f908f6846efb5a98501b980286bc1d0d0d60` privat aktiviert. Papierweißer Rahmen und Grande Tapisserie im Schräglicht auf Startseite und About. 179 Einzeltests, Typprüfung, Build und sechs lokale Routenprüfungen in DE und EN erfolgreich. CMS-Integration scheitert in Zeile 32 am erwarteten Entwurfstitel. Visuelle Browserprüfung offen.
+
 ## 1. Januar 2027 · Version 169 · About
 
 - Sites-Commit `c045dba65c04f9e25f3feb9de0ae43b4562782de` privat aktiviert. Die Geschichte mit Fließtext in der rechten Spalte oberhalb 900 px. 179 Node-Tests, Typprüfung und Produktionsbuild erfolgreich. Browser- und CMS-Integrationstest nicht ausgeführt.

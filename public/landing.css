@@ -364,3 +364,30 @@ body{margin:0;background:#f7f6f2}.screen{width:100%}.site .spot-stage{display:bl
   #site .trust-item:last-child { justify-content: flex-end; }
   #site .watch-body { padding-inline: 0; }
 }
+
+/* About / Kontakt */
+#site[data-view=duet] #about {
+ box-sizing:border-box;
+ padding:24px;
+ gap:12px;
+ background:#f5f4f0;
+}
+#site[data-view=duet] #about .about-panel::before {
+ background:url('/ornaments/grande-studio-tapisserie.webp') no-repeat 89% 42% / max(1600px,100%) auto;
+ opacity:.55;
+ filter:brightness(.95);
+ --fade:radial-gradient(ellipse 55% 135% at 89% 45%,black 8%,transparent);
+ -webkit-mask-image:var(--fade);
+ mask-image:var(--fade);
+}
+@media(max-width:1100px) {
+ #site[data-view=duet] #about {padding:20px;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+ #site[data-view=duet] #about .contact-panel a {max-width:100%;padding-inline:12px;gap:8px;overflow-wrap:anywhere}
+}
+@media(max-width:760px) {
+ #site[data-view=duet] #about {padding:16px;grid-template-columns:minmax(0,1fr)}
+ #site[data-view=duet] #about .about-panel::before {opacity:calc(.55 * .65)}
+}
+@media(forced-colors:active) {
+ #site[data-view=duet] #about .about-panel::before {display:none}
+}

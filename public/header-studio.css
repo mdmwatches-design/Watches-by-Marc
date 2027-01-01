@@ -33,10 +33,10 @@ body>main>.strip.collection-intro {
 }
 body>main .mdm-about>.mdm-about-intro {
  --studio-tone:var(--color-header-background);--studio-text:var(--color-header-text);
- --studio-tile:url('/ornaments/studio-tapisserie.webp');--studio-scale:151.2px;
- --studio-strength:.35;--studio-veil:54%;--studio-blend:screen;
+ --studio-tile:url('/ornaments/grande-studio-tapisserie.webp');--studio-scale:max(1600px,100%);
+ --studio-strength:.55;--studio-veil:54%;--studio-blend:normal;
  --studio-lead-scale:1;
- --studio-fade:radial-gradient(ellipse 69% 115% at 91% 30%,#000 6%,transparent 100%);
+ --studio-fade:radial-gradient(ellipse 55% 135% at 89% 45%,#000 8%,transparent 100%);
  display:grid;grid-template-columns:minmax(0,1fr);
  grid-template-rows:auto;align-content:center;align-items:start;
  gap:var(--studio-gap);
@@ -170,3 +170,14 @@ body>main .mdm-about-body>section[aria-labelledby="mdm-story"] h2 {
 }
 
 #journal.reading-room .studio-journal-heading + .rr-feature:not([hidden]) {margin-top:0}
+
+/* Grande – Schräglicht. Anchor the rendered relief at the dial centre. */
+body>main .mdm-about>.mdm-about-intro::before {
+ background-position:89% 42%;
+ background-size:var(--studio-scale) auto;
+ background-repeat:no-repeat;
+ filter:brightness(.95);
+}
+@media(max-width:760px) {
+ body>main .mdm-about>.mdm-about-intro::before {opacity:calc(var(--studio-strength) * .65)}
+}
