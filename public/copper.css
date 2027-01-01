@@ -1,0 +1,19 @@
+:root {
+  --copper-paper: #7D503A;
+  --copper-ink: #D8AD94;
+}
+@media screen and (forced-colors:none) {
+  #site .arrivals h2 .editorial-accent,
+  body>main .mdm-about h2 .editorial-accent { color:var(--copper-paper) }
+  #site .hero h1 .editorial-accent,
+  #site .corner h2 .editorial-accent,
+  #site .about-panel h2 .editorial-accent,
+  #journal.reading-room .rr-mast h1 .editorial-accent,
+  body>main .mdm-about>.mdm-about-intro h1 .editorial-accent { color:var(--copper-ink) }
+  #site .wordmark:after,body>header .maison-wordmark-rule { background:var(--copper-ink) }
+  #site .arrivals .textlink:is(:hover,:focus-visible) { border-color:var(--copper-paper) }
+  #site .corner .textlink:is(:hover,:focus-visible),
+  #site .about-panel .textlink:is(:hover,:focus-visible),
+  #site .platforms a.platform:is(:hover,:focus-visible),
+  #site .header .outlined:is(:hover,:focus-visible) { border-color:var(--copper-ink) }
+}

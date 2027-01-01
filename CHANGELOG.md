@@ -1,5 +1,9 @@
 # Entwicklung von Watches by Marc
 
+## 1. Januar 2027 · Version 167 · Kupferakzente
+
+- Sites-Commit `469dfa90c92ddf0af33a2faa03f70e6a9ee25c20` privat aktiviert. Wortakzente, Logo-Linie und ausgewählte Interaktionen. 179 Tests, Typprüfung und Produktionsbuild erfolgreich, visuelle Browserprüfung offen.
+
 ## 1. Januar 2027 · Version 166 · Mehr entdecken
 
 - Sites-Commit `9335f4e447f309a6f2de4e778ac96a3154326481` privat aktiviert. Chrono24 und Instagram mit editierbaren Zieladressen und Zustand ohne Link. 178 Tests, Typprüfung und Produktionsbuild erfolgreich, visuelle Browserprüfung offen.

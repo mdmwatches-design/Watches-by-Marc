@@ -7,7 +7,10 @@ export const HEADING_ACCENTS = Object.freeze({
  aboutStoryTitle:['Geschichte.','story.'],
  aboutSelectionTitle:['Auswahl.','selection.'],
  aboutMotivationTitle:['Motivation.','motivation.'],
- journalTitle:['ask me'],
+ journalTitle:['ask'],
+ landingHero:['Charakter.','character.'],
+ landingArrivals:['Neu','New'],
+ aboutBrand:['Marc'],
 });
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function accentHeading(text,key,configuration=HEADING_ACCENTS){

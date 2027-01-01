@@ -27,3 +27,12 @@ test('Discover cards only link to configured platform destinations',async()=>{
  assert.match(active,/Follow us on Instagram/);
  assert.doesNotMatch(active,/Coming soon/);
 });
+
+test('One copper word per selected landing heading, never inside product data',async()=>{
+ for(const lang of ['de','en']){
+  const html=await landing({articles:[],watches:[{id:'one',brand:'Marc',model:'Charakter.',images:[{url:'/one.jpg'}]}]},lang,false).text();
+  const words=[...html.matchAll(/<span class="editorial-accent">([^<]+)<\/span>/g)].map(m=>m[1]);
+  assert.deepEqual(words,[...(lang==='de'?['Charakter.','Neu']:['character.','New']),'ask','Marc']);
+  assert.match(html,/<h3>Charakter\.<\/h3>/);
+ }
+});
