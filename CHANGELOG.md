@@ -1,5 +1,9 @@
 # Entwicklung von Watches by Marc
 
+## 1. Januar 2027 · Version 165 · Desktop-Ausrichtung
+
+- Sites-Commit `940f19d31f9fdf29156e30ed891246ccf1e488e8` privat aktiviert. Landingpage ab 1367 px mit einheitlichen Außenabständen und bündiger Serviceleiste. 177 Tests und Produktionsbuild erfolgreich, visuelle Browserprüfung offen.
+
 ## 1. Januar 2027 · Version 164 · Landingpage
 
 - Sites-Commit `d91421b20833143e9de1e2df2b576814a57a5a3d` privat aktiviert. Startseite mit Uhrwerk, Neuankömmlingen, Journal und About/Kontakt. Boutique unter /boutique, alte #uhren-Links unterstützt.

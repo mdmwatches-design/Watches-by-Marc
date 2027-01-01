@@ -356,3 +356,11 @@ body{margin:0;background:#f7f6f2}.screen{width:100%}.site .spot-stage{display:bl
 #site #arrivals .spot-layout:has(.spot-rail:empty){display:block}
 #site .spot-thumb{width:100%;height:100%}
 .site [hidden]{display:none!important}.site .spec{overflow-wrap:anywhere}
+
+/* Align the desktop outer edges with the full-width duo's 5cqw inset. */
+@container (width > 1366px) {
+  #site .wrap:not(#about) { max-width: none; padding-inline: 5cqw; }
+  #site .trust-item:first-child { justify-content: flex-start; }
+  #site .trust-item:last-child { justify-content: flex-end; }
+  #site .watch-body { padding-inline: 0; }
+}
