@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 165
+# Watches by Marc · Gestaltung der Version 166
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -160,3 +160,5 @@ Der [Journal-Standard](docs/editorial-policy.md) ersetzt frühere Artikelbild- u
 Die Galerie zeigt bis 1366 px die Hauptuhr neben bis zu drei Alternativen. Nur die Seitenleiste hat Warmgrau #E7E6DB und einen 1 px starken Rahmen #BDBAB1. Auf breiteren Displays stehen drei Karten nebeneinander. About und Kontakt bilden ein Duo mit papierweißem Abstand. Maßgeblich ist public/landing.css.
 
 Ab V165 oberhalb von 1366 px durchgängig 5 % Seitenabstand auf der Landingpage. Äußere Servicehinweise und Kartentexte bündig zu den Fotokanten.
+
+V166 · Mehr entdecken unter dem Journalbeitrag mit zwei Plattformkarten, mobil gestapelt. Pfeile und Hover nur bei hinterlegtem Ziel.

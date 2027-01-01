@@ -14,3 +14,16 @@ for (const language of ['de','en']) {
   }
  });
 }
+
+test('Discover cards only link to configured platform destinations',async()=>{
+ const render=(pageCopy,lang='de')=>landing({settings:{pageCopy},watches:[],articles:[]},lang,false).text();
+ const blank=await render({instagramURL:'https://instagram.com.example.org/test',chrono24URL:'javascript:alert(1)'});
+ assert.equal(blank.match(/Demnächst verfügbar/g).length,2);
+ assert.doesNotMatch(blank,/<a class="platform"/);
+ assert.ok(blank.indexOf('Mehr entdecken.')>blank.indexOf('Alle Artikel'));
+ assert.ok(blank.indexOf('Mehr entdecken.')<blank.indexOf('id="about"'));
+ const active=await render({instagramURL:'https://www.instagram.com/test/',chrono24URL:'https://www.chrono24.de/dealer/test'},'en');
+ assert.equal(active.match(/<a class="platform"/g).length,2);
+ assert.match(active,/Follow us on Instagram/);
+ assert.doesNotMatch(active,/Coming soon/);
+});

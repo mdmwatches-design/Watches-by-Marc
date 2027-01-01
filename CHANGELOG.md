@@ -1,5 +1,9 @@
 # Entwicklung von Watches by Marc
 
+## 1. Januar 2027 · Version 166 · Mehr entdecken
+
+- Sites-Commit `9335f4e447f309a6f2de4e778ac96a3154326481` privat aktiviert. Chrono24 und Instagram mit editierbaren Zieladressen und Zustand ohne Link. 178 Tests, Typprüfung und Produktionsbuild erfolgreich, visuelle Browserprüfung offen.
+
 ## 1. Januar 2027 · Version 165 · Desktop-Ausrichtung
 
 - Sites-Commit `940f19d31f9fdf29156e30ed891246ccf1e488e8` privat aktiviert. Landingpage ab 1367 px mit einheitlichen Außenabständen und bündiger Serviceleiste. 177 Tests und Produktionsbuild erfolgreich, visuelle Browserprüfung offen.

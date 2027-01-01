@@ -10,7 +10,7 @@ type Area='hero'|'settings'|'about'|'inquiries'|'watches'|'articles';
 type Block=keyof typeof copyKeys;
 const areas:Record<Area,Block[]>={hero:['hero'],settings:['global','footer'],about:['about','faq'],inquiries:['inquiries'],watches:['boutique'],articles:['journal']};
 const titles={
- hero:'Überschrift und Themenzeile',global:'Logo und Navigation',footer:'Fußzeile',about:'Meine Geschichte',faq:'Häufige Fragen',
+ hero:'Überschrift, Themenzeile und Mehr entdecken',global:'Logo und Navigation',footer:'Fußzeile',about:'Meine Geschichte',faq:'Häufige Fragen',
  inquiries:'Anfrageformular',boutique:'Suche, Filter und Hinweis unter den Uhren',journal:'Überschrift, Einleitung und Artikelsuche'
 };
 const names:Record<string,string>={
