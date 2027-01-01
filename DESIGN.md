@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 168
+# Watches by Marc · Gestaltung der Version 169
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -166,3 +166,5 @@ V166 · Mehr entdecken unter dem Journalbeitrag mit zwei Plattformkarten, mobil 
 V167 · public/copper.css verwendet #7D503A auf Papier und #D8AD94 auf dunklem Grund. Maximal ein Wort je ausgewählter redaktioneller Überschrift. Logo-Linie und ausgewählte Interaktionen mit Kupfer. Preise, Modelle und Lesetext neutral.
 
 V168 · Boutique mit separater Symbolleiste, Tiefschwarz und Kupfer. Frosted 44 %, Größe 89 %, Position 40/100 %, Reichweite 103 %, Schliff 0°, Licht 80°, Innenabstand 52 px, Textabstand 22 px. Mobile Anpassungen wie im Studio.
+
+V169 · Die Geschichte folgt dem Spaltenraster von Motivation und Auswahl. Bis 900 px bleibt die Darstellung einspaltig.
