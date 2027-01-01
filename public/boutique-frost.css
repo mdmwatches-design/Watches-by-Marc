@@ -31,9 +31,14 @@ body>main>.strip.collection-intro .collection-notes{
  .collection-intro .collection-notes svg{flex-basis:16px}
 }
 @media(max-width:740px){
- .collection-intro .frost-heading{min-height:0;padding-block:42px}
+ .collection-intro .frost-heading{min-height:0;padding-block:42px;gap:16px;min-width:0}
  .collection-intro .frost-heading canvas{opacity:.286}
- .collection-intro #collection-title{font-size:clamp(38px,11vw,58px)}
+ body>main>.strip.collection-intro .studio-kicker{
+  width:100%;font-size:.625rem;letter-spacing:.16em;text-wrap:pretty;overflow-wrap:anywhere;
+ }
+ .collection-intro #collection-title{
+  width:100%;font-size:clamp(2rem,12.3vw,3rem);line-height:1.07;letter-spacing:-.025em;
+ }
  body>main>.strip.collection-intro .collection-notes{display:grid;grid-template-columns:1fr;gap:10px;font-size:13px}
 }
 @media(forced-colors:active){.collection-intro canvas{display:none}}

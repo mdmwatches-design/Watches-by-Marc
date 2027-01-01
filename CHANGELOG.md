@@ -1,5 +1,9 @@
 # Entwicklung von Watches by Marc
 
+## 1. Januar 2027 · Version 171 · Mobile Boutique
+
+Sites-Commit `167e3666bb81747eacc6563edcbd75a496d648e5` privat aktiviert. Die alte Ausblendregel gilt nur noch für die frühere Leiste. Titel und Untertitel erhalten die volle verfügbare Breite. 180 Einzeltests, Typprüfung, Build und sechs DE/EN-Routen erfolgreich. CMS-Test Zeile 32 weiterhin offen, keine visuelle Prüfung in Safari.
+
 ## 1. Januar 2027 · Version 170 · About und Kontakt
 
 Sites-Commit `ddf0f908f6846efb5a98501b980286bc1d0d0d60` privat aktiviert. Papierweißer Rahmen und Grande Tapisserie im Schräglicht auf Startseite und About. 179 Einzeltests, Typprüfung, Build und sechs lokale Routenprüfungen in DE und EN erfolgreich. CMS-Integration scheitert in Zeile 32 am erwarteten Entwurfstitel. Visuelle Browserprüfung offen.

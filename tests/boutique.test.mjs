@@ -5,3 +5,12 @@ test('gallery preserves all photos and source order without modifying product',(
 test('filters, availability, price and stable sorts preserve original records',()=>{const e=[{id:'a',title:'B',brand:'Omega',condition:'pre',status:'available',movement:'Automatik',price:'3.200 €',category:'Taucher'},{id:'b',title:'A',brand:'Omega',condition:'nos',status:'sold',price:'Preis auf Anfrage'},{id:'c',title:'C',brand:'Seiko',condition:'pre',status:'reserved',price:'950,50 €'}];const original=JSON.stringify(e);assert.equal(numericPrice(e[2]),950.5);assert.equal(numericPrice(e[1]),null);assert.deepEqual(selectWatches(e,{brand:'Omega',condition:'pre',movement:'Automatik',category:'Taucher',min:'3000',max:'4000',status:'available'}).map(x=>x.id),['a']);assert.deepEqual(selectWatches(e,{sort:'price-asc'}).map(x=>x.id),['c','a','b']);assert.deepEqual(selectWatches(e,{sort:'price-desc'}).map(x=>x.id),['a','c','b']);assert.equal(JSON.stringify(e),original)});
 
 test('photo framing validates safe defaults and preserves explicit per-photo settings',()=>{const photos=productPhotos({id:'a',images:[{url:'/media/1'},{url:'/media/2',fit:'cover',position:'top'},{url:'/media/3',fit:'bad',position:'bad'}]});assert.deepEqual(photos.map(p=>[p.fit,p.position]),[['contain','center'],['cover','top'],['contain','center']]);});
+
+test('Mobile Boutique keeps its final accent span visible and gives the kicker a full row',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+ assert.doesNotMatch(read('app/site-template.ts'),/\.strip\s+span:last-child\s*\{\s*display:\s*none/);
+ const mobile=read('public/boutique-frost.css').split('@media(max-width:740px)')[1];
+ assert.match(mobile,/\.studio-kicker\s*\{[^}]*width:100%/);
+ assert.match(mobile,/#collection-title\s*\{[^}]*width:100%/);
+});

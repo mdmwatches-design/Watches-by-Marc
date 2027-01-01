@@ -1,4 +1,4 @@
-# Watches by Marc · Gestaltung der Version 170
+# Watches by Marc · Gestaltung der Version 171
 
 Diese Spezifikation dokumentiert den veröffentlichten Stand. Für die exakte Kaskade gelten die mitgelieferten Originaldateien. Frühere Farbstudien, Bildformate und die Varianten in `design-reviews/` sind keine Freigabe zur Neugestaltung. Die im CMS hinterlegten Inhalte und Bildausschnitte gehören zum Erscheinungsbild.
 
@@ -170,3 +170,5 @@ V168 · Boutique mit separater Symbolleiste, Tiefschwarz und Kupfer. Frosted 44 
 V169 · Die Geschichte folgt dem Spaltenraster von Motivation und Auswahl. Bis 900 px bleibt die Darstellung einspaltig.
 
 V170 · Startseite mit #F5F4F0 um About und Kontakt, 24 px außen, bis 1100 px 20 px, bis 760 px 16 px. Abstand 12 px, Verhältnis 60 zu 40, mobil gestapelt. About-Karte und About-Intro verwenden Grande Schräglicht (−12°, Licht 154°, Stärke 55 %, mobil reduziert, Spitzenlichter für Kontrast begrenzt).
+
+V171 · Mobile Boutique bis 740 px mit 16 px Abstand zum Titel und 0,16 em Laufweite im Untertitel.
