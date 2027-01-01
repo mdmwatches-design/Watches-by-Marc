@@ -1,5 +1,9 @@
 # Entwicklung von Watches by Marc
 
+## 1. Januar 2027 · Version 172 · Mobile Dachzeilen
+
+Sites-Commit `e08f50245834bd81487f36c9ca007eb1034bd140` privat aktiviert. Kürzere Kontaktzeilen, mobile Laufweite, englischer Kupferakzent und korrigierte Ausgabe von Raymond Weil. 180 Einzeltests, Typprüfung, Build und zehn DE/EN-Routen erfolgreich. CMS-Vorschautest Zeile 32 weiterhin offen. Mobile Breiten rechnerisch geprüft.
+
 ## 1. Januar 2027 · Version 171 · Mobile Boutique
 
 Sites-Commit `167e3666bb81747eacc6563edcbd75a496d648e5` privat aktiviert. Die alte Ausblendregel gilt nur noch für die frühere Leiste. Titel und Untertitel erhalten die volle verfügbare Breite. 180 Einzeltests, Typprüfung, Build und sechs DE/EN-Routen erfolgreich. CMS-Test Zeile 32 weiterhin offen, keine visuelle Prüfung in Safari.

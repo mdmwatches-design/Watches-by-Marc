@@ -328,7 +328,7 @@ export const EN = {
   "Hinter dieser Uhr steckt eine besondere Geschichte.": "There is a special story behind this watch.",
   "Aufnahme": "photo",
   "Bild": "Image",
-  "WATCHES BY MARC · IM DIALOG": "WATCHES BY MARC · IN CONVERSATION",
+  "IM DIALOG": "IN CONVERSATION",
   "EIN PERSÖNLICHER AUSTAUSCH": "A PERSONAL CONVERSATION",
   "Deine Uhr.": "Your watch.",
   "Deine Fragen.": "Your questions.",

@@ -15,7 +15,9 @@ import {publishedContent,type Content} from '../lib/cms/model';
 export async function renderSite(req:Request,page:'landing'|'home'|'boutique'|'product'|'journal'|'article'|'cabinet'|'about'|'inquiries'='home',key?:string){
  const language=languageFor(req.url,req.headers.get('cookie')||'');
  const preview=new URL(req.url).searchParams.get('preview')==='1';if(preview&&!await isAdmin())return new Response('Bitte zuerst unter /admin anmelden.',{status:403});const state=await readState(),pageContent=preview?((page==='article'||page==='cabinet')?state.draft:publishedContent(state.draft)):state.live;
- const originalContent=['home','boutique','product'].includes(page)?withSuperoceanStory(pageContent):pageContent;
+ // Correct the legacy catalogue spelling only in the visitor copy.
+ const corrected={...pageContent,watches:pageContent.watches.map(w=>/^rayomond weil$/i.test(w.brand?.trim()||'')?{...w,brand:'Raymond Weil'}:w)};
+ const originalContent=['home','boutique','product'].includes(page)?withSuperoceanStory(corrected):corrected;
  const translate=createTranslator(originalContent.settings.translationOverrides||[]),content:Content=language==='en'?localizeContent(originalContent,translate):originalContent;
  if(page==='landing')return landing(content,language,preview);
  const product=page==='product'?content.watches.find(e=>e.id===key||e.slug===key):undefined;if(page==='product'&&!product)return new Response(language==='en'?'This watch is not available.':'Diese Uhr ist nicht verfügbar.',{status:404});
@@ -57,13 +59,13 @@ export async function renderSite(req:Request,page:'landing'|'home'|'boutique'|'p
  // On iOS 26+ the actual toolbar tint is browser-controlled; see safari-edge.css.
  html=html.replace('content="width=device-width,initial-scale=1"','content="width=device-width,initial-scale=1,viewport-fit=cover"');
  html=html.replace('</head>','<meta name="theme-color" content="#111214"><link rel="stylesheet" href="/safari-edge.css?v=platin-1"><link rel="stylesheet" href="/masthead.css?v=plain-frame-1"></head>');
- if(page==='home'||page==='journal'||page==='about')html=html.replace('</head>','<link rel="stylesheet" href="/header-studio.css?v=5"></head>');
+ if(page==='home'||page==='journal'||page==='about')html=html.replace('</head>','<link rel="stylesheet" href="/header-studio.css?v=6"></head>');
  html=html.replace('</head>','<link rel="stylesheet" href="/copper.css"></head>');
  if(article){const seo=articleSEO(article,content,new URL(req.url).origin);seo.url=new URL(languageURL(new URL(seo.url).pathname,language,new URL(req.url).origin),req.url).href;seo.schema.inLanguage=language;seo.schema.url=seo.url;seo.schema.mainEntityOfPage=seo.url;html=html.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+escapeHTML(seo.title)+'</title>').replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+escapeHTML(seo.description)+'">').replace('</head>',()=>`<link rel="canonical" href="${escapeHTML(seo.url)}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeHTML(seo.title)}"><meta property="og:description" content="${escapeHTML(seo.description)}"><meta property="og:url" content="${escapeHTML(seo.url)}">${seo.image?'<meta property="og:image" content="'+escapeHTML(seo.image)+'">':''}${preview?'<meta name="robots" content="noindex,nofollow">':''}<script type="application/ld+json">${JSON.stringify(seo.schema).replace(/</g,'\\u003c')}</script></head>`)}
  html=html.replace('<html lang="de">','<html lang="'+language+'" data-wbm-theme="quartz">');if(language==='en')html=translateHTML(html,translate);
  if(page==='home'){
-  html=html.replace('</head>','<link rel="stylesheet" href="/boutique-frost.css?v=171"><script type="module" src="/boutique-frost.mjs"></script></head>');
-  html=html.replace(/(<h1 id="collection-title">(?:Die |The )?)(Boutique\.?)(<\/h1>)/,'$1<span class="editorial-accent">$2</span>$3');
+  html=html.replace('</head>','<link rel="stylesheet" href="/boutique-frost.css?v=172"><script type="module" src="/boutique-frost.mjs"></script></head>');
+  html=html.replace(/(<h1 id="collection-title">(?:Die |The )?)([Bb]outique\.?)(<\/h1>)/,'$1<span class="editorial-accent">$2</span>$3');
  }
  return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':language,'Set-Cookie':`mdm_language=${language}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin',...(preview?{'X-Robots-Tag':'noindex, nofollow'}:{})}});
 }

@@ -181,3 +181,9 @@ body>main .mdm-about>.mdm-about-intro::before {
 @media(max-width:760px) {
  body>main .mdm-about>.mdm-about-intro::before {opacity:calc(var(--studio-strength) * .65)}
 }
+@media(max-width:740px){
+ #journal.reading-room .rr-mast .studio-kicker,
+ body>main .mdm-about>.mdm-about-intro .studio-kicker {
+  width:100%;font-size:.6875rem;letter-spacing:.12em;text-wrap:pretty;
+ }
+}

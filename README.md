@@ -1,6 +1,6 @@
 # Watches by Marc
 
-**Version 171 · privat aktiviert am 1. Januar 2027 · Landingpage**
+**Version 172 · privat aktiviert am 1. Januar 2027 · Landingpage**
 
 `/` zeigt die Startseite, `/boutique` die Uhrenauswahl. Die Startseite verwendet veröffentlichte CMS-Daten. Chrono24 und Instagram unter Startseite → Mehr entdecken pflegen. Ohne gültige HTTPS-Profiladressen bleiben die Karten als „Demnächst verfügbar“ sichtbar.
 
